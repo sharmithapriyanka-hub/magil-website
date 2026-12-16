@@ -1,27 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none" role="img" aria-label="Magil Foods &amp; Exports emblem">
-  <title>Magil Foods &amp; Exports</title>
-  <defs>
-    <linearGradient id="magil-gold" x1="12" y1="8" x2="68" y2="72" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#f8ebb0"/>
-      <stop offset="48%" stop-color="#f1d967"/>
-      <stop offset="100%" stop-color="#c45c26"/>
-    </linearGradient>
-    <linearGradient id="magil-leaf" x1="20" y1="16" x2="60" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#2d6a4f"/>
-      <stop offset="100%" stop-color="#1a4d32"/>
-    </linearGradient>
-  </defs>
-  <circle cx="40" cy="40" r="36" fill="#0f2a1c" stroke="url(#magil-gold)" stroke-width="2.5"/>
-  <circle cx="40" cy="40" r="30" stroke="#f1d967" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 3"/>
-  <!-- Central grain stalk -->
-  <path d="M40 60V20" stroke="url(#magil-gold)" stroke-width="2.4" stroke-linecap="round"/>
-  <!-- Grain leaves / kernels -->
-  <path d="M40 26C33 25 28 20 27 14C33 15 38 19 40 26Z" fill="url(#magil-gold)"/>
-  <path d="M40 26C47 25 52 20 53 14C47 15 42 19 40 26Z" fill="url(#magil-gold)"/>
-  <path d="M40 37C31 36 25 30 24 23C31 24 37 29 40 37Z" fill="url(#magil-gold)" opacity="0.92"/>
-  <path d="M40 37C49 36 55 30 56 23C49 24 43 29 40 37Z" fill="url(#magil-gold)" opacity="0.92"/>
-  <path d="M40 48C31 47 25 41 24 34C31 35 37 40 40 48Z" fill="url(#magil-leaf)" stroke="url(#magil-gold)" stroke-width="1.4"/>
-  <path d="M40 48C49 47 55 41 56 34C49 35 43 40 40 48Z" fill="url(#magil-leaf)" stroke="url(#magil-gold)" stroke-width="1.4"/>
-  <!-- Global horizon arc -->
-  <path d="M22 57C29 53 51 53 58 57" stroke="url(#magil-gold)" stroke-width="1.8" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Magil corporate emblem">
+  <title>Magil</title>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#1E1410" stroke="#C2593F" stroke-width="2"/>
+  <rect x="7" y="7" width="50" height="50" rx="8" stroke="#E5A492" stroke-opacity="0.28" stroke-width="1"/>
+  <!-- Architectural grain & meridian mark -->
+  <path d="M32 49V15" stroke="#E5A492" stroke-width="2" stroke-linecap="round"/>
+  <path d="M32 22C26.5 21 23 17.5 22 13C26.5 14 30.5 17 32 22Z" fill="#C2593F"/>
+  <path d="M32 22C37.5 21 41 17.5 42 13C37.5 14 33.5 17 32 22Z" fill="#C2593F"/>
+  <path d="M32 33C25 32 20.5 27.5 19.5 21.5C25.5 22.5 30 26.5 32 33Z" fill="#E5A492"/>
+  <path d="M32 33C39 32 43.5 27.5 44.5 21.5C38.5 22.5 34 26.5 32 33Z" fill="#E5A492"/>
+  <path d="M16 45C22.5 41 41.5 41 48 45" stroke="#FAF5EB" stroke-width="1.6" stroke-linecap="round"/>
 </svg>

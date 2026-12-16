@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1a4d32" />
-  <title>Magil — Authentic Indian Food. Global Reach.</title>
+  <meta name="theme-color" content="#1E1410" />
+  <title>Magil — Indian Agricultural Exports | From the Heart of India to the World</title>
   <meta
     name="description"
-    content="Magil is an India-based global food exporter. Authentic Indian Food. Global Reach. Sourcing, processing, packaging and exporting Indian rice, pulses, spices, oils, and specialty foods worldwide."
+    content="Magil is an India-based agricultural sourcing, processing, and global food export company supplying Indian pulses, lentils, rice, cereals, and spices to international markets."
   />
 
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
@@ -15,54 +15,61 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="page">
-  <!-- Sticky Header & Navigation -->
-  <header class="site-header" id="site-header">
-    <div class="header-inner">
-      <a href="#home" class="header-logo" aria-label="Magil Home">
-        <img
-          src="assets/icons/logo.svg"
-          alt="Magil emblem"
-          class="site-logo-img"
-          width="52"
-          height="52"
-        />
-        <span class="logo-brand-text">
-          <span class="logo-brand-name">Magil</span>
-          <span class="logo-brand-sub">Foods &amp; Exports</span>
+<body>
+  <!-- Minimal Page Loader -->
+  <div class="page-loader" id="page-loader" role="status" aria-label="Loading Magil">
+    <div class="page-loader__inner">
+      <div class="page-loader__brand">
+        <img src="assets/icons/logo.svg" alt="" width="40" height="40" class="page-loader__logo" />
+        <span class="page-loader__name">Magil</span>
+      </div>
+      <div class="page-loader__track" aria-hidden="true">
+        <span class="page-loader__bar"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transparent-to-Solid Corporate Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="#home" class="brand-mark" aria-label="Magil Home">
+        <img src="assets/icons/logo.svg" alt="Magil emblem" class="brand-mark__img" width="44" height="44" />
+        <span class="brand-mark__text">
+          <span class="brand-mark__name">Magil</span>
+          <span class="brand-mark__sub">Global Food Exports</span>
         </span>
       </a>
 
-      <nav class="header-nav" id="primary-nav" aria-label="Primary Navigation">
-        <a href="#home" class="nav-link active" data-section="home">Home</a>
-        <a href="#about" class="nav-link" data-section="about">About Us</a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link is-active" data-section="home">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
         <a href="#products" class="nav-link" data-section="products">Products</a>
-        <a href="#global-export" class="nav-link" data-section="global-export">Export Journey</a>
-        <a href="#certifications" class="nav-link" data-section="certifications">Export Services</a>
+        <a href="#process" class="nav-link" data-section="process">Our Process</a>
+        <a href="#global-markets" class="nav-link" data-section="global-markets">Global Markets</a>
         <a href="#contact" class="nav-link" data-section="contact">Contact</a>
       </nav>
 
-      <div class="header-actions">
-        <a href="#contact" class="quote-btn">Request Quote</a>
+      <div class="navbar__actions">
+        <a href="#contact" class="nav-cta">Request a Quote</a>
         <button
           type="button"
-          class="menu-toggle"
-          id="menu-toggle"
+          class="nav-toggle"
+          id="nav-toggle"
           aria-label="Toggle navigation menu"
           aria-expanded="false"
-          aria-controls="primary-nav"
+          aria-controls="nav-links"
         >
-          <svg class="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg class="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
-          <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
@@ -71,1451 +78,767 @@
     </div>
   </header>
 
-  <main class="main">
-    <!-- Hero Section + Business Statistics -->
+  <main>
+    <!-- Full-Width Editorial Hero -->
     <section class="hero" id="home" aria-label="Introduction">
-      <div class="hero-bg">
+      <div class="hero__media">
         <img
           src="assets/images/hero-export.jpg"
-          alt="Indian spices, aged Ponni rice, turmeric, cardamom, and brass bowl of sesame oil"
-          class="hero-bg-img"
+          alt="Indian spices, aged rice grains, turmeric roots, black pepper, and cardamom"
+          class="hero__img"
         />
-        <div class="hero-radial"></div>
-        <div class="hero-gradient"></div>
-        <div class="hero-glow"></div>
+        <div class="hero__scrim"></div>
       </div>
 
-      <!-- Rotating Circular Seal -->
-      <div class="hero-circle-text" aria-hidden="true">
-        <svg viewBox="0 0 160 160" width="100%" height="100%">
-          <defs>
-            <path
-              id="hero-seal-path"
-              d="M 80, 80 m -58, 0 a 58,58 0 1,1 116,0 a 58,58 0 1,1 -116,0"
-            />
-          </defs>
-          <text fill="#f1d967" font-size="9.6" font-weight="600" letter-spacing="2.8" class="circle-text">
-            <textPath href="#hero-seal-path">
-              MAGIL • AUTHENTIC INDIAN FOOD • GLOBAL REACH •
-            </textPath>
-          </text>
-          <circle cx="80" cy="80" r="36" fill="none" stroke="#f1d967" stroke-opacity="0.35" stroke-width="1" />
-        </svg>
-      </div>
-
-      <div class="hero-inner">
-        <div class="hero-badge reveal">
-          <span class="badge-line" aria-hidden="true"></span>
-          <span>India Origin &bull; Authentic Indian Food. Global Reach.</span>
-          <span class="badge-line" aria-hidden="true"></span>
-        </div>
-
-        <h1 class="hero-title reveal">
-          <span class="hero-line">India&rsquo;s Finest Food Products.</span>
-          <span class="hero-line hero-italic text-gradient-luxe">Delivered Worldwide.</span>
-        </h1>
-
-        <div class="hero-divider reveal" aria-hidden="true">
-          <span class="divider-line"></span>
-          <svg class="divider-leaf" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
-            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
-          </svg>
-          <span class="divider-line"></span>
-        </div>
-
-        <p class="hero-subtitle reveal">
-          Your trusted partner for premium Indian rice, pulses, lentils, spices, grains and traditional food
-          products. Connecting Indian producers with global markets through reliable export solutions.
-        </p>
-
-        <div class="hero-ctas reveal">
-          <a href="#products" class="btn-luxe">
-            <span>Explore Our Products</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-          <a href="#contact" class="btn-outline">Become an Import Partner</a>
-        </div>
-
-        <!-- Export Overview Bar (Factual Scope Only) -->
-        <div class="hero-stats reveal" aria-label="Export Scope">
-          <div class="hero-stat" data-stat="origin">
-            <div class="stat-num text-gradient-luxe" data-editable-stat="value">India</div>
-            <div class="stat-lbl" data-editable-stat="label">Country of Origin</div>
+      <div class="container hero__content">
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow hero-enter" style="--enter-delay: 0.08s">India Origin &bull; Global Agricultural Supply</p>
+            <h1 class="hero__title hero-enter" style="--enter-delay: 0.2s">
+              From the Heart of India <em>to the World.</em>
+            </h1>
+            <p class="hero__subtitle hero-enter" style="--enter-delay: 0.34s">
+              Premium Indian agricultural products, carefully sourced and supplied to global markets.
+            </p>
+            <div class="hero__actions hero-enter" style="--enter-delay: 0.46s">
+              <a href="#products" class="btn btn--gold">
+                <span>Explore Our Products</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="#contact" class="btn btn--ghost-light">Partner With Us</a>
+            </div>
           </div>
-          <div class="hero-stat" data-stat="categories">
-            <div class="stat-num text-gradient-luxe" data-editable-stat="value">5</div>
-            <div class="stat-lbl" data-editable-stat="label">Product Categories</div>
-          </div>
-          <div class="hero-stat" data-stat="reach">
-            <div class="stat-num text-gradient-luxe" data-editable-stat="value">Worldwide</div>
-            <div class="stat-lbl" data-editable-stat="label">All Countries Served</div>
-          </div>
-          <div class="hero-stat" data-stat="packaging">
-            <div class="stat-num text-gradient-luxe" data-editable-stat="value">Bulk &amp; Custom</div>
-            <div class="stat-lbl" data-editable-stat="label">Packaging Options</div>
-          </div>
+
+          <aside class="hero__card hero-enter" style="--enter-delay: 0.56s" aria-label="Export Overview">
+            <span class="hero__card-label">Trade Profile</span>
+            <h2>India-Based Sourcing &amp; Export Desk</h2>
+            <ul class="hero__card-list">
+              <li><span>Country of Origin</span><strong>India</strong></li>
+              <li><span>Core Portfolio</span><strong>Pulses, Rice &amp; Spices</strong></li>
+              <li><span>Destination Scope</span><strong>All Countries Worldwide</strong></li>
+              <li><span>Trade Format</span><strong>Wholesale &amp; Custom Packs</strong></li>
+            </ul>
+          </aside>
         </div>
       </div>
 
-      <a href="#about" class="hero-scroll-hint" aria-label="Scroll to About Us">
-        <span>Scroll</span>
-        <span class="scroll-line" aria-hidden="true"></span>
-      </a>
+      <div class="hero__bar">
+        <div class="container hero__bar-inner">
+          <div class="hero__bar-item">
+            <span>Origin</span>
+            <strong>Sourced Directly Across India</strong>
+          </div>
+          <div class="hero__bar-item">
+            <span>Supply Capability</span>
+            <strong>Pulses &bull; Rice &amp; Cereals &bull; Spices</strong>
+          </div>
+          <div class="hero__bar-item">
+            <span>Global Reach</span>
+            <strong>Serving International B2B Buyers</strong>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Signature Marquee Strip -->
-    <div class="marquee-bar" aria-hidden="true">
-      <div class="marquee-track">
-        <div class="marquee-set">
-          <span class="marquee-chip">Country of Origin: India</span>
-          <span class="marquee-chip">Exporting Worldwide</span>
-          <span class="marquee-chip">Bulk Food Export</span>
-          <span class="marquee-chip">Private Label Packaging</span>
-          <span class="marquee-chip">Custom Packaging</span>
-          <span class="marquee-chip">Quality Inspection</span>
-          <span class="marquee-chip">International Logistics</span>
-          <span class="marquee-chip">Export Documentation Support</span>
-        </div>
-        <div class="marquee-set">
-          <span class="marquee-chip">Country of Origin: India</span>
-          <span class="marquee-chip">Exporting Worldwide</span>
-          <span class="marquee-chip">Bulk Food Export</span>
-          <span class="marquee-chip">Private Label Packaging</span>
-          <span class="marquee-chip">Custom Packaging</span>
-          <span class="marquee-chip">Quality Inspection</span>
-          <span class="marquee-chip">International Logistics</span>
-          <span class="marquee-chip">Export Documentation Support</span>
-        </div>
-      </div>
-    </div>
+    <!-- 4. Company Introduction -->
+    <section class="intro-section" id="about">
+      <div class="container">
+        <div class="intro-grid">
+          <div class="intro-copy reveal">
+            <p class="eyebrow eyebrow--dark">About Magil</p>
+            <h2 class="section-title">India&rsquo;s Agricultural Richness. The World&rsquo;s Opportunity.</h2>
+            <p>
+              Magil is an India-based food sourcing, processing, and export business dedicated to bringing the depth
+              of Indian farming to international wholesale buyers, food manufacturers, and retail distributors.
+            </p>
+            <p>
+              Working closely with trusted agricultural suppliers and regional mills across India, we oversee raw
+              crop selection, cleaning, grading, moisture-safe packing, and export coordination so every shipment
+              meets the specification expectations of global markets.
+            </p>
 
-    <!-- About Us Section -->
-    <section class="about" id="about">
-      <div class="about-grid">
-        <div class="about-visual reveal">
-          <div class="about-img-wrap">
-            <div class="about-img-main">
+            <div class="intro-specs">
+              <div class="intro-spec">
+                <span>Operations Base</span>
+                <strong>India</strong>
+              </div>
+              <div class="intro-spec">
+                <span>Export Focus</span>
+                <strong>Worldwide B2B Supply</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="intro-gallery reveal">
+            <div class="intro-photo intro-photo--tall">
               <img
                 src="assets/images/about-farms.jpg"
-                alt="Farmers inspecting sunlit rice paddy fields in India"
+                alt="Farmers inspecting sunlit Indian agricultural rice fields"
                 loading="lazy"
               />
             </div>
-            <div class="about-img-inset">
-              <img
-                src="assets/images/about-facility.jpg"
-                alt="Export-grade kraft grain bags and stainless steel spice inspection trays"
-                loading="lazy"
-              />
-            </div>
-            <div class="about-badge" aria-label="India to the World">
-              India<br />to the<br />World
-            </div>
-          </div>
-        </div>
-
-        <div class="about-content reveal">
-          <span class="section-eyebrow">Indian Global Food Exporter</span>
-          <h2 class="section-heading">From India to the World &ndash; Authentic Food, Global Quality.</h2>
-          <p class="section-body">
-            Bringing the richness of Indian agriculture to international markets. We source, process, package and
-            export premium-quality Indian food products to customers and businesses worldwide—offering wholesale
-            supply, private label manufacturing, and customised export packaging.
-          </p>
-
-          <div class="feature-list">
-            <article class="feature-row">
-              <div class="feature-icon-wrap" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                </svg>
-              </div>
-              <div>
-                <h3>Indian Agricultural Sourcing</h3>
-                <p>
-                  Direct sourcing from farmers, millers, and producers across India to deliver authentic flavour,
-                  freshness, and consistent quality.
-                </p>
-              </div>
-            </article>
-
-            <article class="feature-row">
-              <div class="feature-icon-wrap" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                </svg>
-              </div>
-              <div>
-                <h3>Private Label &amp; Custom Packaging</h3>
-                <p>
-                  Flexible export packing in bulk sacks, cartons, drums, or custom retail pouches tailored to the
-                  labelling rules of your destination country.
-                </p>
-              </div>
-            </article>
-
-            <article class="feature-row">
-              <div class="feature-icon-wrap" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="2" y1="12" x2="22" y2="12"></line>
-                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                </svg>
-              </div>
-              <div>
-                <h3>Worldwide Export Solutions</h3>
-                <p>
-                  Coordinated sea and air freight dispatch from India with export documentation support for buyers
-                  across all countries worldwide.
-                </p>
-              </div>
-            </article>
-          </div>
-
-          <a href="#global-export" class="about-read-more">
-            <span>View Global Markets &amp; Export Journey</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Products Section -->
-    <section class="products" id="products">
-      <div class="products-glow products-glow-t" aria-hidden="true"></div>
-      <div class="products-glow products-glow-b" aria-hidden="true"></div>
-
-      <div class="products-inner">
-        <div class="products-header reveal">
-          <span class="section-eyebrow">Indian Food Export Range</span>
-          <h2 class="section-heading centered">Export-Grade Indian Produce</h2>
-          <p class="section-body centered">
-            Curated across five core agricultural categories with uniform sorting, custom retail and bulk packaging,
-            and reliable export supply from Tamil Nadu, India.
-          </p>
-        </div>
-
-        <div class="filter-wrap reveal">
-          <div class="filter-pills" role="tablist" aria-label="Filter products by category">
-            <button type="button" class="filter-pill active" data-category="all" role="tab" aria-selected="true">All</button>
-            <button type="button" class="filter-pill" data-category="rice-cereals" role="tab" aria-selected="false">Rice &amp; Cereals</button>
-            <button type="button" class="filter-pill" data-category="pulses-lentils" role="tab" aria-selected="false">Pulses &amp; Lentils</button>
-            <button type="button" class="filter-pill" data-category="spices-seasonings" role="tab" aria-selected="false">Spices &amp; Seasonings</button>
-            <button type="button" class="filter-pill" data-category="traditional-oils" role="tab" aria-selected="false">Traditional Oils</button>
-            <button type="button" class="filter-pill" data-category="nuts-specialty" role="tab" aria-selected="false">Nuts &amp; Specialty Products</button>
-          </div>
-        </div>
-
-        <p class="products-count reveal" id="products-count" aria-live="polite">
-          Showing 15 Indian food export lines across 5 categories
-        </p>
-
-        <div class="products-grid" id="products-grid">
-          <!-- Rice & Cereals -->
-          <article class="product-card hover-lift reveal" data-category="rice-cereals" data-product="Aged Ponni Boiled Rice">
-            <div class="product-img">
-              <img src="assets/images/prod-ponni-rice.jpg" alt="Aged Ponni Boiled Rice grains in scoop and burlap sack" loading="lazy" />
-              <div class="product-img-overlay"></div>
-              <span class="product-cat-badge">Rice &amp; Cereals</span>
-              <span class="product-arrow" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </span>
-              <div class="product-img-caption">
-                <p>Origin: India (Tamil Nadu)</p>
-                <h3>Aged Ponni Boiled Rice</h3>
-              </div>
-            </div>
-            <div class="product-body">
-              <p class="product-tagline">Fluffy, non-sticky staple grain</p>
-              <p class="product-desc">
-                Naturally aged medium-grain parboiled rice, silky sortex-cleaned and graded for international wholesale and retail supply.
-              </p>
-              <ul class="product-specs">
-                <li><strong>Origin</strong><span>India</span></li>
-                <li><strong>Packaging Sizes</strong><span>1 kg, 5 kg, 10 kg, 25 kg</span></li>
-                <li><strong>Bulk Order</strong><span>Available (LCL / FCL)</span></li>
-              </ul>
-              <div class="product-meta">
-                <span class="product-hsn">HSN: 1006 30 10</span>
-                <button type="button" class="product-quote-link" data-quote-product="Aged Ponni Boiled Rice">Request Quote</button>
-              </div>
-            </div>
-            <span class="product-accent-bar" aria-hidden="true"></span>
-          </article>
-
-          <article class="product-card hover-lift reveal" data-category="rice-cereals" data-product="Seeraga Samba Rice">
-            <div class="product-img">
-              <img src="assets/images/prod-seeraga-samba.jpg" alt="Seeraga Samba aromatic short-grain rice" loading="lazy" />
-              <div class="product-img-overlay"></div>
-              <span class="product-cat-badge">Rice &amp; Cereals</span>
-              <span class="product-arrow" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </span>
-              <div class="product-img-caption">
-                <p>Origin: India (Tamil Nadu)</p>
-                <h3>Seeraga Samba Rice</h3>
-              </div>
-            </div>
-            <div class="product-body">
-              <p class="product-tagline">Signature South Indian aromatic rice</p>
-              <p class="product-desc">
-                Fragrant cumin-shaped heritage rice prized by international restaurants and specialty grocers for rich aroma retention.
-              </p>
-              <ul class="product-specs">
-                <li><strong>Origin</strong><span>India</span></li>
-                <li><strong>Packaging Sizes</strong><span>1 kg, 5 kg, 10 kg, 20 kg</span></li>
-                <li><strong>Bulk Order</strong><span>Available</span></li>
-              </ul>
-              <div class="product-meta">
-                <span class="product-hsn">HSN: 1006 30 90</span>
-                <button type="button" class="product-quote-link" data-quote-product="Seeraga Samba Rice">Request Quote</button>
-              </div>
-            </div>
-            <span class="product-accent-bar" aria-hidden="true"></span>
-          </article>
-
-          <article class="product-card hover-lift reveal" data-category="rice-cereals" data-product="Salem Idli Parboiled Rice">
-            <div class="product-img">
-              <img src="assets/images/prod-idli-rice.jpg" alt="Parboiled white Idli rice in reed basket" loading="lazy" />
-              <div class="product-img-overlay"></div>
-              <span class="product-cat-badge">Rice &amp; Cereals</span>
-              <span class="product-arrow" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </span>
-              <div class="product-img-caption">
-                <p>Origin: India (Tamil Nadu)</p>
-                <h3>Salem Idli Parboiled Rice</h3>
-              </div>
-            </div>
-            <div class="product-body">
-              <p class="product-tagline">Plump short grain for fermentation</p>
-              <p class="product-desc">
-                Uniformly parboiled plump white kernels engineered for soft idli and crisp dosa batter consistency across foodservice kitchens.
-              </p>
-              <ul class="product-specs">
-                <li><strong>Origin</strong><span>India</span></li>
-                <li><strong>Packaging Sizes</strong><span>2 kg, 5 kg, 10 kg, 25 kg</span></li>
-                <li><strong>Bulk Order</strong><span>Available</span></li>
-              </ul>
-              <div class="product-meta">
-                <span class="product-hsn">HSN: 1006 30 10</span>
-                <button type="button" class="product-quote-link" data-quote-product="Salem Idli Parboiled Rice">Request Quote</button>
-              </div>
-            </div>
-            <span class="product-accent-bar" aria-hidden="true"></span>
-          </article>
-
-          <article class="product-card hover-lift reveal" data-category="rice-cereals" data-product="South Indian Heirloom Millets">
-            <div class="product-img">
-              <img src="assets/images/prod-millets.jpg" alt="South Indian heirloom finger millet grains" loading="lazy" />
-              <div class="product-img-overlay"></div>
-              <span class="product-cat-badge">Rice &amp; Cereals</span>
-              <span class="product-arrow" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </span>
-              <div class="product-img-caption">
-                <p>Origin: India</p>
-                <h3>Heirloom Millets Range</h3>
-              </div>
-            </div>
-            <div class="product-body">
-              <p class="product-tagline">Nutrient-dense ancient dryland grains</p>
-              <p class="product-desc">
-                Dehulled foxtail, little millet, kodo, and whole finger millet (ragi) cleaned and packed for global health food markets.
-              </p>
-              <ul class="product-specs">
-                <li><strong>Origin</strong><span>India</span></li>
-                <li><strong>Packaging Sizes</strong><span>500 g, 1 kg, 10 kg, 25 kg</span></li>
-                <li><strong>Bulk Order</strong><span>Available</span></li>
-              </ul>
-              <div class="product-meta">
-                <span class="product-hsn">HSN: 1008 29 90</span>
-                <button type="button" class="product-quote-link" data-quote-product="South Indian Heirloom Millets">Request Quote</button>
-              </div>
-            </div>
-            <span class="product-accent-bar" aria-hidden="true"></span>
-          </article>
-
-          <!-- Pulses & Lentils -->
-          <article class="product-card hover-lift reveal" data-category="pulses-lentils" data-product="Toor Dal & Split Urad Dal">
-            <div class="product-img">
-              <img src="assets/images/prod-pulses.jpg" alt="Split yellow Toor Dal and assorted Indian lentils" loading="lazy" />
-              <div class="product-img-overlay"></div>
-              <span class="product-cat-badge">Pulses &amp; Lentils</span>
-              <span class="product-arrow" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </span>
-              <div class="product-img-caption">
-                <p>Origin: India</p>
-                <h3>Toor Dal &amp; Urad Dal</h3>
-              </div>
-            </div>
-            <div class="product-body">
-              <p class="product-tagline">High-protein everyday Indian lentils</p>
-              <p class="product-desc">
-                Machine-cleaned unpolished split pigeon peas, black gram, and green moong lentils with uniform split sizing.
-              </p>
-              <ul class="product-specs">
-                <li><strong>Origin</strong><span>India</span></li>
-                <li><strong>Packaging Sizes</strong><span>500 g, 1 kg, 2 kg, 25 kg</span></li>
-                <li><strong>Bulk Order</strong><span>Available (Private Label Ready)</span></li>
-              </ul>
-              <div class="product-meta">
-                <span class="product-hsn">HSN: 0713 60 00</span>
-                <button type="button" class="product-quote-link" data-quote-product="Toor Dal & Split Urad Dal">Request Quote</button>
-              </div>
-            </div>
-            <span class="product-accent-bar" aria-hidden="true"></span>
-          </article>
-
-          <!-- Spices & Seasonings -->
-          <article class="product-card hover-lift reveal" data-category="spices-seasonings" data-product="Salem Turmeric Fingers & Powder">
-            <div class="product-img">
-              <img src="assets/images/prod-turmeric.jpg" alt="Salem dried turmeric fingers and vibrant golden turmeric powder" loading="lazy" />
-              <div class="product-img-overlay"></div>
-              <span class="product-cat-badge">Spices &amp; Seasonings</span>
-              <span class="product-arrow" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </span>
-              <div class="product-img-caption">
-                <p>Origin: India (Tamil Nadu)</p>
-                <h3>Salem Turmeric Fingers</h3>
-              </div>
-            </div>
-            <div class="product-body">
-              <p class="product-tagline">Vibrant high-curcumin golden spice</p>
-              <p class="product-desc">
-                Double-polished whole turmeric fingers and cold-ground fine powder tested for natural colour and purity.
-              </p>
-              <ul class="product-specs">
-                <li><strong>Origin</strong><span>India</span></li>
-                <li><strong>Packaging Sizes</strong><span>100 g, 500 g, 5 kg, 25 kg</span></li>
-                <li><strong>Bulk Order</strong><span>Available</span></li>
-              </ul>
-              <div class="product-meta">
-                <span class="product-hsn">HSN: 0910 30 20</span>
-                <button type="button" class="product-quote-link" data-quote-product="Salem Turmeric Fingers & Powder">Request Quote</button>
-              </div>
-            </div>
-            <span class="product-accent-bar" aria-hidden="true"></span>
-          </article>
-
-          <article class="product-card hover-lift reveal" data-category="spices-seasonings" data-product="Tellicherry Black Pepper">
-            <div class="product-img">
-              <img src="assets/images/prod-black-pepper.jpg" alt="Whole Tellicherry black peppercorns" loading="lazy" />
-              <div class="product-img-overlay"></div>
-              <span class="product-cat-badge">Spices &amp; Seasonings</span>
-              <span class="product-arrow" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </span>
-              <div class="product-img-caption">
-                <p>Origin: India</p>
-                <h3>Tellicherry Black Pepper</h3>
-              </div>
-            </div>
-            <div class="product-body">
-              <p class="product-tagline">Sun-dried bold aromatic berries</p>
-              <p class="product-desc">
-                High-piperine, bold graded whole black peppercorns packed in moisture-barrier liners for export shelf stability.
-              </p>
-              <ul class="product-specs">
-                <li><strong>Origin</strong><span>India</span></li>
-                <li><strong>Packaging Sizes</strong><span>250 g, 1 kg, 10 kg, 25 kg</span></li>
-                <li><strong>Bulk Order</strong><span>Available</span></li>
-              </ul>
-              <div class="product-meta">
-                <span class="product-hsn">HSN: 0904 11 40</span>
-                <button type="button" class="product-quote-link" data-quote-product="Tellicherry Black Pepper">Request Quote</button>
-              </div>
-            </div>
-            <span class="product-accent-bar" aria-hidden="true"></span>
-          </article>
-
-          <article class="product-card hover-lift reveal" data-category="spices-seasonings" data-product="Guntur Whole Red Chillies">
-            <div class="product-img">
-              <img src="assets/images/prod-red-chilli.jpg" alt="Sun-dried Indian whole red chillies in sacks" loading="lazy" />
-              <div class="product-img-overlay"></div>
-              <span class="product-cat-badge">Spices &amp; Seasonings</span>
-              <span class="product-arrow" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </span>
-              <div class="product-img-caption">
-                <p>Origin: India</p>
-                <h3>Guntur Whole Red Chillies</h3>
-              </div>
-            </div>
-            <div class="product-body">
-              <p class="product-tagline">Deep crimson ASTA colour &amp; heat</p>
-              <p class="product-desc">
-                Sun-cured S4 and Teja chillies screened for export quality and available stemless or with-stem in custom cartons.
-              </p>
-              <ul class="product-specs">
-                <li><strong>Origin</strong><span>India</span></li>
-                <li><strong>Packaging Sizes</strong><span>500 g, 1 kg, 5 kg, 10 kg</span></li>
-                <li><strong>Bulk Order</strong><span>Available</span></li>
-              </ul>
-              <div class="product-meta">
-                <span class="product-hsn">HSN: 0904 21 10</span>
-                <button type="button" class="product-quote-link" data-quote-product="Guntur Whole Red Chillies">Request Quote</button>
-              </div>
-            </div>
-            <span class="product-accent-bar" aria-hidden="true"></span>
-          </article>
-
-          <article class="product-card hover-lift reveal" data-category="spices-seasonings" data-product="Idukki Green Cardamom">
-            <div class="product-img">
-              <img src="assets/images/prod-cardamom.jpg" alt="Plump green cardamom pods" loading="lazy" />
-              <div class="product-img-overlay"></div>
-              <span class="product-cat-badge">Spices &amp; Seasonings</span>
-              <span class="product-arrow" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </span>
-              <div class="product-img-caption">
-                <p>Origin: India</p>
-                <h3>Idukki Green Cardamom</h3>
-              </div>
-            </div>
-            <div class="product-body">
-              <p class="product-tagline">Essential-oil rich emerald pods</p>
-              <p class="product-desc">
-                Vacuum-sealed 7 mm and 8 mm bold green cardamom pods preserving sweet floral aroma for global spice packers.
-              </p>
-              <ul class="product-specs">
-                <li><strong>Origin</strong><span>India</span></li>
-                <li><strong>Packaging Sizes</strong><span>100 g, 500 g, 1 kg, 5 kg</span></li>
-                <li><strong>Bulk Order</strong><span>Available</span></li>
-              </ul>
-              <div class="product-meta">
-                <span class="product-hsn">HSN: 0908 31 20</span>
-                <button type="button" class="product-quote-link" data-quote-product="Idukki Green Cardamom">Request Quote</button>
-              </div>
-            </div>
-            <span class="product-accent-bar" aria-hidden="true"></span>
-          </article>
-
-          <!-- Traditional Oils -->
-          <article class="product-card hover-lift reveal" data-category="traditional-oils" data-product="Cold-Pressed Groundnut Oil">
-            <div class="product-img">
-              <img src="assets/images/oil-groundnut.jpg" alt="Cold-pressed groundnut oil in glass bottle and brass bowl" loading="lazy" />
-              <div class="product-img-overlay"></div>
-              <span class="product-cat-badge">Traditional Oils</span>
-              <span class="product-arrow" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </span>
-              <div class="product-img-caption">
-                <p>Origin: India (Tamil Nadu)</p>
-                <h3>Cold-Pressed Groundnut Oil</h3>
-              </div>
-            </div>
-            <div class="product-body">
-              <p class="product-tagline">Unrefined, naturally nutty aroma</p>
-              <p class="product-desc">
-                Carefully cold-pressed from sun-dried Indian peanuts without chemical solvents, filtered for clean everyday cooking.
-              </p>
-              <ul class="product-specs">
-                <li><strong>Origin</strong><span>India</span></li>
-                <li><strong>Packaging Sizes</strong><span>500 ml, 1 L, 5 L, 15 L, 200 L</span></li>
-                <li><strong>Bulk Order</strong><span>Available</span></li>
-              </ul>
-              <div class="product-meta">
-                <span class="product-hsn">HSN: 1508 90 91</span>
-                <button type="button" class="product-quote-link" data-quote-product="Cold-Pressed Groundnut Oil">Request Quote</button>
-              </div>
-            </div>
-            <span class="product-accent-bar" aria-hidden="true"></span>
-          </article>
-
-          <article class="product-card hover-lift reveal" data-category="traditional-oils" data-product="Cold-Pressed Sesame Oil">
-            <div class="product-img">
-              <img src="assets/images/oil-sesame.jpg" alt="Cold-pressed amber sesame oil beside sesame seeds" loading="lazy" />
-              <div class="product-img-overlay"></div>
-              <span class="product-cat-badge">Traditional Oils</span>
-              <span class="product-arrow" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </span>
-              <div class="product-img-caption">
-                <p>Origin: India (Tamil Nadu)</p>
-                <h3>Cold-Pressed Sesame Oil</h3>
-              </div>
-            </div>
-            <div class="product-body">
-              <p class="product-tagline">Rich amber gingelly oil</p>
-              <p class="product-desc">
-                Pressed from select Indian sesame seeds preserving natural aroma and freshness for retail and culinary buyers.
-              </p>
-              <ul class="product-specs">
-                <li><strong>Origin</strong><span>India</span></li>
-                <li><strong>Packaging Sizes</strong><span>500 ml, 1 L, 5 L, 15 L</span></li>
-                <li><strong>Bulk Order</strong><span>Available</span></li>
-              </ul>
-              <div class="product-meta">
-                <span class="product-hsn">HSN: 1515 50 91</span>
-                <button type="button" class="product-quote-link" data-quote-product="Cold-Pressed Sesame Oil">Request Quote</button>
-              </div>
-            </div>
-            <span class="product-accent-bar" aria-hidden="true"></span>
-          </article>
-
-          <article class="product-card hover-lift reveal" data-category="traditional-oils" data-product="Coconut Oil">
-            <div class="product-img">
-              <img src="assets/images/oil-coconut.jpg" alt="Pure Indian coconut oil with fresh halved coconuts" loading="lazy" />
-              <div class="product-img-overlay"></div>
-              <span class="product-cat-badge">Traditional Oils</span>
-              <span class="product-arrow" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </span>
-              <div class="product-img-caption">
-                <p>Origin: India (Tamil Nadu)</p>
-                <h3>Coconut Oil</h3>
-              </div>
-            </div>
-            <div class="product-body">
-              <p class="product-tagline">Crystal-clear copra &amp; virgin grades</p>
-              <p class="product-desc">
-                Pure coconut oil processed from sun-dried Tamil Nadu copra, sealed in food-grade jars, tins, and export drums.
-              </p>
-              <ul class="product-specs">
-                <li><strong>Origin</strong><span>India</span></li>
-                <li><strong>Packaging Sizes</strong><span>500 ml, 1 L, 5 L, 15 L, 200 L</span></li>
-                <li><strong>Bulk Order</strong><span>Available</span></li>
-              </ul>
-              <div class="product-meta">
-                <span class="product-hsn">HSN: 1513 19 00</span>
-                <button type="button" class="product-quote-link" data-quote-product="Coconut Oil">Request Quote</button>
-              </div>
-            </div>
-            <span class="product-accent-bar" aria-hidden="true"></span>
-          </article>
-
-          <!-- Nuts & Specialty Products -->
-          <article class="product-card hover-lift reveal" data-category="nuts-specialty" data-product="W240 & W320 Cashew Kernels">
-            <div class="product-img">
-              <img src="assets/images/prod-cashews.jpg" alt="Whole Indian cashew nut kernels on dark slate" loading="lazy" />
-              <div class="product-img-overlay"></div>
-              <span class="product-cat-badge">Nuts &amp; Specialty</span>
-              <span class="product-arrow" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </span>
-              <div class="product-img-caption">
-                <p>Origin: India</p>
-                <h3>W240 &amp; W320 Cashew Kernels</h3>
-              </div>
-            </div>
-            <div class="product-body">
-              <p class="product-tagline">Crisp ivory whole cashew nuts</p>
-              <p class="product-desc">
-                Export-grade W240 and W320 whole cashew kernels nitrogen-flushed in vacuum pouches and 10 kg tins.
-              </p>
-              <ul class="product-specs">
-                <li><strong>Origin</strong><span>India</span></li>
-                <li><strong>Packaging Sizes</strong><span>250 g, 500 g, 1 kg, 10 kg Tin</span></li>
-                <li><strong>Bulk Order</strong><span>Available</span></li>
-              </ul>
-              <div class="product-meta">
-                <span class="product-hsn">HSN: 0801 32 20</span>
-                <button type="button" class="product-quote-link" data-quote-product="W240 & W320 Cashew Kernels">Request Quote</button>
-              </div>
-            </div>
-            <span class="product-accent-bar" aria-hidden="true"></span>
-          </article>
-
-          <article class="product-card hover-lift reveal" data-category="nuts-specialty" data-product="Organic Palm Jaggery (Karupatti)">
-            <div class="product-img">
-              <img src="assets/images/prod-jaggery.jpg" alt="Traditional Indian palm jaggery blocks" loading="lazy" />
-              <div class="product-img-overlay"></div>
-              <span class="product-cat-badge">Nuts &amp; Specialty</span>
-              <span class="product-arrow" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </span>
-              <div class="product-img-caption">
-                <p>Origin: India (Tamil Nadu)</p>
-                <h3>Udangudi Palm Jaggery</h3>
-              </div>
-            </div>
-            <div class="product-body">
-              <p class="product-tagline">Unrefined mineral-rich natural sweetener</p>
-              <p class="product-desc">
-                Slow-evaporated palm nectar blocks and natural cane jaggery powder free from chemical clarifiers.
-              </p>
-              <ul class="product-specs">
-                <li><strong>Origin</strong><span>India</span></li>
-                <li><strong>Packaging Sizes</strong><span>500 g, 1 kg, 5 kg, 20 kg</span></li>
-                <li><strong>Bulk Order</strong><span>Available</span></li>
-              </ul>
-              <div class="product-meta">
-                <span class="product-hsn">HSN: 1701 13 10</span>
-                <button type="button" class="product-quote-link" data-quote-product="Organic Palm Jaggery (Karupatti)">Request Quote</button>
-              </div>
-            </div>
-            <span class="product-accent-bar" aria-hidden="true"></span>
-          </article>
-
-          <article class="product-card hover-lift reveal" data-category="nuts-specialty" data-product="Seedless Tamarind Slabs">
-            <div class="product-img">
-              <img src="assets/images/prod-tamarind.jpg" alt="Seedless Indian tamarind slabs and pods" loading="lazy" />
-              <div class="product-img-overlay"></div>
-              <span class="product-cat-badge">Nuts &amp; Specialty</span>
-              <span class="product-arrow" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </span>
-              <div class="product-img-caption">
-                <p>Origin: India</p>
-                <h3>Seedless Tamarind Slabs</h3>
-              </div>
-            </div>
-            <div class="product-body">
-              <p class="product-tagline">De-seeded culinary &amp; foodservice staple</p>
-              <p class="product-desc">
-                Cleanly pressed, fibre-free tamarind blocks packed in hygienic retail trays and 5 kg wholesale cartons.
-              </p>
-              <ul class="product-specs">
-                <li><strong>Origin</strong><span>India</span></li>
-                <li><strong>Packaging Sizes</strong><span>200 g, 500 g, 1 kg, 5 kg</span></li>
-                <li><strong>Bulk Order</strong><span>Available</span></li>
-              </ul>
-              <div class="product-meta">
-                <span class="product-hsn">HSN: 0813 40 10</span>
-                <button type="button" class="product-quote-link" data-quote-product="Seedless Tamarind Slabs">Request Quote</button>
-              </div>
-            </div>
-            <span class="product-accent-bar" aria-hidden="true"></span>
-          </article>
-        </div>
-
-        <div class="products-footer reveal">
-          <a href="#contact" class="catalog-link">
-            <span>Request Full Product &amp; Export Catalogue</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Traditional Oil Section -->
-    <section class="oils-showcase" id="traditional-oils">
-      <div class="oils-showcase-bg" aria-hidden="true"></div>
-      <div class="oils-showcase-inner">
-        <div class="oils-showcase-header reveal">
-          <div class="oils-showcase-header-text">
-            <p class="oils-kicker">Traditional Indian Oils</p>
-            <h2 class="oils-title">
-              Traditional Indian Oils, <span>Carefully Processed.</span>
-            </h2>
-          </div>
-          <p class="oils-lede">
-            Discover authentic Indian traditional oils, processed with attention to quality and freshness—available
-            in retail bottles, catering tins, and bulk export drums.
-          </p>
-        </div>
-
-        <div class="oils-split reveal">
-          <!-- Large Oil Stage -->
-          <div class="oils-stage">
-            <div class="oils-stage-frame">
-              <span class="oils-stage-watermark" id="oil-watermark" aria-hidden="true">01</span>
-              <div class="oils-poster">
+            <div class="intro-photo--stack">
+              <div class="intro-photo--inset">
                 <img
-                  id="oil-main-img"
-                  src="assets/images/oil-groundnut.jpg"
-                  alt="Cold-Pressed Groundnut Oil in glass bottle and brass bowl"
+                  src="assets/images/about-facility.jpg"
+                  alt="Export-grade kraft bags and stainless steel agricultural inspection trays"
+                  loading="lazy"
                 />
               </div>
-              <div class="oils-stage-controls">
-                <button type="button" class="oils-nav-btn" id="oil-prev" aria-label="Previous oil">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="15 18 9 12 15 6"></polyline>
-                  </svg>
-                </button>
-                <button type="button" class="oils-nav-btn" id="oil-next" aria-label="Next oil">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                  </svg>
-                </button>
+              <div class="intro-note">
+                <span>Our Mandate</span>
+                <p>
+                  Delivering consistent Indian pulses, rice, cereals, and spices through transparent sourcing and
+                  flexible export packaging.
+                </p>
               </div>
             </div>
-
-            <!-- Selector Rail -->
-            <div class="oils-rail">
-              <div class="oils-rail-meta">
-                <span id="oil-rail-name">Cold-Pressed Groundnut Oil</span>
-                <em id="oil-rail-counter">01 / 03</em>
-              </div>
-              <div class="oils-tabs" role="tablist" aria-label="Traditional Indian oil varieties">
-                <button type="button" class="oils-tab is-active" data-oil-index="0" role="tab" aria-selected="true">
-                  <span class="oils-tab-thumb">
-                    <img src="assets/images/oil-groundnut.jpg" alt="Cold-Pressed Groundnut Oil" />
-                  </span>
-                  <span class="oils-tab-label">Groundnut Oil</span>
-                </button>
-                <button type="button" class="oils-tab" data-oil-index="1" role="tab" aria-selected="false">
-                  <span class="oils-tab-thumb">
-                    <img src="assets/images/oil-sesame.jpg" alt="Cold-Pressed Sesame Oil" />
-                  </span>
-                  <span class="oils-tab-label">Sesame Oil</span>
-                </button>
-                <button type="button" class="oils-tab" data-oil-index="2" role="tab" aria-selected="false">
-                  <span class="oils-tab-thumb">
-                    <img src="assets/images/oil-coconut.jpg" alt="Coconut Oil" />
-                  </span>
-                  <span class="oils-tab-label">Coconut Oil</span>
-                </button>
-              </div>
-              <div class="oils-progress" aria-hidden="true">
-                <span class="oils-progress-bar" id="oil-progress-bar" style="width: 33.33%"></span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Oil Details & Packaging Sizes -->
-          <div class="oils-details-card">
-            <span class="oils-detail-badge" id="oil-origin-badge">Tamil Nadu, India</span>
-            <h3 class="oils-detail-heading" id="oil-detail-title">Cold-Pressed Groundnut Oil</h3>
-            <p class="oils-detail-copy" id="oil-detail-desc">
-              Carefully pressed from selected Indian groundnuts without chemical solvents, preserving natural nutty
-              flavour and freshness for domestic wholesale and international export buyers.
-            </p>
-
-            <div class="oils-varieties-mini">
-              <div class="oil-mini-item">
-                <strong>Cold-Pressed Groundnut Oil</strong>
-                <span>Selected Indian peanuts, naturally filtered</span>
-              </div>
-              <div class="oil-mini-item">
-                <strong>Cold-Pressed Sesame Oil</strong>
-                <span>Authentic gingelly aroma and golden clarity</span>
-              </div>
-              <div class="oil-mini-item">
-                <strong>Coconut Oil</strong>
-                <span>Pure Tamil Nadu copra, food-grade sealed</span>
-              </div>
-            </div>
-
-            <div class="oils-packaging">
-              <span class="oils-pack-label">Available Export Packaging Sizes</span>
-              <div class="oils-pack-chips">
-                <span>500 ml Glass / PET</span>
-                <span>1 Litre Retail Bottle</span>
-                <span>5 Litre Jerry Can</span>
-                <span>15 Litre Food Tin</span>
-                <span>200 Litre Bulk Drum</span>
-              </div>
-            </div>
-
-            <a href="#contact" class="btn-luxe oils-cta-btn" id="oil-quote-btn">
-              <span>Request an Export Quote</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Global Export Markets & Export Journey -->
-    <section class="process" id="global-export">
-      <div class="process-inner">
-        <div class="process-header reveal">
-          <span class="section-eyebrow">Global Export Markets</span>
-          <h2 class="section-heading centered">Connecting India to the World.</h2>
-          <p class="section-body centered">
-            We aim to supply authentic Indian food products to international wholesalers, distributors, retailers
-            and food businesses across the globe.
-          </p>
-        </div>
+    <!-- 5. Product Catalogue -->
+    <section class="catalogue-section" id="products">
+      <div class="container">
+        <div class="catalogue-head reveal">
+          <div>
+            <p class="eyebrow eyebrow--dark">Export Range</p>
+            <h2 class="section-title">Product Catalogue</h2>
+            <p class="section-lead">
+              Carefully graded Indian pulses, rice varieties, and whole spices packed to export specifications.
+            </p>
+          </div>
 
-        <div class="markets-strip reveal" aria-label="Target International Market Regions">
-          <h3>Export Destination: Worldwide &ndash; All Countries</h3>
-          <p>
-            From our sourcing base in India, we prepare export consignments for international food buyers across
-            key global regions, subject to destination import requirements:
-          </p>
-          <div class="markets-pills">
-            <span class="market-pill">North America</span>
-            <span class="market-pill">Europe</span>
-            <span class="market-pill">Middle East</span>
-            <span class="market-pill">Africa</span>
-            <span class="market-pill">Asia-Pacific</span>
-            <span class="market-pill">Australia &amp; New Zealand</span>
-            <span class="market-pill">South America</span>
+          <div class="filter-tabs" role="tablist" aria-label="Filter export products by category">
+            <button type="button" class="filter-tab is-active" data-category="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-tab" data-category="pulses-lentils" role="tab" aria-selected="false">Pulses &amp; Lentils</button>
+            <button type="button" class="filter-tab" data-category="rice-cereals" role="tab" aria-selected="false">Rice &amp; Cereals</button>
+            <button type="button" class="filter-tab" data-category="spices-seasonings" role="tab" aria-selected="false">Spices &amp; Seasonings</button>
           </div>
         </div>
 
-        <div class="process-header reveal">
-          <span class="section-eyebrow">Export Journey</span>
-          <h2 class="section-heading centered">From Indian Farms to Your Country.</h2>
-          <p class="section-body centered">
-            A clear six-step export workflow from sourcing in India to international freight and delivery to your destination country.
+        <p class="catalogue-status" id="catalogue-status" aria-live="polite">
+          Showing 11 Indian export products across 3 categories
+        </p>
+
+        <div class="catalogue-grid" id="catalogue-grid">
+          <!-- Pulses & Lentils (Packaging: 1 kg and 5 kg) -->
+          <article class="item-card reveal" data-category="pulses-lentils" data-product="Split Lentils &amp; Toor Dal">
+            <div class="item-card__media">
+              <img src="assets/images/prod-pulses.jpg" alt="Assorted Indian split lentils and pulses" loading="lazy" />
+            </div>
+            <div class="item-card__body">
+              <span class="item-card__cat">Pulses &amp; Lentils</span>
+              <h3 class="item-card__title">Indian Split Lentils &amp; Toor Dal</h3>
+              <p class="item-card__desc">
+                Machine-cleaned split pigeon peas and red &amp; green lentils sorted for uniform size and clean cooking performance.
+              </p>
+              <div class="item-card__meta">
+                <div class="item-card__meta-row"><span>Origin</span><strong>India</strong></div>
+                <div class="item-card__meta-row"><span>Packaging</span><strong>1 kg and 5 kg</strong></div>
+              </div>
+              <button type="button" class="btn btn--forest item-card__btn" data-quote-product="Indian Split Lentils & Toor Dal">
+                Request Quote
+              </button>
+            </div>
+          </article>
+
+          <article class="item-card reveal" data-category="pulses-lentils" data-product="Whole Black Gram (Urad)">
+            <div class="item-card__media">
+              <img src="assets/images/prod-urad-dal.jpg" alt="Whole Indian black gram urad beans" loading="lazy" />
+            </div>
+            <div class="item-card__body">
+              <span class="item-card__cat">Pulses &amp; Lentils</span>
+              <h3 class="item-card__title">Whole Black Gram (Urad)</h3>
+              <p class="item-card__desc">
+                Export-grade whole black urad pulses cleaned and graded for South Asian retail shelves and food manufacturing.
+              </p>
+              <div class="item-card__meta">
+                <div class="item-card__meta-row"><span>Origin</span><strong>India</strong></div>
+                <div class="item-card__meta-row"><span>Packaging</span><strong>1 kg and 5 kg</strong></div>
+              </div>
+              <button type="button" class="btn btn--forest item-card__btn" data-quote-product="Whole Black Gram (Urad)">
+                Request Quote
+              </button>
+            </div>
+          </article>
+
+          <article class="item-card reveal" data-category="pulses-lentils" data-product="Whole Green Moong Beans">
+            <div class="item-card__media">
+              <img src="assets/images/prod-moong-dal.jpg" alt="Whole green moong mung beans" loading="lazy" />
+            </div>
+            <div class="item-card__body">
+              <span class="item-card__cat">Pulses &amp; Lentils</span>
+              <h3 class="item-card__title">Whole Green Moong Beans</h3>
+              <p class="item-card__desc">
+                Naturally glossy green mung beans screened for uniform kernel weight, low moisture, and sprouting suitability.
+              </p>
+              <div class="item-card__meta">
+                <div class="item-card__meta-row"><span>Origin</span><strong>India</strong></div>
+                <div class="item-card__meta-row"><span>Packaging</span><strong>1 kg and 5 kg</strong></div>
+              </div>
+              <button type="button" class="btn btn--forest item-card__btn" data-quote-product="Whole Green Moong Beans">
+                Request Quote
+              </button>
+            </div>
+          </article>
+
+          <!-- Rice & Cereals (Packaging: 5 kg, 10 kg and 20 kg) -->
+          <article class="item-card reveal" data-category="rice-cereals" data-product="Aged Ponni Boiled Rice">
+            <div class="item-card__media">
+              <img src="assets/images/prod-ponni-rice.jpg" alt="Aged Ponni Boiled Rice grains in wooden scoop" loading="lazy" />
+            </div>
+            <div class="item-card__body">
+              <span class="item-card__cat">Rice &amp; Cereals</span>
+              <h3 class="item-card__title">Aged Ponni Boiled Rice</h3>
+              <p class="item-card__desc">
+                Sortex-cleaned, naturally aged South Indian parboiled rice delivering light, non-sticky cooked grains.
+              </p>
+              <div class="item-card__meta">
+                <div class="item-card__meta-row"><span>Origin</span><strong>India</strong></div>
+                <div class="item-card__meta-row"><span>Packaging</span><strong>5 kg, 10 kg and 20 kg</strong></div>
+              </div>
+              <button type="button" class="btn btn--forest item-card__btn" data-quote-product="Aged Ponni Boiled Rice">
+                Request Quote
+              </button>
+            </div>
+          </article>
+
+          <article class="item-card reveal" data-category="rice-cereals" data-product="Seeraga Samba Rice">
+            <div class="item-card__media">
+              <img src="assets/images/prod-seeraga-samba.jpg" alt="Aromatic Seeraga Samba short-grain rice" loading="lazy" />
+            </div>
+            <div class="item-card__body">
+              <span class="item-card__cat">Rice &amp; Cereals</span>
+              <h3 class="item-card__title">Seeraga Samba Rice</h3>
+              <p class="item-card__desc">
+                Fragrant fine-grain Indian culinary rice valued by international hospitality and specialty food buyers.
+              </p>
+              <div class="item-card__meta">
+                <div class="item-card__meta-row"><span>Origin</span><strong>India</strong></div>
+                <div class="item-card__meta-row"><span>Packaging</span><strong>5 kg, 10 kg and 20 kg</strong></div>
+              </div>
+              <button type="button" class="btn btn--forest item-card__btn" data-quote-product="Seeraga Samba Rice">
+                Request Quote
+              </button>
+            </div>
+          </article>
+
+          <article class="item-card reveal" data-category="rice-cereals" data-product="Idli Parboiled Rice">
+            <div class="item-card__media">
+              <img src="assets/images/prod-idli-rice.jpg" alt="Parboiled white Idli rice in woven basket" loading="lazy" />
+            </div>
+            <div class="item-card__body">
+              <span class="item-card__cat">Rice &amp; Cereals</span>
+              <h3 class="item-card__title">Idli Parboiled Rice</h3>
+              <p class="item-card__desc">
+                Plump, consistently parboiled short-grain rice selected for smooth fermentation and catering performance.
+              </p>
+              <div class="item-card__meta">
+                <div class="item-card__meta-row"><span>Origin</span><strong>India</strong></div>
+                <div class="item-card__meta-row"><span>Packaging</span><strong>5 kg, 10 kg and 20 kg</strong></div>
+              </div>
+              <button type="button" class="btn btn--forest item-card__btn" data-quote-product="Idli Parboiled Rice">
+                Request Quote
+              </button>
+            </div>
+          </article>
+
+          <article class="item-card reveal" data-category="rice-cereals" data-product="Indian Finger Millet (Ragi)">
+            <div class="item-card__media">
+              <img src="assets/images/prod-millets.jpg" alt="Indian finger millet ragi grains" loading="lazy" />
+            </div>
+            <div class="item-card__body">
+              <span class="item-card__cat">Rice &amp; Cereals</span>
+              <h3 class="item-card__title">Indian Finger Millet (Ragi)</h3>
+              <p class="item-card__desc">
+                Cleaned ancient Indian dryland millet grains prepared for whole-grain millers and health food importers.
+              </p>
+              <div class="item-card__meta">
+                <div class="item-card__meta-row"><span>Origin</span><strong>India</strong></div>
+                <div class="item-card__meta-row"><span>Packaging</span><strong>5 kg, 10 kg and 20 kg</strong></div>
+              </div>
+              <button type="button" class="btn btn--forest item-card__btn" data-quote-product="Indian Finger Millet (Ragi)">
+                Request Quote
+              </button>
+            </div>
+          </article>
+
+          <!-- Spices & Seasonings (Packaging: Up to 1 kg) -->
+          <article class="item-card reveal" data-category="spices-seasonings" data-product="Turmeric Fingers &amp; Powder">
+            <div class="item-card__media">
+              <img src="assets/images/prod-turmeric.jpg" alt="Indian dried turmeric fingers and ground turmeric" loading="lazy" />
+            </div>
+            <div class="item-card__body">
+              <span class="item-card__cat">Spices &amp; Seasonings</span>
+              <h3 class="item-card__title">Turmeric Fingers &amp; Powder</h3>
+              <p class="item-card__desc">
+                Deep golden Indian turmeric fingers and finely milled powder screened for purity and natural colour.
+              </p>
+              <div class="item-card__meta">
+                <div class="item-card__meta-row"><span>Origin</span><strong>India</strong></div>
+                <div class="item-card__meta-row"><span>Packaging</span><strong>Up to 1 kg</strong></div>
+              </div>
+              <button type="button" class="btn btn--forest item-card__btn" data-quote-product="Turmeric Fingers & Powder">
+                Request Quote
+              </button>
+            </div>
+          </article>
+
+          <article class="item-card reveal" data-category="spices-seasonings" data-product="Whole Black Pepper">
+            <div class="item-card__media">
+              <img src="assets/images/prod-black-pepper.jpg" alt="Whole Indian black peppercorns" loading="lazy" />
+            </div>
+            <div class="item-card__body">
+              <span class="item-card__cat">Spices &amp; Seasonings</span>
+              <h3 class="item-card__title">Whole Black Pepper</h3>
+              <p class="item-card__desc">
+                Sun-dried bold Indian peppercorns graded for aroma, clean berry size, and sealed moisture protection.
+              </p>
+              <div class="item-card__meta">
+                <div class="item-card__meta-row"><span>Origin</span><strong>India</strong></div>
+                <div class="item-card__meta-row"><span>Packaging</span><strong>Up to 1 kg</strong></div>
+              </div>
+              <button type="button" class="btn btn--forest item-card__btn" data-quote-product="Whole Black Pepper">
+                Request Quote
+              </button>
+            </div>
+          </article>
+
+          <article class="item-card reveal" data-category="spices-seasonings" data-product="Dried Whole Red Chillies">
+            <div class="item-card__media">
+              <img src="assets/images/prod-red-chilli.jpg" alt="Sun-dried Indian whole red chillies" loading="lazy" />
+            </div>
+            <div class="item-card__body">
+              <span class="item-card__cat">Spices &amp; Seasonings</span>
+              <h3 class="item-card__title">Dried Whole Red Chillies</h3>
+              <p class="item-card__desc">
+                Vibrant sun-cured Indian red chillies sorted for rich colour, natural pungency, and clean stem presentation.
+              </p>
+              <div class="item-card__meta">
+                <div class="item-card__meta-row"><span>Origin</span><strong>India</strong></div>
+                <div class="item-card__meta-row"><span>Packaging</span><strong>Up to 1 kg</strong></div>
+              </div>
+              <button type="button" class="btn btn--forest item-card__btn" data-quote-product="Dried Whole Red Chillies">
+                Request Quote
+              </button>
+            </div>
+          </article>
+
+          <article class="item-card reveal" data-category="spices-seasonings" data-product="Green Cardamom Pods">
+            <div class="item-card__media">
+              <img src="assets/images/prod-cardamom.jpg" alt="Whole Indian green cardamom pods" loading="lazy" />
+            </div>
+            <div class="item-card__body">
+              <span class="item-card__cat">Spices &amp; Seasonings</span>
+              <h3 class="item-card__title">Green Cardamom Pods</h3>
+              <p class="item-card__desc">
+                Aromatic emerald green cardamom pods sealed in aroma-lock barrier pouches for global spice traders.
+              </p>
+              <div class="item-card__meta">
+                <div class="item-card__meta-row"><span>Origin</span><strong>India</strong></div>
+                <div class="item-card__meta-row"><span>Packaging</span><strong>Up to 1 kg</strong></div>
+              </div>
+              <button type="button" class="btn btn--forest item-card__btn" data-quote-product="Green Cardamom Pods">
+                Request Quote
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Why Choose Us -->
+    <section class="pillars-section" id="why-us">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <p class="eyebrow eyebrow--dark">Why Choose Us</p>
+          <h2 class="section-title">Disciplined Export Standards From Origin to Port</h2>
+          <p class="section-lead">
+            Four operational pillars guiding how we source, process, package, and export Indian agricultural goods.
           </p>
         </div>
 
-        <div class="process-grid">
-          <article class="process-card hover-lift reveal">
-            <span class="process-bg-num" aria-hidden="true">01</span>
-            <div class="process-num-badge" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        <div class="pillars-grid">
+          <article class="pillar-card reveal">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
               </svg>
             </div>
-            <span class="process-step-tag">Step 01</span>
-            <h3>Product Sourcing in India</h3>
+            <h3>Indian Agricultural Sourcing</h3>
             <p>
-              Direct procurement from trusted Indian farmers, millers, and agricultural suppliers across India.
+              Direct procurement from established farming belts and regional suppliers across India for reliable harvest quality.
             </p>
           </article>
 
-          <article class="process-card hover-lift reveal">
-            <span class="process-bg-num" aria-hidden="true">02</span>
-            <div class="process-num-badge" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <article class="pillar-card reveal">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9 11l3 3L22 4"></path>
                 <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
               </svg>
             </div>
-            <span class="process-step-tag">Step 02</span>
-            <h3>Quality Inspection</h3>
+            <h3>Quality-Focused Processing</h3>
             <p>
-              Careful inspection of moisture, purity, grading, and product specifications prior to processing.
+              Careful cleaning, grading, moisture inspection, and batch verification tailored to buyer specifications.
             </p>
           </article>
 
-          <article class="process-card hover-lift reveal">
-            <span class="process-bg-num" aria-hidden="true">03</span>
-            <div class="process-num-badge" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <article class="pillar-card reveal">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
                 <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
               </svg>
             </div>
-            <span class="process-step-tag">Step 03</span>
-            <h3>Processing &amp; Packaging</h3>
+            <h3>Flexible Packaging Solutions</h3>
             <p>
-              Cleaning, grading, and packing in bulk sacks, retail packs, private label pouches, or custom packaging.
+              Structured export packs across pulses (1 kg &amp; 5 kg), rice (5 kg, 10 kg &amp; 20 kg), and spices (up to 1 kg).
             </p>
           </article>
 
-          <article class="process-card hover-lift reveal">
-            <span class="process-bg-num" aria-hidden="true">04</span>
-            <div class="process-num-badge" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-              </svg>
-            </div>
-            <span class="process-step-tag">Step 04</span>
-            <h3>Export Documentation</h3>
-            <p>
-              Preparation of Commercial Invoices, Packing Lists, Certificates of Origin, and applicable export paperwork.
-            </p>
-          </article>
-
-          <article class="process-card hover-lift reveal">
-            <span class="process-bg-num" aria-hidden="true">05</span>
-            <div class="process-num-badge" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>
-                <path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"></path>
-                <path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"></path>
-              </svg>
-            </div>
-            <span class="process-step-tag">Step 05</span>
-            <h3>International Freight</h3>
-            <p>
-              Coordinated sea and air freight dispatch from Indian ports via FCL, LCL, or air cargo options.
-            </p>
-          </article>
-
-          <article class="process-card hover-lift reveal">
-            <span class="process-bg-num" aria-hidden="true">06</span>
-            <div class="process-num-badge" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="1" y="3" width="15" height="13"></rect>
-                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
-                <circle cx="5.5" cy="18.5" r="2.5"></circle>
-                <circle cx="18.5" cy="18.5" r="2.5"></circle>
-              </svg>
-            </div>
-            <span class="process-step-tag">Step 06</span>
-            <h3>Delivery to Destination Country</h3>
-            <p>
-              Shipment handover and arrival coordination to your designated port or destination country worldwide.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Export Services Section -->
-    <section class="certifications" id="certifications">
-      <div class="cert-inner">
-        <div class="cert-header reveal">
-          <span class="section-eyebrow">Export Services &amp; Quality</span>
-          <h2 class="section-heading centered">End-to-End Indian Export Services</h2>
-          <p class="section-body centered">
-            Reliable supply solutions from India tailored to international wholesalers, retailers, and food brands
-            across all destination countries. Applicable regulatory and export compliance documents are arranged per shipment.
-          </p>
-        </div>
-
-        <div class="cert-grid">
-          <article class="cert-card cert-card--featured hover-lift reveal">
-            <div class="cert-badge-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-              </svg>
-            </div>
-            <span class="cert-tag">Container &amp; Pallet Loads</span>
-            <h3>Bulk Food Export</h3>
-            <p>
-              Export of rice, pulses, spices, traditional oils, and specialty goods in bulk bags, drums, and full or consolidated containers.
-            </p>
-          </article>
-
-          <article class="cert-card hover-lift reveal">
-            <div class="cert-badge-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <article class="pillar-card reveal">
+            <div class="pillar-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
                 <line x1="2" y1="12" x2="22" y2="12"></line>
                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
               </svg>
             </div>
-            <span class="cert-tag">B2B Distribution</span>
-            <h3>Wholesale Supply</h3>
+            <h3>Worldwide Export Support</h3>
             <p>
-              Consistent wholesale supply directly from Indian sourcing hubs for importers, supermarkets, and catering distributors.
-            </p>
-          </article>
-
-          <article class="cert-card hover-lift reveal">
-            <div class="cert-badge-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
-                <line x1="7" y1="7" x2="7.01" y2="7"></line>
-              </svg>
-            </div>
-            <span class="cert-tag">OEM &amp; Retail Branding</span>
-            <h3>Private Label Packaging</h3>
-            <p>
-              Pack authentic Indian food products under your own brand identity with market-appropriate nutrition and barcode layouts.
-            </p>
-          </article>
-
-          <article class="cert-card hover-lift reveal">
-            <div class="cert-badge-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                <path d="M3 9h18"></path>
-                <path d="M9 21V9"></path>
-              </svg>
-            </div>
-            <span class="cert-tag">Tailored Specifications</span>
-            <h3>Custom Packaging</h3>
-            <p>
-              Flexible pack weights and materials—from consumer pouches and glass jars to 25 kg kraft bags and food-grade tins.
-            </p>
-          </article>
-
-          <article class="cert-card hover-lift reveal">
-            <div class="cert-badge-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>
-                <path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"></path>
-              </svg>
-            </div>
-            <span class="cert-tag">Sea &amp; Air Freight</span>
-            <h3>International Logistics Coordination</h3>
-            <p>
-              Scheduled ocean FCL/LCL and air cargo coordination from Indian ports to international destinations worldwide.
-            </p>
-          </article>
-
-          <article class="cert-card hover-lift reveal">
-            <div class="cert-badge-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                <line x1="7" y1="9" x2="17" y2="9"></line>
-                <line x1="7" y1="13" x2="13" y2="13"></line>
-              </svg>
-            </div>
-            <span class="cert-tag">Customs Paperwork</span>
-            <h3>Export Documentation Support</h3>
-            <p>
-              Preparation of Commercial Invoices, Packing Lists, Certificates of Origin, and applicable export clearance paperwork.
-            </p>
-          </article>
-
-          <article class="cert-card hover-lift reveal">
-            <div class="cert-badge-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                <path d="m8 11 2 2 4-4"></path>
-              </svg>
-            </div>
-            <span class="cert-tag">Batch Verification</span>
-            <h3>Quality Inspection</h3>
-            <p>
-              Checking moisture levels, grading uniformity, weight tolerance, and seal integrity before container dispatch.
+              Coordinated ocean and air freight preparation along with applicable commercial export documentation.
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Mid-Page Trade CTA Banner -->
-    <section class="cta-section" aria-label="Wholesale Trade Call to Action">
-      <div class="cta-inner">
-        <div class="cta-box reveal">
-          <div class="cta-grain" aria-hidden="true"></div>
-          <div class="cta-blob" aria-hidden="true"></div>
-          <div class="cta-content">
-            <div class="cta-text">
-              <h2>Consolidate Your Next Export Shipment Directly From India.</h2>
-              <p>
-                Combine rice, spices, pulses, traditional oils, and specialty products in bulk or private-label packaging for worldwide delivery.
-              </p>
+    <!-- 7. India to Worldwide Export (Interactive World Map) -->
+    <section class="markets-section" id="global-markets">
+      <div class="container">
+        <div class="markets-layout">
+          <div class="reveal">
+            <p class="eyebrow">Global Trade Reach</p>
+            <h2 class="section-title section-title--light">Connecting Indian Agriculture to Global Markets.</h2>
+            <p class="section-lead section-lead--light">
+              Operating from India as our country of origin, Magil prepares export consignments for international
+              importers, wholesalers, and food brands across all major global regions. Select a region to highlight
+              its trade corridor from India.
+            </p>
+
+            <div class="markets-regions" role="group" aria-label="Target International Regions">
+              <button type="button" class="region-btn is-active" data-region="europe">Europe</button>
+              <button type="button" class="region-btn" data-region="middle-east">Middle East</button>
+              <button type="button" class="region-btn" data-region="north-america">North America</button>
+              <button type="button" class="region-btn" data-region="africa">Africa</button>
+              <button type="button" class="region-btn" data-region="asia-pacific">Asia-Pacific</button>
+              <button type="button" class="region-btn" data-region="australia">Australia</button>
+              <button type="button" class="region-btn" data-region="south-america">South America</button>
             </div>
-            <div class="cta-action">
-              <a href="#contact" class="cta-btn">
-                <span>Become an Import Partner</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
+
+            <p class="markets-disclaimer">
+              Routes illustrate international export destinations served upon trade enquiry and destination import compliance.
+            </p>
+          </div>
+
+          <div class="map-frame reveal">
+            <svg
+              class="map-svg"
+              viewBox="0 0 920 460"
+              role="img"
+              aria-label="World map highlighting India as origin with export routes to seven global regions"
+            >
+              <!-- Subtle Latitude / Longitude Grid -->
+              <g stroke="rgba(250,245,235,0.06)" stroke-width="1">
+                <line x1="0" y1="115" x2="920" y2="115" />
+                <line x1="0" y1="230" x2="920" y2="230" />
+                <line x1="0" y1="345" x2="920" y2="345" />
+                <line x1="230" y1="0" x2="230" y2="460" />
+                <line x1="460" y1="0" x2="460" y2="460" />
+                <line x1="690" y1="0" x2="690" y2="460" />
+              </g>
+
+              <!-- Stylized Continental Landmasses -->
+              <!-- North America -->
+              <path class="map-land" d="M68,78 L145,56 L248,62 L292,102 L262,146 L232,162 L212,196 L186,204 L164,182 L138,176 L112,138 L78,118 Z" />
+              <!-- Greenland -->
+              <path class="map-land" d="M308,30 L358,24 L378,50 L345,74 L315,64 Z" />
+              <!-- South America -->
+              <path class="map-land" d="M222,232 L266,232 L308,266 L296,326 L264,376 L242,414 L224,386 L220,322 L208,274 Z" />
+              <!-- Europe -->
+              <path class="map-land" d="M412,76 L458,56 L516,60 L542,92 L528,128 L496,138 L452,144 L424,132 L408,108 Z" />
+              <!-- Africa -->
+              <path class="map-land" d="M414,158 L478,154 L528,178 L544,226 L530,276 L504,344 L474,368 L450,334 L442,276 L402,236 L396,192 Z" />
+              <!-- Middle East & Asia -->
+              <path class="map-land" d="M526,142 L584,142 L614,172 L578,204 L542,194 Z" />
+              <path class="map-land" d="M542,64 L668,48 L792,68 L832,108 L796,158 L758,192 L724,224 L690,214 L662,198 L628,180 L578,152 L540,126 Z" />
+              <!-- Japan & Maritime SE Asia -->
+              <path class="map-land" d="M808,126 L824,114 L832,140 L814,154 Z" />
+              <path class="map-land" d="M712,244 L754,242 L772,262 L732,268 Z" />
+              <!-- Australia & NZ -->
+              <path class="map-land" d="M726,304 L794,296 L826,332 L814,374 L762,380 L724,354 Z" />
+              <path class="map-land" d="M846,368 L864,358 L868,386 L848,392 Z" />
+
+              <!-- India Origin Highlight (centered approx 646, 198) -->
+              <path class="map-india" d="M622,168 L652,166 L668,190 L650,234 L636,232 L620,196 Z" />
+
+              <!-- Export Arcs from India (646, 198) -->
+              <path class="map-arc is-active" data-arc="europe" d="M646,198 Q560,115 470,112" />
+              <path class="map-arc" data-arc="middle-east" d="M646,198 Q606,162 566,174" />
+              <path class="map-arc" data-arc="north-america" d="M646,198 Q420,45 190,132" />
+              <path class="map-arc" data-arc="africa" d="M646,198 Q560,215 476,256" />
+              <path class="map-arc" data-arc="asia-pacific" d="M646,198 Q715,152 778,176" />
+              <path class="map-arc" data-arc="australia" d="M646,198 Q730,248 776,336" />
+              <path class="map-arc" data-arc="south-america" d="M646,198 Q455,305 262,298" />
+
+              <!-- Region Destination Glow Rings & Nodes -->
+              <g class="map-markers">
+                <circle class="map-node-ring is-active" data-ring="europe" cx="470" cy="112" r="10" />
+                <circle class="map-node-ring" data-ring="middle-east" cx="566" cy="174" r="10" />
+                <circle class="map-node-ring" data-ring="north-america" cx="190" cy="132" r="10" />
+                <circle class="map-node-ring" data-ring="africa" cx="476" cy="256" r="10" />
+                <circle class="map-node-ring" data-ring="asia-pacific" cx="778" cy="176" r="10" />
+                <circle class="map-node-ring" data-ring="australia" cx="776" cy="336" r="10" />
+                <circle class="map-node-ring" data-ring="south-america" cx="262" cy="298" r="10" />
+
+                <circle class="map-node is-active" data-node="europe" cx="470" cy="112" r="5.5" />
+                <circle class="map-node" data-node="middle-east" cx="566" cy="174" r="5.5" />
+                <circle class="map-node" data-node="north-america" cx="190" cy="132" r="5.5" />
+                <circle class="map-node" data-node="africa" cx="476" cy="256" r="5.5" />
+                <circle class="map-node" data-node="asia-pacific" cx="778" cy="176" r="5.5" />
+                <circle class="map-node" data-node="australia" cx="776" cy="336" r="5.5" />
+                <circle class="map-node" data-node="south-america" cx="262" cy="298" r="5.5" />
+              </g>
+
+              <!-- Origin Pulse Marker on India -->
+              <circle class="map-origin-pulse" cx="646" cy="198" r="14" />
+              <circle cx="646" cy="198" r="10" fill="rgba(194,89,63,0.32)" />
+              <circle cx="646" cy="198" r="5.5" fill="#FAF5EB" stroke="#1E1410" stroke-width="2" />
+
+              <!-- Region Labels -->
+              <text class="map-label map-label--india" x="656" y="216">INDIA (ORIGIN)</text>
+              <text class="map-label" x="448" y="99">Europe</text>
+              <text class="map-label" x="526" y="164">Middle East</text>
+              <text class="map-label" x="140" y="120">North America</text>
+              <text class="map-label" x="458" y="274">Africa</text>
+              <text class="map-label" x="748" y="164">Asia-Pacific</text>
+              <text class="map-label" x="748" y="356">Australia</text>
+              <text class="map-label" x="218" y="316">South America</text>
+            </svg>
+
+            <div class="map-caption">
+              <span class="map-caption__origin">Origin: India</span>
+              <span class="map-caption__active" id="map-active-label">Highlighted Corridor: India &rarr; Europe</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact and Enquiry Section -->
-    <section class="contact-section" id="contact">
-      <div class="contact-inner">
-        <div class="contact-header reveal">
-          <span class="section-eyebrow">Global Export Enquiry</span>
-          <h2 class="section-heading centered">Import Authentic Indian Food Products to Your Country.</h2>
-          <p class="section-body centered">
-            Connect with our India-based export team for bulk food supply, wholesale pricing, private label manufacturing,
-            and international shipping to your destination country.
+    <!-- 8. Six-Step Horizontal Export Process -->
+    <section class="timeline-section" id="process">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <p class="eyebrow eyebrow--dark">Our Process</p>
+          <h2 class="section-title">Six-Step Export Workflow</h2>
+          <p class="section-lead">
+            Structured execution from crop procurement in India to delivery at your destination port.
           </p>
         </div>
 
-        <div class="contact-grid">
-          <div class="contact-form-card reveal">
-            <h3>Global Export Enquiry Form</h3>
-            <p>Provide your destination country, product category, quantity, and packaging preferences below.</p>
+        <div class="timeline" id="process-timeline">
+          <article class="timeline-step reveal">
+            <div class="timeline-step__node">01</div>
+            <h3>Source</h3>
+            <p>Procure raw pulses, rice, cereals, and whole spices from trusted Indian producers.</p>
+          </article>
 
-            <form class="contact-form" id="enquiry-form" novalidate>
-              <div class="contact-row">
-                <div class="contact-field">
-                  <label for="fullName">Full Name <span class="req">*</span></label>
-                  <input type="text" id="fullName" name="fullName" placeholder="e.g. Arjun Nair" required />
+          <article class="timeline-step reveal">
+            <div class="timeline-step__node">02</div>
+            <h3>Inspect</h3>
+            <p>Assess crop moisture, grain uniformity, and visual cleanliness against buyer specs.</p>
+          </article>
+
+          <article class="timeline-step reveal">
+            <div class="timeline-step__node">03</div>
+            <h3>Process</h3>
+            <p>Clean, sortex-grade, and prepare each batch to consistent international food standards.</p>
+          </article>
+
+          <article class="timeline-step reveal">
+            <div class="timeline-step__node">04</div>
+            <h3>Package</h3>
+            <p>Pack into 1 kg–5 kg pulse packs, 5 kg–20 kg rice sacks, or up to 1 kg spice packs.</p>
+          </article>
+
+          <article class="timeline-step reveal">
+            <div class="timeline-step__node">05</div>
+            <h3>Export</h3>
+            <p>Prepare commercial export documentation and coordinate international freight dispatch.</p>
+          </article>
+
+          <article class="timeline-step reveal">
+            <div class="timeline-step__node">06</div>
+            <h3>Deliver</h3>
+            <p>Track container arrival and complete shipment handover to your destination country.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Enquiry Section -->
+    <section class="enquiry-section" id="contact">
+      <div class="container">
+        <div class="enquiry-grid">
+          <div class="reveal">
+            <p class="eyebrow eyebrow--dark">Export Partnership</p>
+            <h2 class="section-title">Let&rsquo;s Build a Global Food Partnership.</h2>
+            <p class="section-lead">
+              Share your target product category, required volume, and destination country. Our India export desk
+              will prepare pricing and packaging specifications for your business.
+            </p>
+
+            <ul class="enquiry-details">
+              <li>
+                <span>Origin Office</span>
+                <strong>Tamil Nadu, India</strong>
+              </li>
+              <li>
+                <span>Export Desk Email</span>
+                <a href="mailto:exports@magil.com">exports@magil.com</a>
+              </li>
+              <li>
+                <span>Phone / WhatsApp</span>
+                <a href="tel:+914312408420">+91 431 240 8420</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="enquiry-card reveal">
+            <form class="enquiry-form" id="enquiry-form" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="name">Name <span class="req">*</span></label>
+                  <input type="text" id="name" name="name" placeholder="Your full name" required />
                 </div>
-                <div class="contact-field">
-                  <label for="companyName">Company Name <span class="req">*</span></label>
-                  <input type="text" id="companyName" name="companyName" placeholder="e.g. Global Spice &amp; Grain Traders" required />
+                <div class="form-field">
+                  <label for="company">Company <span class="req">*</span></label>
+                  <input type="text" id="company" name="company" placeholder="Your company name" required />
                 </div>
               </div>
 
-              <div class="contact-row">
-                <div class="contact-field">
-                  <label for="email">Email Address <span class="req">*</span></label>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="email">Email <span class="req">*</span></label>
                   <input type="email" id="email" name="email" placeholder="buyer@company.com" required />
                 </div>
-                <div class="contact-field">
-                  <label for="phone">WhatsApp Number <span class="req">*</span></label>
-                  <input type="tel" id="phone" name="phone" placeholder="+1 / +971 / +65 / +91 ..." required />
+                <div class="form-field">
+                  <label for="phone">Phone / WhatsApp <span class="req">*</span></label>
+                  <input type="tel" id="phone" name="phone" placeholder="+1 / +44 / +971 / +65 ..." required />
                 </div>
               </div>
 
-              <div class="contact-row">
-                <div class="contact-field">
-                  <label for="country">Destination Country <span class="req">*</span></label>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="destinationCountry">Destination Country <span class="req">*</span></label>
                   <input
                     type="text"
-                    id="country"
-                    name="country"
-                    list="destination-countries"
-                    placeholder="Enter your destination country"
+                    id="destinationCountry"
+                    name="destinationCountry"
+                    placeholder="e.g. Germany, UAE, USA, Singapore"
                     required
                   />
-                  <datalist id="destination-countries">
-                    <option value="United States"></option>
-                    <option value="Canada"></option>
-                    <option value="United Arab Emirates"></option>
-                    <option value="Saudi Arabia"></option>
-                    <option value="Singapore"></option>
-                    <option value="Malaysia"></option>
-                    <option value="Germany"></option>
-                    <option value="Netherlands"></option>
-                    <option value="Australia"></option>
-                    <option value="New Zealand"></option>
-                    <option value="South Africa"></option>
-                    <option value="Kenya"></option>
-                    <option value="Brazil"></option>
-                    <option value="Japan"></option>
-                  </datalist>
                 </div>
-                <div class="contact-field">
+                <div class="form-field">
                   <label for="productCategory">Product Category <span class="req">*</span></label>
                   <select id="productCategory" name="productCategory" required>
-                    <option value="" disabled selected>Select product category</option>
-                    <option value="Rice & Cereals">Rice &amp; Cereals</option>
-                    <option value="Pulses & Lentils">Pulses &amp; Lentils</option>
-                    <option value="Spices & Seasonings">Spices &amp; Seasonings</option>
-                    <option value="Traditional Oils">Traditional Oils</option>
-                    <option value="Nuts & Specialty Products">Nuts &amp; Specialty Products</option>
-                    <option value="Mixed Container (Multiple Categories)">Mixed Container (Multiple Categories)</option>
+                    <option value="" disabled selected>Select category</option>
+                    <option value="Pulses & Lentils">Pulses &amp; Lentils (1 kg &amp; 5 kg)</option>
+                    <option value="Rice & Cereals">Rice &amp; Cereals (5 kg, 10 kg &amp; 20 kg)</option>
+                    <option value="Spices & Seasonings">Spices &amp; Seasonings (Up to 1 kg)</option>
+                    <option value="Multiple Categories">Multiple Categories</option>
                   </select>
                 </div>
               </div>
 
-              <div class="contact-row">
-                <div class="contact-field">
-                  <label for="productsInterested">Product Name <span class="req">*</span></label>
-                  <input
-                    type="text"
-                    id="productsInterested"
-                    name="productsInterested"
-                    placeholder="e.g. Aged Ponni Boiled Rice, Salem Turmeric"
-                    required
-                  />
-                </div>
-                <div class="contact-field">
-                  <label for="quantity">Required Quantity <span class="req">*</span></label>
-                  <select id="quantity" name="quantity" required>
-                    <option value="" disabled selected>Select required quantity</option>
-                    <option value="Sample / Trial Order">Sample / Trial Order</option>
-                    <option value="Pallet / LCL Load (500 kg – 10 MT)">Pallet / LCL Load (500 kg – 10 MT)</option>
-                    <option value="1 x 20ft FCL Container">1 &times; 20ft FCL Container</option>
-                    <option value="1 x 40ft FCL Container">1 &times; 40ft FCL Container</option>
-                    <option value="Ongoing Wholesale Supply">Ongoing Wholesale Supply</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="contact-field">
-                <label for="packaging">Packaging Type <span class="req">*</span></label>
-                <select id="packaging" name="packaging" required>
-                  <option value="" disabled selected>Select packaging type</option>
-                  <option value="Bulk Export Sacks / Cartons / Drums">Bulk Export Sacks / Cartons / Drums</option>
-                  <option value="Retail Packs (500 g / 1 kg / 5 kg / 1 L)">Retail Packs (500 g / 1 kg / 5 kg / 1 L)</option>
-                  <option value="Private Label Packaging">Private Label Packaging</option>
-                  <option value="Custom Packaging (Buyer Specification)">Custom Packaging (Buyer Specification)</option>
+              <div class="form-field">
+                <label for="requiredQuantity">Required Quantity <span class="req">*</span></label>
+                <select id="requiredQuantity" name="requiredQuantity" required>
+                  <option value="" disabled selected>Select estimated order volume</option>
+                  <option value="Trial / Pallet Shipment">Trial / Pallet Shipment</option>
+                  <option value="LCL Consolidated Cargo">LCL Consolidated Cargo</option>
+                  <option value="20ft FCL Container">20ft FCL Container</option>
+                  <option value="40ft FCL Container">40ft FCL Container</option>
+                  <option value="Ongoing Supply Contract">Ongoing Supply Contract</option>
                 </select>
               </div>
 
-              <div class="contact-field">
+              <div class="form-field">
                 <label for="message">Message</label>
                 <textarea
                   id="message"
                   name="message"
-                  placeholder="Include destination port, Incoterms preference (FOB / CIF), or specific product requirements..."
+                  placeholder="Specify products of interest, preferred packaging sizes, or destination port..."
                 ></textarea>
               </div>
 
-              <button type="submit" class="contact-submit" id="submit-enquiry">
-                <span>Send Global Export Enquiry</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <button type="submit" class="btn btn--forest">
+                <span>Request Export Quote</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="22" y1="2" x2="11" y2="13"></line>
                   <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
                 </svg>
               </button>
 
-              <p class="contact-status" id="form-status" role="status" aria-live="polite" hidden></p>
+              <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
             </form>
           </div>
-
-          <aside class="contact-aside reveal">
-            <div class="contact-info-card">
-              <h3>India Export Office</h3>
-              <ul class="contact-info-list">
-                <li>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                    <polyline points="22,6 12,13 2,6"></polyline>
-                  </svg>
-                  <div>
-                    <strong>International Export Desk</strong><br />
-                    <a href="mailto:exports@magil.com">exports@magil.com</a>
-                  </div>
-                </li>
-                <li>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                  </svg>
-                  <div>
-                    <strong>India Export Hotline</strong><br />
-                    <a href="tel:+914312408420">+91 431 240 8420</a>
-                  </div>
-                </li>
-                <li>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
-                  </svg>
-                  <div>
-                    <strong>Country of Origin &amp; Operations</strong><br />
-                    142 Cauvery Agro Industrial Park, Tiruchirappalli, Tamil Nadu 620007, India
-                  </div>
-                </li>
-                <li>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polyline points="12 6 12 12 16 14"></polyline>
-                  </svg>
-                  <div>
-                    <strong>Export Desk Hours</strong><br />
-                    Mon &ndash; Sat, 9:00 AM &ndash; 6:30 PM IST (Worldwide Buyer Support)
-                  </div>
-                </li>
-              </ul>
-            </div>
-
-            <!-- WhatsApp Direct Card -->
-            <div class="contact-whatsapp-card">
-              <div class="wa-header">
-                <span class="wa-icon" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.93 11.93 0 0 0 5.83 1.49h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.19-1.24-6.19-3.51-8.42Zm-8.46 18.36h-.01a9.92 9.92 0 0 1-5.06-1.39l-.36-.22-3.7.97.99-3.61-.24-.37a9.9 9.9 0 0 1-1.52-5.26C2.16 6.5 6.6 2.06 12.06 2.06c2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.9 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
-                  </svg>
-                </span>
-                <div>
-                  <h4>WhatsApp Export Desk</h4>
-                  <p>Connect directly with our Indian export team for wholesale pricing and freight coordination.</p>
-                </div>
-              </div>
-              <a
-                href="https://wa.me/914312408420?text=Hello%20Magil%2C%20I%20would%20like%20to%20enquire%20about%20importing%20Indian%20food%20products."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="wa-btn"
-              >
-                <span>Chat on WhatsApp</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                  <polyline points="15 3 21 3 21 9"></polyline>
-                  <line x1="10" y1="14" x2="21" y2="3"></line>
-                </svg>
-              </a>
-            </div>
-
-            <div class="contact-info-card contact-highlights">
-              <h3>Export Capabilities</h3>
-              <ul>
-                <li>Bulk food export &amp; wholesale supply from India</li>
-                <li>Private label &amp; custom packaging solutions</li>
-                <li>International logistics &amp; freight coordination</li>
-                <li>Export documentation support &amp; quality inspection</li>
-              </ul>
-            </div>
-          </aside>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Dark Footer -->
+  <!-- 10. Deep Green Corporate Footer -->
   <footer class="site-footer">
-    <svg class="footer-wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,0 C360,48 1080,48 1440,0 L1440,0 L0,0 Z" fill="currentColor"></path>
-    </svg>
-    <div class="footer-blob footer-blob-r" aria-hidden="true"></div>
-    <div class="footer-blob footer-blob-l" aria-hidden="true"></div>
-
-    <div class="footer-inner">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="#home" class="footer-logo">
-            <img src="assets/icons/logo.svg" alt="Magil emblem" class="footer-logo-img" width="56" height="56" />
-            <span class="footer-logo-text">
-              <span class="footer-logo-name">Magil</span>
-              <span class="footer-logo-sub">Authentic Indian Food. Global Reach.</span>
+    <div class="container">
+      <div class="footer-grid reveal">
+        <div>
+          <a href="#home" class="brand-mark" aria-label="Magil Home">
+            <img src="assets/icons/logo.svg" alt="Magil emblem" class="brand-mark__img" width="44" height="44" />
+            <span class="brand-mark__text">
+              <span class="brand-mark__name">Magil</span>
+              <span class="brand-mark__sub">Global Food Exports</span>
             </span>
           </a>
           <p class="footer-desc">
-            Magil is an India-based global food exporter sourcing, processing, packaging, and exporting authentic
-            Indian food products to customers and businesses across all countries worldwide.
+            India-based food sourcing, processing, and export partner supplying Indian pulses, rice, cereals, and spices
+            to international markets worldwide.
           </p>
-          <div class="footer-social" aria-label="Social Media">
+          <div class="footer-social" aria-label="Social Media Links">
             <a href="#contact" aria-label="LinkedIn">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
                 <rect x="2" y="9" width="4" height="12"></rect>
                 <circle cx="4" cy="4" r="2"></circle>
               </svg>
             </a>
             <a href="#contact" aria-label="Instagram">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
               </svg>
             </a>
             <a href="mailto:exports@magil.com" aria-label="Email">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                 <polyline points="22,6 12,13 2,6"></polyline>
               </svg>
@@ -1524,66 +847,45 @@
         </div>
 
         <div class="footer-col">
-          <h4>Export Services</h4>
+          <h4>Navigation</h4>
           <ul>
             <li><a href="#home">Home</a></li>
-            <li><a href="#about">About Us</a></li>
+            <li><a href="#about">About</a></li>
             <li><a href="#products">Products</a></li>
-            <li><a href="#traditional-oils">Traditional Oils</a></li>
-            <li><a href="#global-export">Export Journey</a></li>
-            <li><a href="#certifications">Export Services</a></li>
-            <li><a href="#contact">Global Export Enquiry</a></li>
+            <li><a href="#process">Our Process</a></li>
+            <li><a href="#global-markets">Global Markets</a></li>
+            <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>Product Categories</h4>
           <ul>
-            <li><a href="#products" data-footer-filter="rice-cereals">Rice &amp; Cereals</a></li>
             <li><a href="#products" data-footer-filter="pulses-lentils">Pulses &amp; Lentils</a></li>
+            <li><a href="#products" data-footer-filter="rice-cereals">Rice &amp; Cereals</a></li>
             <li><a href="#products" data-footer-filter="spices-seasonings">Spices &amp; Seasonings</a></li>
-            <li><a href="#products" data-footer-filter="traditional-oils">Traditional Oils</a></li>
-            <li><a href="#products" data-footer-filter="nuts-specialty">Nuts &amp; Specialty Products</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Worldwide Enquiries</h4>
+          <h4>Contact Details</h4>
           <ul class="footer-contact">
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              <span>Tiruchirappalli, Tamil Nadu, India</span>
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-              </svg>
-              <a href="tel:+914312408420">+91 431 240 8420</a>
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-              <a href="mailto:exports@magil.com">exports@magil.com</a>
-            </li>
+            <li>Tamil Nadu, India</li>
+            <li><a href="tel:+914312408420">+91 431 240 8420</a></li>
+            <li><a href="mailto:exports@magil.com">exports@magil.com</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; <span id="current-year">2026</span> Magil Foods &amp; Exports. All rights reserved.</p>
-        <p class="footer-est">AUTHENTIC INDIAN FOOD. GLOBAL REACH.</p>
+        <p>&copy; <span id="current-year">2026</span> Magil. All rights reserved.</p>
+        <p>Origin: India &bull; Global Agricultural Exports</p>
       </div>
     </div>
   </footer>
 
-  <!-- Back to top button -->
   <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <polyline points="18 15 12 9 6 15"></polyline>
     </svg>
   </button>

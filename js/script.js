@@ -1,44 +1,68 @@
 /**
- * Magil — Interactive UI Behaviour
- * Authentic Indian Food. Global Reach.
- * Handles navigation, scroll-spy, product filtering, oil showcase switcher,
- * scroll-reveal animations, and global export enquiry form validation.
+ * Magil — Corporate Global Food Export Website
+ * Handles navbar scroll state, mobile navigation, scroll-spy,
+ * product catalogue filtering, interactive world map routes,
+ * scroll reveal animations, and export enquiry form validation.
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-  initHeaderAndScroll();
-  initMobileMenu();
+  initPageLoader();
+  initNavbarScroll();
+  initMobileNav();
   initScrollSpy();
-  initScrollReveal();
-  initProductFilter();
-  initOilsShowcase();
+  initRevealObserver();
+  initCatalogueFilter();
+  initWorldMap();
   initEnquiryForm();
-  initYear();
+  setCopyrightYear();
 });
 
-function initYear() {
+function prefersReducedMotion() {
+  return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function initPageLoader() {
+  const loader = document.getElementById("page-loader");
+  const markReady = () => {
+    document.body.classList.add("is-ready");
+    if (loader) {
+      loader.classList.add("is-done");
+      loader.setAttribute("aria-hidden", "true");
+    }
+  };
+
+  if (!loader || prefersReducedMotion()) {
+    markReady();
+    return;
+  }
+
+  // Keep preloader brief (550ms) so content becomes interactive promptly
+  setTimeout(markReady, 550);
+}
+
+function setCopyrightYear() {
   const yearEl = document.getElementById("current-year");
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
 }
 
-function initHeaderAndScroll() {
-  const header = document.getElementById("site-header");
+function initNavbarScroll() {
+  const navbar = document.getElementById("navbar");
   const backToTop = document.getElementById("back-to-top");
 
-  const onScroll = () => {
-    const y = window.scrollY || window.pageYOffset;
-    if (header) {
-      header.classList.toggle("scrolled", y > 24);
+  const updateScrollState = () => {
+    const scrollY = window.scrollY || window.pageYOffset;
+    if (navbar) {
+      navbar.classList.toggle("is-scrolled", scrollY > 40);
     }
     if (backToTop) {
-      backToTop.classList.toggle("back-to-top--visible", y > 480);
+      backToTop.classList.toggle("is-visible", scrollY > 520);
     }
   };
 
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  window.addEventListener("scroll", updateScrollState, { passive: true });
+  updateScrollState();
 
   if (backToTop) {
     backToTop.addEventListener("click", () => {
@@ -47,27 +71,27 @@ function initHeaderAndScroll() {
   }
 }
 
-function initMobileMenu() {
-  const toggleBtn = document.getElementById("menu-toggle");
-  const nav = document.getElementById("primary-nav");
-  if (!toggleBtn || !nav) return;
+function initMobileNav() {
+  const toggleBtn = document.getElementById("nav-toggle");
+  const navLinks = document.getElementById("nav-links");
+  if (!toggleBtn || !navLinks) return;
 
   const closeMenu = () => {
-    nav.classList.remove("open");
+    navLinks.classList.remove("is-open");
     toggleBtn.setAttribute("aria-expanded", "false");
   };
 
   toggleBtn.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("open");
+    const isOpen = navLinks.classList.toggle("is-open");
     toggleBtn.setAttribute("aria-expanded", String(isOpen));
   });
 
-  nav.querySelectorAll(".nav-link").forEach((link) => {
+  navLinks.querySelectorAll(".nav-link").forEach((link) => {
     link.addEventListener("click", closeMenu);
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && nav.classList.contains("open")) {
+    if (event.key === "Escape" && navLinks.classList.contains("is-open")) {
       closeMenu();
       toggleBtn.focus();
     }
@@ -75,8 +99,8 @@ function initMobileMenu() {
 
   document.addEventListener("click", (event) => {
     if (
-      nav.classList.contains("open") &&
-      !nav.contains(event.target) &&
+      navLinks.classList.contains("is-open") &&
+      !navLinks.contains(event.target) &&
       !toggleBtn.contains(event.target)
     ) {
       closeMenu();
@@ -85,45 +109,51 @@ function initMobileMenu() {
 }
 
 function initScrollSpy() {
-  const navLinks = Array.from(document.querySelectorAll(".header-nav .nav-link[data-section]"));
-  if (!navLinks.length) return;
+  const links = Array.from(document.querySelectorAll(".nav-links .nav-link[data-section]"));
+  if (!links.length || !("IntersectionObserver" in window)) return;
 
-  const sectionIds = navLinks.map((link) => link.getAttribute("data-section"));
-  const sections = sectionIds
-    .map((id) => document.getElementById(id))
+  const sections = links
+    .map((link) => document.getElementById(link.dataset.section))
     .filter(Boolean);
 
-  const setActive = (activeId) => {
-    navLinks.forEach((link) => {
-      link.classList.toggle("active", link.getAttribute("data-section") === activeId);
+  const setActive = (id) => {
+    links.forEach((link) => {
+      link.classList.toggle("is-active", link.dataset.section === id);
     });
   };
 
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id);
-          }
-        });
-      },
-      {
-        rootMargin: "-35% 0px -55% 0px",
-        threshold: 0.01,
-      }
-    );
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActive(entry.target.id);
+        }
+      });
+    },
+    { rootMargin: "-35% 0px -55% 0px", threshold: 0.01 }
+  );
 
-    sections.forEach((section) => observer.observe(section));
-  }
+  sections.forEach((section) => observer.observe(section));
 }
 
-function initScrollReveal() {
-  const targets = document.querySelectorAll(".reveal");
-  if (!targets.length) return;
+function initRevealObserver() {
+  const staggerGroups = [
+    ".catalogue-grid .item-card",
+    ".pillars-grid .pillar-card",
+    ".timeline .timeline-step",
+  ];
+  staggerGroups.forEach((selector) => {
+    document.querySelectorAll(selector).forEach((el, index) => {
+      el.style.setProperty("--stagger", String(index % 6));
+    });
+  });
 
-  if (!("IntersectionObserver" in window)) {
-    targets.forEach((el) => el.classList.add("is-visible"));
+  const elements = document.querySelectorAll(".reveal");
+  const timeline = document.getElementById("process-timeline");
+
+  if (!("IntersectionObserver" in window) || prefersReducedMotion()) {
+    elements.forEach((el) => el.classList.add("is-visible"));
+    if (timeline) timeline.classList.add("is-visible");
     return;
   }
 
@@ -136,203 +166,154 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+    { threshold: 0.1, rootMargin: "0px 0px -28px 0px" }
   );
 
-  targets.forEach((el) => observer.observe(el));
+  elements.forEach((el) => observer.observe(el));
+  if (timeline) observer.observe(timeline);
 }
 
-function initProductFilter() {
-  const filterButtons = Array.from(document.querySelectorAll(".filter-pill[data-category]"));
-  const productCards = Array.from(document.querySelectorAll(".product-card[data-category]"));
-  const countEl = document.getElementById("products-count");
-  const footerFilterLinks = Array.from(document.querySelectorAll("[data-footer-filter]"));
-  const quoteButtons = Array.from(document.querySelectorAll("[data-quote-product]"));
+function initCatalogueFilter() {
+  const tabs = Array.from(document.querySelectorAll(".filter-tab[data-category]"));
+  const cards = Array.from(document.querySelectorAll(".item-card[data-category]"));
+  const statusEl = document.getElementById("catalogue-status");
+  const footerLinks = Array.from(document.querySelectorAll("[data-footer-filter]"));
+  const quoteBtns = Array.from(document.querySelectorAll("[data-quote-product]"));
 
-  if (!filterButtons.length || !productCards.length) return;
+  if (!tabs.length || !cards.length) return;
 
-  const categoryLabels = {
-    all: "all 5 categories",
-    "rice-cereals": "Rice & Cereals",
+  const labels = {
+    all: "3 categories",
     "pulses-lentils": "Pulses & Lentils",
+    "rice-cereals": "Rice & Cereals",
     "spices-seasonings": "Spices & Seasonings",
-    "traditional-oils": "Traditional Oils",
-    "nuts-specialty": "Nuts & Specialty Products",
   };
 
-  const applyFilter = (category) => {
-    let visibleCount = 0;
+  const applyCategory = (category) => {
+    let count = 0;
 
-    filterButtons.forEach((btn) => {
-      const isMatch = btn.dataset.category === category;
-      btn.classList.toggle("active", isMatch);
-      btn.setAttribute("aria-selected", String(isMatch));
+    tabs.forEach((tab) => {
+      const active = tab.dataset.category === category;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
     });
 
-    productCards.forEach((card) => {
-      const matches = category === "all" || card.dataset.category === category;
-      card.classList.toggle("is-hidden", !matches);
-      if (matches) {
-        visibleCount += 1;
+    cards.forEach((card) => {
+      const match = category === "all" || card.dataset.category === category;
+      card.classList.toggle("is-hidden", !match);
+      card.classList.remove("is-filtering");
+      if (match) {
+        if (!prefersReducedMotion()) {
+          card.style.animationDelay = `${count * 45}ms`;
+          void card.offsetWidth;
+          card.classList.add("is-filtering");
+        }
+        count += 1;
         card.classList.add("is-visible");
       }
     });
 
-    if (countEl) {
-      const label = categoryLabels[category] || "selected category";
-      countEl.textContent =
+    if (statusEl) {
+      const label = labels[category] || "selected category";
+      statusEl.textContent =
         category === "all"
-          ? `Showing ${visibleCount} Indian food export lines across ${label}`
-          : `Showing ${visibleCount} export ${visibleCount === 1 ? "line" : "lines"} in ${label}`;
+          ? `Showing ${count} Indian export products across ${label}`
+          : `Showing ${count} ${count === 1 ? "product" : "products"} in ${label}`;
     }
-  };
-
-  filterButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      applyFilter(btn.dataset.category);
-    });
-  });
-
-  footerFilterLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      const cat = link.getAttribute("data-footer-filter");
-      if (cat) applyFilter(cat);
-    });
-  });
-
-  quoteButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const productName = btn.getAttribute("data-quote-product");
-      const card = btn.closest(".product-card[data-category]");
-      const catSlug = card ? card.getAttribute("data-category") : "";
-      prefillEnquiryProduct(productName, catSlug);
-    });
-  });
-}
-
-function initOilsShowcase() {
-  const oils = [
-    {
-      name: "Cold-Pressed Groundnut Oil",
-      badge: "Tamil Nadu, India",
-      title: "Cold-Pressed Groundnut Oil",
-      desc: "Carefully pressed from selected Indian groundnuts without chemical solvents, preserving natural nutty flavour and freshness for domestic wholesale and international export buyers.",
-      img: "assets/images/oil-groundnut.jpg",
-      alt: "Cold-Pressed Groundnut Oil in glass bottle and brass bowl",
-      enquiryLabel: "Cold-Pressed Groundnut Oil",
-    },
-    {
-      name: "Cold-Pressed Sesame Oil",
-      badge: "Tamil Nadu, India",
-      title: "Cold-Pressed Sesame Oil",
-      desc: "Pressed from select Indian sesame seeds to deliver authentic gingelly aroma, natural antioxidants, and rich amber clarity across retail and bulk foodservice packs.",
-      img: "assets/images/oil-sesame.jpg",
-      alt: "Cold-Pressed Sesame Oil beside sesame seed bowls",
-      enquiryLabel: "Cold-Pressed Sesame Oil",
-    },
-    {
-      name: "Coconut Oil",
-      badge: "Tamil Nadu, India",
-      title: "Coconut Oil",
-      desc: "Processed from sun-dried Tamil Nadu copra with strict attention to purity and freshness—sealed in food-grade jars, tins, and bulk drums for global markets.",
-      img: "assets/images/oil-coconut.jpg",
-      alt: "Pure Indian Coconut Oil in glass jar with fresh coconuts",
-      enquiryLabel: "Coconut Oil",
-    },
-  ];
-
-  const mainImg = document.getElementById("oil-main-img");
-  const watermark = document.getElementById("oil-watermark");
-  const railName = document.getElementById("oil-rail-name");
-  const railCounter = document.getElementById("oil-rail-counter");
-  const progressBar = document.getElementById("oil-progress-bar");
-  const originBadge = document.getElementById("oil-origin-badge");
-  const detailTitle = document.getElementById("oil-detail-title");
-  const detailDesc = document.getElementById("oil-detail-desc");
-  const quoteBtn = document.getElementById("oil-quote-btn");
-  const prevBtn = document.getElementById("oil-prev");
-  const nextBtn = document.getElementById("oil-next");
-  const tabs = Array.from(document.querySelectorAll(".oils-tab[data-oil-index]"));
-
-  if (!mainImg || !tabs.length) return;
-
-  let currentIndex = 0;
-
-  const renderOil = (index) => {
-    currentIndex = (index + oils.length) % oils.length;
-    const item = oils[currentIndex];
-    const numStr = String(currentIndex + 1).padStart(2, "0");
-
-    mainImg.src = item.img;
-    mainImg.alt = item.alt;
-    if (watermark) watermark.textContent = numStr;
-    if (railName) railName.textContent = item.name;
-    if (railCounter) railCounter.textContent = `${numStr} / 0${oils.length}`;
-    if (progressBar) progressBar.style.width = `${((currentIndex + 1) / oils.length) * 100}%`;
-    if (originBadge) originBadge.textContent = item.badge;
-    if (detailTitle) detailTitle.textContent = item.title;
-    if (detailDesc) detailDesc.textContent = item.desc;
-
-    tabs.forEach((tab, idx) => {
-      const active = idx === currentIndex;
-      tab.classList.toggle("is-active", active);
-      tab.setAttribute("aria-selected", String(active));
-    });
   };
 
   tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const idx = Number(tab.getAttribute("data-oil-index"));
-      if (!Number.isNaN(idx)) renderOil(idx);
+    tab.addEventListener("click", () => applyCategory(tab.dataset.category));
+  });
+
+  footerLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      const cat = link.getAttribute("data-footer-filter");
+      if (cat) applyCategory(cat);
     });
   });
 
-  if (prevBtn) {
-    prevBtn.addEventListener("click", () => renderOil(currentIndex - 1));
-  }
-  if (nextBtn) {
-    nextBtn.addEventListener("click", () => renderOil(currentIndex + 1));
-  }
-
-  if (quoteBtn) {
-    quoteBtn.addEventListener("click", (event) => {
-      event.preventDefault();
-      prefillEnquiryProduct(oils[currentIndex].enquiryLabel, "traditional-oils");
+  quoteBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const productName = btn.getAttribute("data-quote-product");
+      const card = btn.closest(".item-card[data-category]");
+      const categorySlug = card ? card.dataset.category : "";
+      prefillEnquiry(productName, categorySlug);
     });
-  }
+  });
 }
 
-function prefillEnquiryProduct(productName, categorySlug) {
-  const input = document.getElementById("productsInterested");
-  const categorySelect = document.getElementById("productCategory");
-  const contactSection = document.getElementById("contact");
+function initWorldMap() {
+  const buttons = Array.from(document.querySelectorAll(".region-btn[data-region]"));
+  const arcs = Array.from(document.querySelectorAll(".map-arc[data-arc]"));
+  const nodes = Array.from(document.querySelectorAll(".map-node[data-node]"));
+  const rings = Array.from(document.querySelectorAll(".map-node-ring[data-ring]"));
+  const activeLabel = document.getElementById("map-active-label");
 
-  const slugToOption = {
-    "rice-cereals": "Rice & Cereals",
-    "pulses-lentils": "Pulses & Lentils",
-    "spices-seasonings": "Spices & Seasonings",
-    "traditional-oils": "Traditional Oils",
-    "nuts-specialty": "Nuts & Specialty Products",
+  if (!buttons.length) return;
+
+  const regionNames = {
+    europe: "Europe",
+    "middle-east": "Middle East",
+    "north-america": "North America",
+    africa: "Africa",
+    "asia-pacific": "Asia-Pacific",
+    australia: "Australia",
+    "south-america": "South America",
   };
 
-  if (categorySelect && categorySlug && slugToOption[categorySlug]) {
-    categorySelect.value = slugToOption[categorySlug];
+  const selectRegion = (regionKey) => {
+    buttons.forEach((btn) => btn.classList.toggle("is-active", btn.dataset.region === regionKey));
+    arcs.forEach((arc) => arc.classList.toggle("is-active", arc.dataset.arc === regionKey));
+    nodes.forEach((node) => node.classList.toggle("is-active", node.dataset.node === regionKey));
+    rings.forEach((ring) => ring.classList.toggle("is-active", ring.dataset.ring === regionKey));
+
+    if (activeLabel && regionNames[regionKey]) {
+      activeLabel.textContent = `Highlighted Corridor: India → ${regionNames[regionKey]}`;
+    }
+  };
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => selectRegion(btn.dataset.region));
+    btn.addEventListener("mouseenter", () => selectRegion(btn.dataset.region));
+  });
+
+  nodes.forEach((node) => {
+    node.addEventListener("click", () => selectRegion(node.dataset.node));
+    node.addEventListener("mouseenter", () => selectRegion(node.dataset.node));
+  });
+}
+
+function prefillEnquiry(productName, categorySlug) {
+  const categorySelect = document.getElementById("productCategory");
+  const messageField = document.getElementById("message");
+  const contactSection = document.getElementById("contact");
+
+  const slugMap = {
+    "pulses-lentils": "Pulses & Lentils",
+    "rice-cereals": "Rice & Cereals",
+    "spices-seasonings": "Spices & Seasonings",
+  };
+
+  if (categorySelect && categorySlug && slugMap[categorySlug]) {
+    categorySelect.value = slugMap[categorySlug];
     categorySelect.classList.remove("is-invalid");
   }
 
-  if (input && productName) {
-    const existing = input.value.trim();
+  if (messageField && productName) {
+    const note = `Product of interest: ${productName}`;
+    const existing = messageField.value.trim();
     if (!existing) {
-      input.value = productName;
+      messageField.value = note;
     } else if (!existing.toLowerCase().includes(productName.toLowerCase())) {
-      input.value = `${existing}, ${productName}`;
+      messageField.value = `${existing}\n${note}`;
     }
-    input.classList.remove("is-invalid");
   }
+
   if (contactSection) {
     contactSection.scrollIntoView({ behavior: "smooth" });
-    if (input) {
-      setTimeout(() => input.focus(), 550);
+    if (messageField) {
+      setTimeout(() => messageField.focus(), 550);
     }
   }
 }
@@ -354,11 +335,11 @@ function initEnquiryForm() {
 
     let firstInvalid = null;
     requiredFields.forEach((field) => {
-      const value = field.value.trim();
+      const val = field.value.trim();
       const isEmail = field.type === "email";
-      const emailOk = !isEmail || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      const emailValid = !isEmail || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
 
-      if (!value || !emailOk) {
+      if (!val || !emailValid) {
         field.classList.add("is-invalid");
         if (!firstInvalid) firstInvalid = field;
       } else {
@@ -367,27 +348,25 @@ function initEnquiryForm() {
     });
 
     statusEl.hidden = false;
-    statusEl.className = "contact-status";
+    statusEl.className = "form-status";
 
     if (firstInvalid) {
-      statusEl.classList.add("contact-status--error");
-      statusEl.textContent = "Please complete all required fields with a valid email address before submitting.";
+      statusEl.classList.add("form-status--error");
+      statusEl.textContent = "Please fill in all required fields with a valid email address before submitting.";
       firstInvalid.focus();
       return;
     }
 
-    const fullName = form.fullName.value.trim();
-    const company = form.companyName.value.trim();
-    const country = form.country.value.trim();
+    const name = form.name.value.trim();
+    const company = form.company.value.trim();
+    const country = form.destinationCountry.value.trim();
     const category = form.productCategory.value;
-    const products = form.productsInterested.value.trim();
-    const quantity = form.quantity.value;
-    const packaging = form.packaging.value;
+    const quantity = form.requiredQuantity.value;
 
-    statusEl.classList.add("contact-status--success");
+    statusEl.classList.add("form-status--success");
     statusEl.textContent =
-      `Thank you, ${fullName} (${company}). Your global export enquiry for ${products} ` +
-      `[${category} • ${quantity} • ${packaging}] to ${country} has been recorded—our India export desk will respond shortly.`;
+      `Thank you, ${name} (${company}). Your export quote request for ${category} (${quantity}) ` +
+      `to ${country} has been recorded—our India export desk will respond shortly.`;
 
     form.reset();
   });
