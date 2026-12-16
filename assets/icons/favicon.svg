@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>Magil Favicon</title>
+  <defs>
+    <linearGradient id="fav-gold" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8ebb0"/>
+      <stop offset="55%" stop-color="#f1d967"/>
+      <stop offset="100%" stop-color="#c45c26"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#081812"/>
+  <circle cx="32" cy="32" r="24" fill="#0f2a1c" stroke="url(#fav-gold)" stroke-width="2.2"/>
+  <path d="M32 48V16" stroke="url(#fav-gold)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M32 22C26 21 22 17 21 12C26 13 30 16 32 22Z" fill="url(#fav-gold)"/>
+  <path d="M32 22C38 21 42 17 43 12C38 13 34 16 32 22Z" fill="url(#fav-gold)"/>
+  <path d="M32 32C24 31 19 26 18 20C24 21 29 25 32 32Z" fill="url(#fav-gold)" opacity="0.92"/>
+  <path d="M32 32C40 31 45 26 46 20C40 21 35 25 32 32Z" fill="url(#fav-gold)" opacity="0.92"/>
+  <path d="M18 46C24 42 40 42 46 46" stroke="url(#fav-gold)" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
