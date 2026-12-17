@@ -540,12 +540,6 @@ body.is-ready .hero-enter {
   animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0s) forwards;
 }
 
-body.is-ready .hero__card.hero-enter {
-  animation:
-    heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0.56s) forwards,
-    gentleFloat 6.5s ease-in-out 1.4s infinite;
-}
-
 .hero__scrim {
   background:
     linear-gradient(100deg, rgba(30, 20, 16, 0.94) 0%, rgba(30, 20, 16, 0.78) 52%, rgba(30, 20, 16, 0.45) 100%),
@@ -561,16 +555,7 @@ body.is-ready .hero__card.hero-enter {
 }
 
 .hero__grid {
-  align-items: end;
-  display: grid;
-  gap: 2.5rem;
-}
-
-@media (min-width: 1024px) {
-  .hero__grid {
-    gap: 4rem;
-    grid-template-columns: 1.45fr 0.75fr;
-  }
+  max-width: 50rem;
 }
 
 .hero__title {
@@ -601,56 +586,6 @@ body.is-ready .hero__card.hero-enter {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-}
-
-.hero__card {
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  background: rgba(50, 33, 26, 0.7);
-  border: 1px solid rgba(229, 164, 146, 0.34);
-  border-radius: var(--radius-md);
-  padding: 1.75rem;
-}
-
-.hero__card-label {
-  color: var(--gold-light);
-  display: block;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  margin-bottom: 0.65rem;
-  text-transform: uppercase;
-}
-
-.hero__card h2 {
-  color: var(--white);
-  font-family: var(--font-serif);
-  font-size: 1.55rem;
-  font-weight: 600;
-  line-height: 1.2;
-  margin: 0 0 1rem;
-}
-
-.hero__card-list {
-  border-top: 1px solid rgba(250, 245, 235, 0.16);
-  display: grid;
-  gap: 0.65rem;
-  list-style: none;
-  margin: 0;
-  padding: 1rem 0 0;
-}
-
-.hero__card-list li {
-  color: rgba(250, 245, 235, 0.86);
-  display: flex;
-  font-size: 0.85rem;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.hero__card-list strong {
-  color: var(--gold-light);
-  font-weight: 600;
 }
 
 .hero__bar {
@@ -699,6 +634,7 @@ body.is-ready .hero__card.hero-enter {
 .intro-section {
   background-color: var(--ivory);
   padding-block: 5.5rem 6.5rem;
+  position: relative;
 }
 
 @media (min-width: 1024px) {
@@ -837,6 +773,205 @@ body.is-ready .hero__card.hero-enter {
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   padding-block: 5.5rem 6.5rem;
+  position: relative;
+}
+
+/* Shared Section Background Layering (About, Products, Markets, Process) */
+.section-bg {
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+
+.section-bg__sticky {
+  height: 100vh;
+  max-height: 100%;
+  overflow: hidden;
+  position: sticky;
+  top: 0;
+  width: 100%;
+}
+
+.section-bg__frame {
+  animation: sectionBgAmbient 26s ease-in-out infinite alternate;
+  height: 118%;
+  left: 0;
+  opacity: 0.72;
+  position: absolute;
+  top: -9%;
+  transform-origin: center center;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  width: 100%;
+  will-change: transform, opacity;
+}
+
+section.is-bg-active .section-bg__frame {
+  opacity: 0.98;
+}
+
+.section-bg__img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.86;
+  transform: translate3d(0, var(--section-parallax, 0px), 0);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+  width: 100%;
+  will-change: transform, opacity;
+}
+
+.section-bg__img.is-loaded {
+  opacity: 1;
+}
+
+.section-bg__overlay {
+  inset: 0;
+  position: absolute;
+  transition: opacity 0.6s ease;
+}
+
+/* 1. About Us: Subtle warm cream/beige overlay framing golden morning Indian farmland */
+.section-bg--about .section-bg__img {
+  background-position: center 62%;
+  background-size: cover;
+  object-position: center 62%;
+}
+
+.section-bg--about .section-bg__overlay {
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(250, 245, 235, 0.86) 0%,
+      rgba(250, 245, 235, 0) 18%,
+      rgba(250, 245, 235, 0) 82%,
+      rgba(250, 245, 235, 0.86) 100%
+    ),
+    linear-gradient(
+      112deg,
+      rgba(250, 245, 235, 0.85) 0%,
+      rgba(250, 245, 235, 0.75) 44%,
+      rgba(246, 238, 224, 0.44) 76%,
+      rgba(250, 245, 235, 0.58) 100%
+    );
+}
+
+@media (max-width: 1023px) {
+  .section-bg--about .section-bg__overlay {
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(250, 245, 235, 0.88) 0%,
+        rgba(250, 245, 235, 0.78) 46%,
+        rgba(250, 245, 235, 0.58) 76%,
+        rgba(250, 245, 235, 0.82) 100%
+      );
+  }
+}
+
+/* 4. Products: Soft cream overlay over lentils, rice & spices photography */
+.section-bg--products .section-bg__overlay {
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.84) 0%,
+      rgba(250, 245, 235, 0.56) 16%,
+      rgba(250, 245, 235, 0.48) 50%,
+      rgba(250, 245, 235, 0.56) 84%,
+      rgba(255, 255, 255, 0.84) 100%
+    ),
+    radial-gradient(
+      ellipse 88% 78% at 50% 50%,
+      rgba(250, 245, 235, 0.62) 0%,
+      rgba(250, 245, 235, 0.32) 72%,
+      rgba(250, 245, 235, 0.54) 100%
+    );
+}
+
+/* 3. Global Markets: Warm deep Espresso & subtle Terracotta overlay over shipping port */
+.section-bg--markets .section-bg__overlay {
+  background:
+    radial-gradient(
+      circle at 75% 32%,
+      rgba(194, 89, 63, 0.18) 0%,
+      rgba(50, 33, 26, 0.78) 58%,
+      rgba(30, 20, 16, 0.9) 100%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(30, 20, 16, 0.86) 0%,
+      rgba(50, 33, 26, 0.74) 52%,
+      rgba(30, 20, 16, 0.88) 100%
+    );
+}
+
+/* 2. Our Process: Soft warm cream/beige overlay preserving step legibility */
+.section-bg--process .section-bg__img {
+  background-position: center;
+  background-size: cover;
+  object-position: center;
+}
+
+.section-bg--process .section-bg__overlay {
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(250, 245, 235, 0.86) 0%,
+      rgba(250, 245, 235, 0) 16%,
+      rgba(250, 245, 235, 0) 84%,
+      rgba(250, 245, 235, 0.86) 100%
+    ),
+    radial-gradient(
+      ellipse 90% 78% at 50% 50%,
+      rgba(250, 245, 235, 0.78) 0%,
+      rgba(248, 242, 230, 0.72) 65%,
+      rgba(250, 245, 235, 0.8) 100%
+    );
+}
+
+/* 5. Contact / Enquiry: Warm cream/vanilla veil preserving dark copy & crisp white form */
+.section-bg--contact .section-bg__img {
+  background-position: center 55%;
+  background-size: cover;
+  object-position: center 55%;
+}
+
+.section-bg--contact .section-bg__overlay {
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(250, 245, 235, 0.88) 0%,
+      rgba(250, 245, 235, 0) 16%,
+      rgba(250, 245, 235, 0) 84%,
+      rgba(250, 245, 235, 0.88) 100%
+    ),
+    linear-gradient(
+      110deg,
+      rgba(250, 245, 235, 0.88) 0%,
+      rgba(250, 245, 235, 0.78) 44%,
+      rgba(248, 242, 230, 0.54) 78%,
+      rgba(250, 245, 235, 0.68) 100%
+    );
+}
+
+@media (max-width: 1023px) {
+  .section-bg--contact .section-bg__overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(250, 245, 235, 0.88) 0%,
+      rgba(250, 245, 235, 0.78) 48%,
+      rgba(250, 245, 235, 0.64) 80%,
+      rgba(250, 245, 235, 0.84) 100%
+    );
+  }
+}
+
+.section-content {
+  position: relative;
+  z-index: 2;
 }
 
 @media (min-width: 1024px) {
@@ -1011,6 +1146,43 @@ body.is-ready .hero__card.hero-enter {
   color: var(--charcoal);
   font-weight: 600;
   text-align: right;
+}
+
+.item-card__link {
+  display: block;
+}
+
+.item-card__title-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.item-card__title-link:hover {
+  color: var(--gold);
+}
+
+.item-card__actions {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: 1fr 1fr;
+}
+
+.item-card__actions .btn {
+  font-size: 0.8rem;
+  padding: 0.8rem 0.85rem;
+}
+
+.btn--outline-dark {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  color: var(--deep-green);
+}
+
+.btn--outline-dark:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-2px);
 }
 
 .item-card__btn {
@@ -1342,6 +1514,7 @@ body.is-ready .hero__card.hero-enter {
   background-color: var(--white);
   border-bottom: 1px solid var(--border);
   padding-block: 5.5rem 6.5rem;
+  position: relative;
 }
 
 @media (min-width: 1024px) {
@@ -1437,6 +1610,20 @@ body.is-ready .hero__card.hero-enter {
   transform: scale(1.06);
 }
 
+.timeline-section .eyebrow--dark {
+  color: var(--forest);
+  font-weight: 700;
+}
+
+.timeline-section .section-title {
+  color: var(--deep-green);
+}
+
+.timeline-section .section-lead {
+  color: var(--deep-green);
+  font-weight: 500;
+}
+
 .timeline-step h3 {
   color: var(--deep-green);
   font-family: var(--font-serif);
@@ -1446,9 +1633,10 @@ body.is-ready .hero__card.hero-enter {
 }
 
 .timeline-step p {
-  color: var(--muted-text);
+  color: var(--deep-green);
   font-size: 0.875rem;
-  line-height: 1.6;
+  font-weight: 500;
+  line-height: 1.62;
   margin: 0;
 }
 
@@ -1459,6 +1647,17 @@ body.is-ready .hero__card.hero-enter {
 .enquiry-section {
   background-color: var(--ivory);
   padding-block: 5.5rem 6.5rem;
+  position: relative;
+}
+
+.enquiry-section .eyebrow--dark {
+  color: var(--forest);
+  font-weight: 700;
+}
+
+.enquiry-section .section-lead {
+  color: var(--deep-green);
+  font-weight: 500;
 }
 
 @media (min-width: 1024px) {
@@ -1496,7 +1695,7 @@ body.is-ready .hero__card.hero-enter {
 }
 
 .enquiry-details span {
-  color: var(--muted-text);
+  color: var(--forest);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -1777,6 +1976,293 @@ body.is-ready .hero__card.hero-enter {
 }
 
 /* ==========================================================================
+   Product Detail Page (product.html)
+   ========================================================================== */
+
+.pd-main {
+  background-color: var(--ivory);
+  padding-top: 4.15rem;
+}
+
+.pd-topbar {
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding-block: 0.65rem;
+}
+
+.pd-topbar__inner {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  justify-content: space-between;
+}
+
+.pd-back-link {
+  align-items: center;
+  color: var(--forest);
+  display: inline-flex;
+  font-size: 0.85rem;
+  font-weight: 600;
+  gap: 0.5rem;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.pd-back-link:hover {
+  color: var(--gold);
+  transform: translateX(-2px);
+}
+
+.pd-breadcrumb {
+  align-items: center;
+  color: var(--muted-text);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  gap: 0.45rem;
+}
+
+.pd-breadcrumb a {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.pd-breadcrumb a:hover {
+  color: var(--gold);
+}
+
+.pd-breadcrumb strong {
+  color: var(--deep-green);
+  font-weight: 600;
+}
+
+.pd-hero {
+  padding-block: 1.5rem 2.25rem;
+  position: relative;
+}
+
+.pd-grid {
+  align-items: start;
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .pd-grid {
+    gap: 2.5rem;
+    grid-template-columns: 0.92fr 1.08fr;
+  }
+}
+
+.pd-media-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.pd-media {
+  aspect-ratio: 16 / 10;
+  background-color: #efe7da;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-elevated);
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .pd-media {
+    max-height: 290px;
+  }
+}
+
+.pd-media img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.pd-about-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0.15rem 0;
+}
+
+.pd-about-card__cat {
+  color: var(--forest);
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+}
+
+.pd-about-card__title {
+  color: var(--deep-green);
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.45rem;
+}
+
+.pd-about-card__desc {
+  color: var(--deep-green);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.58;
+  margin: 0;
+}
+
+.pd-info .eyebrow {
+  margin-bottom: 0.4rem;
+}
+
+.pd-title {
+  color: var(--deep-green);
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.7vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.08;
+  margin: 0 0 0.55rem;
+}
+
+.pd-summary {
+  color: var(--deep-green);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.55;
+  margin: 0 0 1rem;
+}
+
+.pd-specs-card {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+  padding: 1rem 1.2rem;
+}
+
+.pd-specs-card h2 {
+  color: var(--deep-green);
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 0.55rem;
+}
+
+.pd-specs-list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.pd-specs-list > div {
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  justify-content: space-between;
+  padding-top: 0.45rem;
+}
+
+.pd-specs-list dt {
+  color: var(--muted-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.pd-specs-list dd {
+  color: var(--deep-green);
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin: 0;
+  text-align: right;
+}
+
+.pd-highlights {
+  margin-bottom: 1.1rem;
+}
+
+.pd-highlights h3 {
+  color: var(--deep-green);
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin: 0 0 0.45rem;
+}
+
+.pd-highlights ul {
+  display: grid;
+  gap: 0.38rem 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .pd-highlights ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.pd-highlights li {
+  align-items: baseline;
+  color: var(--deep-green);
+  display: flex;
+  font-size: 0.84rem;
+  font-weight: 500;
+  gap: 0.5rem;
+  line-height: 1.45;
+}
+
+.pd-highlights li::before {
+  background-color: var(--gold);
+  border-radius: 50%;
+  content: "";
+  flex-shrink: 0;
+  height: 6px;
+  width: 6px;
+}
+
+.pd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.pd-related {
+  background-color: var(--white);
+  border-top: 1px solid var(--border);
+  padding-block: 4.5rem 5.5rem;
+}
+
+.pd-related__head {
+  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  justify-content: space-between;
+  margin-bottom: 2.25rem;
+}
+
+.pd-all-link {
+  color: var(--gold);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.pd-all-link:hover {
+  color: var(--deep-green);
+}
+
+/* ==========================================================================
    Keyframes & Reduced Motion
    ========================================================================== */
 
@@ -1859,6 +2345,15 @@ body.is-ready .hero__card.hero-enter {
   }
 }
 
+@keyframes sectionBgAmbient {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
 @keyframes statusSlideIn {
   from {
     opacity: 0;
@@ -1879,7 +2374,8 @@ body.is-ready .hero__card.hero-enter {
   }
   .hero__img,
   .hero-enter,
-  .hero__card.hero-enter,
+  .section-bg__frame,
+  .section-bg__img,
   .map-arc,
   .map-node-ring,
   .map-origin-pulse,

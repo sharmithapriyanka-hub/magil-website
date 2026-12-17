@@ -12,8 +12,11 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollSpy();
   initRevealObserver();
   initCatalogueFilter();
+  initSectionParallax();
   initWorldMap();
   initEnquiryForm();
+  initProductDetailPage();
+  handleUrlQueryParams();
   setCopyrightYear();
 });
 
@@ -54,7 +57,8 @@ function initNavbarScroll() {
   const updateScrollState = () => {
     const scrollY = window.scrollY || window.pageYOffset;
     if (navbar) {
-      navbar.classList.toggle("is-scrolled", scrollY > 40);
+      const keepSolid = document.body.classList.contains("product-detail-page");
+      navbar.classList.toggle("is-scrolled", keepSolid || scrollY > 40);
     }
     if (backToTop) {
       backToTop.classList.toggle("is-visible", scrollY > 520);
@@ -370,4 +374,228 @@ function initEnquiryForm() {
 
     form.reset();
   });
+}
+
+function handleUrlQueryParams() {
+  if (document.body.classList.contains("product-detail-page")) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const categoryParam = params.get("category");
+  const quoteParam = params.get("quote");
+
+  if (categoryParam && !quoteParam) {
+    const tab = document.querySelector(`.filter-tab[data-category="${categoryParam}"]`);
+    if (tab) tab.click();
+  }
+
+  if (quoteParam) {
+    prefillEnquiry(quoteParam, categoryParam || "");
+  }
+}
+
+function initProductDetailPage() {
+  if (!document.body.classList.contains("product-detail-page")) return;
+
+  const products = Array.isArray(window.MAGIL_PRODUCTS) ? window.MAGIL_PRODUCTS : [];
+  if (!products.length) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const itemId = params.get("item");
+  const product = products.find((p) => p.id === itemId) || products[0];
+
+  document.title = `${product.name} — Magil Global Food Exports`;
+
+  const setText = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  };
+
+  setText("pd-crumb-cat", product.category);
+  setText("pd-crumb-name", product.name);
+  setText("pd-category", product.category);
+  setText("pd-title", product.name);
+  setText("pd-long-desc", product.shortDesc);
+  setText("pd-media-category", product.category);
+  setText("pd-media-title", product.name);
+  setText("pd-media-desc", product.longDesc);
+  setText("pd-origin", product.origin);
+  setText("pd-packaging", product.packaging);
+  setText("pd-hs", product.hsCode);
+  setText("pd-processing", product.processing);
+  setText("pd-storage", product.storage);
+
+  const imgEl = document.getElementById("pd-image");
+  if (imgEl) {
+    imgEl.src = product.image;
+    imgEl.alt = product.alt;
+  }
+
+  const highlightsEl = document.getElementById("pd-highlights-list");
+  if (highlightsEl) {
+    highlightsEl.textContent = "";
+    product.highlights.forEach((text) => {
+      const li = document.createElement("li");
+      li.textContent = text;
+      highlightsEl.appendChild(li);
+    });
+  }
+
+  const quoteHref = `index.html?quote=${encodeURIComponent(product.name)}&category=${encodeURIComponent(product.categorySlug)}#contact`;
+  const quoteBtn = document.getElementById("pd-quote-btn");
+  const navQuoteBtn = document.getElementById("detail-nav-quote");
+  if (quoteBtn) quoteBtn.setAttribute("href", quoteHref);
+  if (navQuoteBtn) navQuoteBtn.setAttribute("href", quoteHref);
+
+  const relatedGrid = document.getElementById("pd-related-grid");
+  if (relatedGrid) {
+    relatedGrid.textContent = "";
+    const related = products
+      .filter((p) => p.categorySlug === product.categorySlug && p.id !== product.id)
+      .slice(0, 3);
+
+    related.forEach((rel) => {
+      const card = document.createElement("article");
+      card.className = "item-card reveal is-visible";
+
+      const mediaLink = document.createElement("a");
+      mediaLink.href = `product.html?item=${encodeURIComponent(rel.id)}`;
+      mediaLink.className = "item-card__media item-card__link";
+      mediaLink.setAttribute("aria-label", `View details for ${rel.name}`);
+
+      const img = document.createElement("img");
+      img.src = rel.image;
+      img.alt = rel.alt;
+      img.loading = "lazy";
+      mediaLink.appendChild(img);
+
+      const body = document.createElement("div");
+      body.className = "item-card__body";
+
+      const cat = document.createElement("span");
+      cat.className = "item-card__cat";
+      cat.textContent = rel.category;
+
+      const title = document.createElement("h3");
+      title.className = "item-card__title";
+      const titleLink = document.createElement("a");
+      titleLink.href = `product.html?item=${encodeURIComponent(rel.id)}`;
+      titleLink.className = "item-card__title-link";
+      titleLink.textContent = rel.name;
+      title.appendChild(titleLink);
+
+      const desc = document.createElement("p");
+      desc.className = "item-card__desc";
+      desc.textContent = rel.shortDesc;
+
+      const meta = document.createElement("div");
+      meta.className = "item-card__meta";
+
+      const row1 = document.createElement("div");
+      row1.className = "item-card__meta-row";
+      const r1Label = document.createElement("span");
+      r1Label.textContent = "Origin";
+      const r1Val = document.createElement("strong");
+      r1Val.textContent = rel.origin;
+      row1.append(r1Label, r1Val);
+
+      const row2 = document.createElement("div");
+      row2.className = "item-card__meta-row";
+      const r2Label = document.createElement("span");
+      r2Label.textContent = "Packaging";
+      const r2Val = document.createElement("strong");
+      r2Val.textContent = rel.packaging;
+      row2.append(r2Label, r2Val);
+
+      meta.append(row1, row2);
+
+      const detailBtn = document.createElement("a");
+      detailBtn.href = `product.html?item=${encodeURIComponent(rel.id)}`;
+      detailBtn.className = "btn btn--forest item-card__btn";
+      detailBtn.textContent = "View Product Details";
+
+      body.append(cat, title, desc, meta, detailBtn);
+      card.append(mediaLink, body);
+      relatedGrid.appendChild(card);
+    });
+  }
+}
+
+function initSectionParallax() {
+  const sections = Array.from(document.querySelectorAll("section")).filter((sec) =>
+    sec.querySelector(".section-bg__img")
+  );
+  if (!sections.length) return;
+
+  const tracked = sections.map((section) => {
+    const img = section.querySelector(".section-bg__img");
+    const markLoaded = () => img.classList.add("is-loaded");
+
+    if (img.complete && img.naturalWidth > 0) {
+      markLoaded();
+    } else {
+      img.addEventListener("load", markLoaded, { once: true });
+    }
+
+    return { section, img, visible: false };
+  });
+
+  if (prefersReducedMotion()) {
+    tracked.forEach(({ section, img }) => {
+      section.classList.add("is-bg-active");
+      img.style.setProperty("--section-parallax", "0px");
+    });
+    return;
+  }
+
+  let rafId = 0;
+
+  const updateParallax = () => {
+    rafId = 0;
+    const viewH = window.innerHeight || document.documentElement.clientHeight;
+    const maxShift = Math.min(54, Math.max(24, Math.round(viewH * 0.055)));
+
+    tracked.forEach(({ section, img, visible }) => {
+      if (!visible) return;
+      const rect = section.getBoundingClientRect();
+      const totalTravel = rect.height + viewH;
+      if (totalTravel <= 0) return;
+
+      const rawProgress = (viewH - rect.top) / totalTravel;
+      const progress = Math.max(0, Math.min(1, rawProgress));
+      const offset = ((progress - 0.5) * 2 * maxShift).toFixed(2);
+      img.style.setProperty("--section-parallax", `${offset}px`);
+    });
+  };
+
+  const requestUpdate = () => {
+    if (rafId || !tracked.some((item) => item.visible)) return;
+    rafId = window.requestAnimationFrame(updateParallax);
+  };
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const match = tracked.find((item) => item.section === entry.target);
+          if (!match) return;
+          match.visible = entry.isIntersecting;
+          if (entry.isIntersecting) {
+            match.section.classList.add("is-bg-active");
+          }
+        });
+        requestUpdate();
+      },
+      { rootMargin: "140px 0px 140px 0px", threshold: 0 }
+    );
+    tracked.forEach(({ section }) => observer.observe(section));
+  } else {
+    tracked.forEach((item) => {
+      item.visible = true;
+      item.section.classList.add("is-bg-active");
+    });
+  }
+
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate, { passive: true });
+  updateParallax();
 }

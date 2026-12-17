@@ -111,17 +111,6 @@
               <a href="#contact" class="btn btn--ghost-light">Partner With Us</a>
             </div>
           </div>
-
-          <aside class="hero__card hero-enter" style="--enter-delay: 0.56s" aria-label="Export Overview">
-            <span class="hero__card-label">Trade Profile</span>
-            <h2>India-Based Sourcing &amp; Export Desk</h2>
-            <ul class="hero__card-list">
-              <li><span>Country of Origin</span><strong>India</strong></li>
-              <li><span>Core Portfolio</span><strong>Pulses, Rice &amp; Spices</strong></li>
-              <li><span>Destination Scope</span><strong>All Countries Worldwide</strong></li>
-              <li><span>Trade Format</span><strong>Wholesale &amp; Custom Packs</strong></li>
-            </ul>
-          </aside>
         </div>
       </div>
 
@@ -145,7 +134,23 @@
 
     <!-- 4. Company Introduction -->
     <section class="intro-section" id="about">
-      <div class="container">
+      <div class="section-bg section-bg--about" aria-hidden="true">
+        <div class="section-bg__sticky">
+          <div class="section-bg__frame">
+            <img
+              src="assets/images/about-bg.jpg"
+              alt=""
+              class="section-bg__img"
+              loading="lazy"
+              decoding="async"
+              width="1344"
+              height="756"
+            />
+          </div>
+          <div class="section-bg__overlay"></div>
+        </div>
+      </div>
+      <div class="container section-content">
         <div class="intro-grid">
           <div class="intro-copy reveal">
             <p class="eyebrow eyebrow--dark">About Magil</p>
@@ -203,7 +208,23 @@
 
     <!-- 5. Product Catalogue -->
     <section class="catalogue-section" id="products">
-      <div class="container">
+      <div class="section-bg section-bg--products" aria-hidden="true">
+        <div class="section-bg__sticky">
+          <div class="section-bg__frame">
+            <img
+              src="assets/images/products-bg.jpg"
+              alt=""
+              class="section-bg__img"
+              loading="lazy"
+              decoding="async"
+              width="1344"
+              height="756"
+            />
+          </div>
+          <div class="section-bg__overlay"></div>
+        </div>
+      </div>
+      <div class="container section-content">
         <div class="catalogue-head reveal">
           <div>
             <p class="eyebrow eyebrow--dark">Export Range</p>
@@ -227,13 +248,15 @@
 
         <div class="catalogue-grid" id="catalogue-grid">
           <!-- Pulses & Lentils (Packaging: 1 kg and 5 kg) -->
-          <article class="item-card reveal" data-category="pulses-lentils" data-product="Split Lentils &amp; Toor Dal">
-            <div class="item-card__media">
+          <article class="item-card reveal" data-category="pulses-lentils" data-product="Indian Split Lentils &amp; Toor Dal">
+            <a href="product.html?item=indian-split-lentils-toor-dal" class="item-card__media item-card__link" aria-label="View details for Indian Split Lentils &amp; Toor Dal">
               <img src="assets/images/prod-pulses.jpg" alt="Assorted Indian split lentils and pulses" loading="lazy" />
-            </div>
+            </a>
             <div class="item-card__body">
               <span class="item-card__cat">Pulses &amp; Lentils</span>
-              <h3 class="item-card__title">Indian Split Lentils &amp; Toor Dal</h3>
+              <h3 class="item-card__title">
+                <a href="product.html?item=indian-split-lentils-toor-dal" class="item-card__title-link">Indian Split Lentils &amp; Toor Dal</a>
+              </h3>
               <p class="item-card__desc">
                 Machine-cleaned split pigeon peas and red &amp; green lentils sorted for uniform size and clean cooking performance.
               </p>
@@ -241,19 +264,22 @@
                 <div class="item-card__meta-row"><span>Origin</span><strong>India</strong></div>
                 <div class="item-card__meta-row"><span>Packaging</span><strong>1 kg and 5 kg</strong></div>
               </div>
-              <button type="button" class="btn btn--forest item-card__btn" data-quote-product="Indian Split Lentils & Toor Dal">
-                Request Quote
-              </button>
+              <div class="item-card__actions">
+                <a href="product.html?item=indian-split-lentils-toor-dal" class="btn btn--outline-dark">View Details</a>
+                <button type="button" class="btn btn--forest" data-quote-product="Indian Split Lentils & Toor Dal">Request Quote</button>
+              </div>
             </div>
           </article>
 
           <article class="item-card reveal" data-category="pulses-lentils" data-product="Whole Black Gram (Urad)">
-            <div class="item-card__media">
+            <a href="product.html?item=whole-black-gram-urad" class="item-card__media item-card__link" aria-label="View details for Whole Black Gram (Urad)">
               <img src="assets/images/prod-urad-dal.jpg" alt="Whole Indian black gram urad beans" loading="lazy" />
-            </div>
+            </a>
             <div class="item-card__body">
               <span class="item-card__cat">Pulses &amp; Lentils</span>
-              <h3 class="item-card__title">Whole Black Gram (Urad)</h3>
+              <h3 class="item-card__title">
+                <a href="product.html?item=whole-black-gram-urad" class="item-card__title-link">Whole Black Gram (Urad)</a>
+              </h3>
               <p class="item-card__desc">
                 Export-grade whole black urad pulses cleaned and graded for South Asian retail shelves and food manufacturing.
               </p>
@@ -261,19 +287,22 @@
                 <div class="item-card__meta-row"><span>Origin</span><strong>India</strong></div>
                 <div class="item-card__meta-row"><span>Packaging</span><strong>1 kg and 5 kg</strong></div>
               </div>
-              <button type="button" class="btn btn--forest item-card__btn" data-quote-product="Whole Black Gram (Urad)">
-                Request Quote
-              </button>
+              <div class="item-card__actions">
+                <a href="product.html?item=whole-black-gram-urad" class="btn btn--outline-dark">View Details</a>
+                <button type="button" class="btn btn--forest" data-quote-product="Whole Black Gram (Urad)">Request Quote</button>
+              </div>
             </div>
           </article>
 
           <article class="item-card reveal" data-category="pulses-lentils" data-product="Whole Green Moong Beans">
-            <div class="item-card__media">
+            <a href="product.html?item=whole-green-moong-beans" class="item-card__media item-card__link" aria-label="View details for Whole Green Moong Beans">
               <img src="assets/images/prod-moong-dal.jpg" alt="Whole green moong mung beans" loading="lazy" />
-            </div>
+            </a>
             <div class="item-card__body">
               <span class="item-card__cat">Pulses &amp; Lentils</span>
-              <h3 class="item-card__title">Whole Green Moong Beans</h3>
+              <h3 class="item-card__title">
+                <a href="product.html?item=whole-green-moong-beans" class="item-card__title-link">Whole Green Moong Beans</a>
+              </h3>
               <p class="item-card__desc">
                 Naturally glossy green mung beans screened for uniform kernel weight, low moisture, and sprouting suitability.
               </p>
@@ -281,20 +310,23 @@
                 <div class="item-card__meta-row"><span>Origin</span><strong>India</strong></div>
                 <div class="item-card__meta-row"><span>Packaging</span><strong>1 kg and 5 kg</strong></div>
               </div>
-              <button type="button" class="btn btn--forest item-card__btn" data-quote-product="Whole Green Moong Beans">
-                Request Quote
-              </button>
+              <div class="item-card__actions">
+                <a href="product.html?item=whole-green-moong-beans" class="btn btn--outline-dark">View Details</a>
+                <button type="button" class="btn btn--forest" data-quote-product="Whole Green Moong Beans">Request Quote</button>
+              </div>
             </div>
           </article>
 
           <!-- Rice & Cereals (Packaging: 5 kg, 10 kg and 20 kg) -->
           <article class="item-card reveal" data-category="rice-cereals" data-product="Aged Ponni Boiled Rice">
-            <div class="item-card__media">
+            <a href="product.html?item=aged-ponni-boiled-rice" class="item-card__media item-card__link" aria-label="View details for Aged Ponni Boiled Rice">
               <img src="assets/images/prod-ponni-rice.jpg" alt="Aged Ponni Boiled Rice grains in wooden scoop" loading="lazy" />
-            </div>
+            </a>
             <div class="item-card__body">
               <span class="item-card__cat">Rice &amp; Cereals</span>
-              <h3 class="item-card__title">Aged Ponni Boiled Rice</h3>
+              <h3 class="item-card__title">
+                <a href="product.html?item=aged-ponni-boiled-rice" class="item-card__title-link">Aged Ponni Boiled Rice</a>
+              </h3>
               <p class="item-card__desc">
                 Sortex-cleaned, naturally aged South Indian parboiled rice delivering light, non-sticky cooked grains.
               </p>
@@ -302,19 +334,22 @@
                 <div class="item-card__meta-row"><span>Origin</span><strong>India</strong></div>
                 <div class="item-card__meta-row"><span>Packaging</span><strong>5 kg, 10 kg and 20 kg</strong></div>
               </div>
-              <button type="button" class="btn btn--forest item-card__btn" data-quote-product="Aged Ponni Boiled Rice">
-                Request Quote
-              </button>
+              <div class="item-card__actions">
+                <a href="product.html?item=aged-ponni-boiled-rice" class="btn btn--outline-dark">View Details</a>
+                <button type="button" class="btn btn--forest" data-quote-product="Aged Ponni Boiled Rice">Request Quote</button>
+              </div>
             </div>
           </article>
 
           <article class="item-card reveal" data-category="rice-cereals" data-product="Seeraga Samba Rice">
-            <div class="item-card__media">
+            <a href="product.html?item=seeraga-samba-rice" class="item-card__media item-card__link" aria-label="View details for Seeraga Samba Rice">
               <img src="assets/images/prod-seeraga-samba.jpg" alt="Aromatic Seeraga Samba short-grain rice" loading="lazy" />
-            </div>
+            </a>
             <div class="item-card__body">
               <span class="item-card__cat">Rice &amp; Cereals</span>
-              <h3 class="item-card__title">Seeraga Samba Rice</h3>
+              <h3 class="item-card__title">
+                <a href="product.html?item=seeraga-samba-rice" class="item-card__title-link">Seeraga Samba Rice</a>
+              </h3>
               <p class="item-card__desc">
                 Fragrant fine-grain Indian culinary rice valued by international hospitality and specialty food buyers.
               </p>
@@ -322,19 +357,22 @@
                 <div class="item-card__meta-row"><span>Origin</span><strong>India</strong></div>
                 <div class="item-card__meta-row"><span>Packaging</span><strong>5 kg, 10 kg and 20 kg</strong></div>
               </div>
-              <button type="button" class="btn btn--forest item-card__btn" data-quote-product="Seeraga Samba Rice">
-                Request Quote
-              </button>
+              <div class="item-card__actions">
+                <a href="product.html?item=seeraga-samba-rice" class="btn btn--outline-dark">View Details</a>
+                <button type="button" class="btn btn--forest" data-quote-product="Seeraga Samba Rice">Request Quote</button>
+              </div>
             </div>
           </article>
 
           <article class="item-card reveal" data-category="rice-cereals" data-product="Idli Parboiled Rice">
-            <div class="item-card__media">
+            <a href="product.html?item=idli-parboiled-rice" class="item-card__media item-card__link" aria-label="View details for Idli Parboiled Rice">
               <img src="assets/images/prod-idli-rice.jpg" alt="Parboiled white Idli rice in woven basket" loading="lazy" />
-            </div>
+            </a>
             <div class="item-card__body">
               <span class="item-card__cat">Rice &amp; Cereals</span>
-              <h3 class="item-card__title">Idli Parboiled Rice</h3>
+              <h3 class="item-card__title">
+                <a href="product.html?item=idli-parboiled-rice" class="item-card__title-link">Idli Parboiled Rice</a>
+              </h3>
               <p class="item-card__desc">
                 Plump, consistently parboiled short-grain rice selected for smooth fermentation and catering performance.
               </p>
@@ -342,19 +380,22 @@
                 <div class="item-card__meta-row"><span>Origin</span><strong>India</strong></div>
                 <div class="item-card__meta-row"><span>Packaging</span><strong>5 kg, 10 kg and 20 kg</strong></div>
               </div>
-              <button type="button" class="btn btn--forest item-card__btn" data-quote-product="Idli Parboiled Rice">
-                Request Quote
-              </button>
+              <div class="item-card__actions">
+                <a href="product.html?item=idli-parboiled-rice" class="btn btn--outline-dark">View Details</a>
+                <button type="button" class="btn btn--forest" data-quote-product="Idli Parboiled Rice">Request Quote</button>
+              </div>
             </div>
           </article>
 
           <article class="item-card reveal" data-category="rice-cereals" data-product="Indian Finger Millet (Ragi)">
-            <div class="item-card__media">
+            <a href="product.html?item=indian-finger-millet-ragi" class="item-card__media item-card__link" aria-label="View details for Indian Finger Millet (Ragi)">
               <img src="assets/images/prod-millets.jpg" alt="Indian finger millet ragi grains" loading="lazy" />
-            </div>
+            </a>
             <div class="item-card__body">
               <span class="item-card__cat">Rice &amp; Cereals</span>
-              <h3 class="item-card__title">Indian Finger Millet (Ragi)</h3>
+              <h3 class="item-card__title">
+                <a href="product.html?item=indian-finger-millet-ragi" class="item-card__title-link">Indian Finger Millet (Ragi)</a>
+              </h3>
               <p class="item-card__desc">
                 Cleaned ancient Indian dryland millet grains prepared for whole-grain millers and health food importers.
               </p>
@@ -362,20 +403,23 @@
                 <div class="item-card__meta-row"><span>Origin</span><strong>India</strong></div>
                 <div class="item-card__meta-row"><span>Packaging</span><strong>5 kg, 10 kg and 20 kg</strong></div>
               </div>
-              <button type="button" class="btn btn--forest item-card__btn" data-quote-product="Indian Finger Millet (Ragi)">
-                Request Quote
-              </button>
+              <div class="item-card__actions">
+                <a href="product.html?item=indian-finger-millet-ragi" class="btn btn--outline-dark">View Details</a>
+                <button type="button" class="btn btn--forest" data-quote-product="Indian Finger Millet (Ragi)">Request Quote</button>
+              </div>
             </div>
           </article>
 
           <!-- Spices & Seasonings (Packaging: Up to 1 kg) -->
           <article class="item-card reveal" data-category="spices-seasonings" data-product="Turmeric Fingers &amp; Powder">
-            <div class="item-card__media">
+            <a href="product.html?item=turmeric-fingers-powder" class="item-card__media item-card__link" aria-label="View details for Turmeric Fingers &amp; Powder">
               <img src="assets/images/prod-turmeric.jpg" alt="Indian dried turmeric fingers and ground turmeric" loading="lazy" />
-            </div>
+            </a>
             <div class="item-card__body">
               <span class="item-card__cat">Spices &amp; Seasonings</span>
-              <h3 class="item-card__title">Turmeric Fingers &amp; Powder</h3>
+              <h3 class="item-card__title">
+                <a href="product.html?item=turmeric-fingers-powder" class="item-card__title-link">Turmeric Fingers &amp; Powder</a>
+              </h3>
               <p class="item-card__desc">
                 Deep golden Indian turmeric fingers and finely milled powder screened for purity and natural colour.
               </p>
@@ -383,19 +427,22 @@
                 <div class="item-card__meta-row"><span>Origin</span><strong>India</strong></div>
                 <div class="item-card__meta-row"><span>Packaging</span><strong>Up to 1 kg</strong></div>
               </div>
-              <button type="button" class="btn btn--forest item-card__btn" data-quote-product="Turmeric Fingers & Powder">
-                Request Quote
-              </button>
+              <div class="item-card__actions">
+                <a href="product.html?item=turmeric-fingers-powder" class="btn btn--outline-dark">View Details</a>
+                <button type="button" class="btn btn--forest" data-quote-product="Turmeric Fingers & Powder">Request Quote</button>
+              </div>
             </div>
           </article>
 
           <article class="item-card reveal" data-category="spices-seasonings" data-product="Whole Black Pepper">
-            <div class="item-card__media">
+            <a href="product.html?item=whole-black-pepper" class="item-card__media item-card__link" aria-label="View details for Whole Black Pepper">
               <img src="assets/images/prod-black-pepper.jpg" alt="Whole Indian black peppercorns" loading="lazy" />
-            </div>
+            </a>
             <div class="item-card__body">
               <span class="item-card__cat">Spices &amp; Seasonings</span>
-              <h3 class="item-card__title">Whole Black Pepper</h3>
+              <h3 class="item-card__title">
+                <a href="product.html?item=whole-black-pepper" class="item-card__title-link">Whole Black Pepper</a>
+              </h3>
               <p class="item-card__desc">
                 Sun-dried bold Indian peppercorns graded for aroma, clean berry size, and sealed moisture protection.
               </p>
@@ -403,19 +450,22 @@
                 <div class="item-card__meta-row"><span>Origin</span><strong>India</strong></div>
                 <div class="item-card__meta-row"><span>Packaging</span><strong>Up to 1 kg</strong></div>
               </div>
-              <button type="button" class="btn btn--forest item-card__btn" data-quote-product="Whole Black Pepper">
-                Request Quote
-              </button>
+              <div class="item-card__actions">
+                <a href="product.html?item=whole-black-pepper" class="btn btn--outline-dark">View Details</a>
+                <button type="button" class="btn btn--forest" data-quote-product="Whole Black Pepper">Request Quote</button>
+              </div>
             </div>
           </article>
 
           <article class="item-card reveal" data-category="spices-seasonings" data-product="Dried Whole Red Chillies">
-            <div class="item-card__media">
+            <a href="product.html?item=dried-whole-red-chillies" class="item-card__media item-card__link" aria-label="View details for Dried Whole Red Chillies">
               <img src="assets/images/prod-red-chilli.jpg" alt="Sun-dried Indian whole red chillies" loading="lazy" />
-            </div>
+            </a>
             <div class="item-card__body">
               <span class="item-card__cat">Spices &amp; Seasonings</span>
-              <h3 class="item-card__title">Dried Whole Red Chillies</h3>
+              <h3 class="item-card__title">
+                <a href="product.html?item=dried-whole-red-chillies" class="item-card__title-link">Dried Whole Red Chillies</a>
+              </h3>
               <p class="item-card__desc">
                 Vibrant sun-cured Indian red chillies sorted for rich colour, natural pungency, and clean stem presentation.
               </p>
@@ -423,19 +473,22 @@
                 <div class="item-card__meta-row"><span>Origin</span><strong>India</strong></div>
                 <div class="item-card__meta-row"><span>Packaging</span><strong>Up to 1 kg</strong></div>
               </div>
-              <button type="button" class="btn btn--forest item-card__btn" data-quote-product="Dried Whole Red Chillies">
-                Request Quote
-              </button>
+              <div class="item-card__actions">
+                <a href="product.html?item=dried-whole-red-chillies" class="btn btn--outline-dark">View Details</a>
+                <button type="button" class="btn btn--forest" data-quote-product="Dried Whole Red Chillies">Request Quote</button>
+              </div>
             </div>
           </article>
 
           <article class="item-card reveal" data-category="spices-seasonings" data-product="Green Cardamom Pods">
-            <div class="item-card__media">
+            <a href="product.html?item=green-cardamom-pods" class="item-card__media item-card__link" aria-label="View details for Green Cardamom Pods">
               <img src="assets/images/prod-cardamom.jpg" alt="Whole Indian green cardamom pods" loading="lazy" />
-            </div>
+            </a>
             <div class="item-card__body">
               <span class="item-card__cat">Spices &amp; Seasonings</span>
-              <h3 class="item-card__title">Green Cardamom Pods</h3>
+              <h3 class="item-card__title">
+                <a href="product.html?item=green-cardamom-pods" class="item-card__title-link">Green Cardamom Pods</a>
+              </h3>
               <p class="item-card__desc">
                 Aromatic emerald green cardamom pods sealed in aroma-lock barrier pouches for global spice traders.
               </p>
@@ -443,9 +496,10 @@
                 <div class="item-card__meta-row"><span>Origin</span><strong>India</strong></div>
                 <div class="item-card__meta-row"><span>Packaging</span><strong>Up to 1 kg</strong></div>
               </div>
-              <button type="button" class="btn btn--forest item-card__btn" data-quote-product="Green Cardamom Pods">
-                Request Quote
-              </button>
+              <div class="item-card__actions">
+                <a href="product.html?item=green-cardamom-pods" class="btn btn--outline-dark">View Details</a>
+                <button type="button" class="btn btn--forest" data-quote-product="Green Cardamom Pods">Request Quote</button>
+              </div>
             </div>
           </article>
         </div>
@@ -523,7 +577,23 @@
 
     <!-- 7. India to Worldwide Export (Interactive World Map) -->
     <section class="markets-section" id="global-markets">
-      <div class="container">
+      <div class="section-bg section-bg--markets" aria-hidden="true">
+        <div class="section-bg__sticky">
+          <div class="section-bg__frame">
+            <img
+              src="assets/images/markets-bg.jpg"
+              alt=""
+              class="section-bg__img"
+              loading="lazy"
+              decoding="async"
+              width="1344"
+              height="756"
+            />
+          </div>
+          <div class="section-bg__overlay"></div>
+        </div>
+      </div>
+      <div class="container section-content">
         <div class="markets-layout">
           <div class="reveal">
             <p class="eyebrow">Global Trade Reach</p>
@@ -645,7 +715,23 @@
 
     <!-- 8. Six-Step Horizontal Export Process -->
     <section class="timeline-section" id="process">
-      <div class="container">
+      <div class="section-bg section-bg--process" aria-hidden="true">
+        <div class="section-bg__sticky">
+          <div class="section-bg__frame">
+            <img
+              src="assets/images/process-bg.jpg"
+              alt=""
+              class="section-bg__img"
+              loading="lazy"
+              decoding="async"
+              width="1344"
+              height="756"
+            />
+          </div>
+          <div class="section-bg__overlay"></div>
+        </div>
+      </div>
+      <div class="container section-content">
         <div class="section-header-center reveal">
           <p class="eyebrow eyebrow--dark">Our Process</p>
           <h2 class="section-title">Six-Step Export Workflow</h2>
@@ -696,7 +782,23 @@
 
     <!-- 9. Enquiry Section -->
     <section class="enquiry-section" id="contact">
-      <div class="container">
+      <div class="section-bg section-bg--contact" aria-hidden="true">
+        <div class="section-bg__sticky">
+          <div class="section-bg__frame">
+            <img
+              src="assets/images/contact-bg.jpg"
+              alt=""
+              class="section-bg__img"
+              loading="lazy"
+              decoding="async"
+              width="1344"
+              height="756"
+            />
+          </div>
+          <div class="section-bg__overlay"></div>
+        </div>
+      </div>
+      <div class="container section-content">
         <div class="enquiry-grid">
           <div class="reveal">
             <p class="eyebrow eyebrow--dark">Export Partnership</p>
