@@ -8,12 +8,12 @@
 document.addEventListener("DOMContentLoaded", () => {
   initPageLoader();
   initNavbarScroll();
+  initHeroVideoTransition();
   initMobileNav();
   initScrollSpy();
   initRevealObserver();
   initCatalogueFilter();
   initSectionParallax();
-  initWorldMap();
   initEnquiryForm();
   initProductDetailPage();
   handleUrlQueryParams();
@@ -244,47 +244,6 @@ function initCatalogueFilter() {
       const categorySlug = card ? card.dataset.category : "";
       prefillEnquiry(productName, categorySlug);
     });
-  });
-}
-
-function initWorldMap() {
-  const buttons = Array.from(document.querySelectorAll(".region-btn[data-region]"));
-  const arcs = Array.from(document.querySelectorAll(".map-arc[data-arc]"));
-  const nodes = Array.from(document.querySelectorAll(".map-node[data-node]"));
-  const rings = Array.from(document.querySelectorAll(".map-node-ring[data-ring]"));
-  const activeLabel = document.getElementById("map-active-label");
-
-  if (!buttons.length) return;
-
-  const regionNames = {
-    europe: "Europe",
-    "middle-east": "Middle East",
-    "north-america": "North America",
-    africa: "Africa",
-    "asia-pacific": "Asia-Pacific",
-    australia: "Australia",
-    "south-america": "South America",
-  };
-
-  const selectRegion = (regionKey) => {
-    buttons.forEach((btn) => btn.classList.toggle("is-active", btn.dataset.region === regionKey));
-    arcs.forEach((arc) => arc.classList.toggle("is-active", arc.dataset.arc === regionKey));
-    nodes.forEach((node) => node.classList.toggle("is-active", node.dataset.node === regionKey));
-    rings.forEach((ring) => ring.classList.toggle("is-active", ring.dataset.ring === regionKey));
-
-    if (activeLabel && regionNames[regionKey]) {
-      activeLabel.textContent = `Highlighted Corridor: India → ${regionNames[regionKey]}`;
-    }
-  };
-
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => selectRegion(btn.dataset.region));
-    btn.addEventListener("mouseenter", () => selectRegion(btn.dataset.region));
-  });
-
-  nodes.forEach((node) => {
-    node.addEventListener("click", () => selectRegion(node.dataset.node));
-    node.addEventListener("mouseenter", () => selectRegion(node.dataset.node));
   });
 }
 
@@ -598,4 +557,42 @@ function initSectionParallax() {
   window.addEventListener("scroll", requestUpdate, { passive: true });
   window.addEventListener("resize", requestUpdate, { passive: true });
   updateParallax();
+}
+
+function initHeroVideoTransition() {
+  const hero = document.getElementById("home");
+  const video = document.getElementById("hero-video");
+  const nextSection = document.getElementById("about");
+  if (!hero || !video || !nextSection) return;
+
+  if (prefersReducedMotion()) {
+    video.pause();
+    return;
+  }
+
+  let hasAdvanced = false;
+  let userScrolledEarly = Boolean(window.location.hash && window.location.hash !== "#home");
+
+  const onEarlyScroll = () => {
+    const y = window.scrollY || window.pageYOffset;
+    if (!hasAdvanced && y > hero.offsetHeight * 0.25) {
+      userScrolledEarly = true;
+      window.removeEventListener("scroll", onEarlyScroll);
+    }
+  };
+  window.addEventListener("scroll", onEarlyScroll, { passive: true });
+
+  video.addEventListener("ended", () => {
+    if (!hasAdvanced && !userScrolledEarly) {
+      const y = window.scrollY || window.pageYOffset;
+      if (y < hero.offsetHeight * 0.45) {
+        hasAdvanced = true;
+        nextSection.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    // Keep hero visually alive with muted looping if the visitor scrolls back up later
+    video.loop = true;
+    video.play().catch(() => {});
+  });
 }

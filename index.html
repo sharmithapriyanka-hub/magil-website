@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1E1410" />
+  <meta name="theme-color" content="#FFFFFF" />
   <title>Magil — Indian Agricultural Exports | From the Heart of India to the World</title>
   <meta
     name="description"
     content="Magil is an India-based agricultural sourcing, processing, and global food export company supplying Indian pulses, lentils, rice, cereals, and spices to international markets."
   />
 
-  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
-  <link rel="apple-touch-icon" href="assets/icons/favicon.svg" />
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/icons/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -25,7 +25,7 @@
   <div class="page-loader" id="page-loader" role="status" aria-label="Loading Magil">
     <div class="page-loader__inner">
       <div class="page-loader__brand">
-        <img src="assets/icons/logo.svg" alt="" width="40" height="40" class="page-loader__logo" />
+        <img src="assets/icons/logo.png" alt="" width="44" height="44" class="page-loader__logo" />
         <span class="page-loader__name">Magil</span>
       </div>
       <div class="page-loader__track" aria-hidden="true">
@@ -38,7 +38,7 @@
   <header class="navbar" id="navbar">
     <div class="navbar__inner">
       <a href="#home" class="brand-mark" aria-label="Magil Home">
-        <img src="assets/icons/logo.svg" alt="Magil emblem" class="brand-mark__img" width="44" height="44" />
+        <img src="assets/icons/logo.png" alt="Magil emblem" class="brand-mark__img" width="46" height="46" />
         <span class="brand-mark__text">
           <span class="brand-mark__name">Magil</span>
           <span class="brand-mark__sub">Global Food Exports</span>
@@ -79,36 +79,50 @@
   </header>
 
   <main>
-    <!-- Full-Width Editorial Hero -->
+    <!-- Full-Width Cinematic Video Hero -->
     <section class="hero" id="home" aria-label="Introduction">
       <div class="hero__media">
         <img
-          src="assets/images/hero-export.jpg"
-          alt="Indian spices, aged rice grains, turmeric roots, black pepper, and cardamom"
-          class="hero__img"
+          src="assets/images/markets-bg.jpg"
+          alt="International container cargo ship and maritime port logistics"
+          class="hero__fallback"
+          loading="eager"
+          decoding="async"
         />
+        <video
+          id="hero-video"
+          class="hero__video"
+          autoplay
+          muted
+          playsinline
+          preload="metadata"
+          poster="assets/images/markets-bg.jpg"
+          aria-hidden="true"
+        >
+          <source src="assets/video/hero-shipping.mp4" type="video/mp4" />
+        </video>
         <div class="hero__scrim"></div>
       </div>
 
       <div class="container hero__content">
         <div class="hero__grid">
           <div class="hero__copy">
-            <p class="eyebrow hero-enter" style="--enter-delay: 0.08s">India Origin &bull; Global Agricultural Supply</p>
+            <p class="hero__subtitle-tag hero-enter" style="--enter-delay: 0.08s">Delivering Nature&rsquo;s Finest.</p>
             <h1 class="hero__title hero-enter" style="--enter-delay: 0.2s">
-              From the Heart of India <em>to the World.</em>
+              FROM INDIA <em>TO THE WORLD.</em>
             </h1>
             <p class="hero__subtitle hero-enter" style="--enter-delay: 0.34s">
-              Premium Indian agricultural products, carefully sourced and supplied to global markets.
+              Connecting India&rsquo;s finest agricultural products with international markets through trusted global shipping.
             </p>
             <div class="hero__actions hero-enter" style="--enter-delay: 0.46s">
-              <a href="#products" class="btn btn--gold">
+              <a href="#products" class="btn hero__btn-primary">
                 <span>Explore Our Products</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
               </a>
-              <a href="#contact" class="btn btn--ghost-light">Partner With Us</a>
+              <a href="#contact" class="btn hero__btn-secondary">Partner With Us</a>
             </div>
           </div>
         </div>
@@ -575,6 +589,118 @@
       </div>
     </section>
 
+    <!-- 6B. India to the World — Scroll-Controlled Shipping Video Journey -->
+    <section class="scroll-story" id="shipping-journey" aria-labelledby="scroll-story-heading">
+      <div class="scroll-story__pin">
+        <img
+          src="assets/images/about-facility.jpg"
+          alt="Indian agricultural grains and export logistics journey"
+          class="scroll-story__fallback"
+          id="scroll-story-fallback"
+          loading="lazy"
+          decoding="async"
+        />
+
+        <video
+          id="scroll-story-video"
+          class="scroll-story__video"
+          muted
+          playsinline
+          preload="auto"
+          poster="assets/images/about-facility.jpg"
+          aria-hidden="true"
+        >
+          <source src="assets/video/shipping-journey-scroll.mp4" type="video/mp4" />
+        </video>
+
+        <div class="scroll-story__scrim" aria-hidden="true"></div>
+
+        <div class="container scroll-story__ui">
+          <div class="scroll-story__top">
+            <div>
+              <p class="scroll-story__eyebrow" id="scroll-story-heading">India to the World &bull; Interactive Voyage</p>
+              <p class="scroll-story__hint">Scroll to control journey frame by frame</p>
+            </div>
+            <div class="scroll-story__counter" aria-live="polite">
+              <span>Stage</span>
+              <strong><span id="scroll-story-count">01</span> / 06</strong>
+            </div>
+          </div>
+
+          <div class="scroll-story__stages">
+            <article class="scroll-story__stage is-active" data-stage="0">
+              <span class="scroll-story__tag">Scene 01 &bull; Sourcing &amp; Packing</span>
+              <h2 class="scroll-story__title">Indian Agricultural Products, Packed for Export.</h2>
+              <p class="scroll-story__desc">
+                Machine-cleaned grains, pulses, rice, and spices inspected and sealed into moisture-safe retail packs and bulk export sacks.
+              </p>
+            </article>
+
+            <article class="scroll-story__stage" data-stage="1">
+              <span class="scroll-story__tag">Scene 02 &bull; Inland Transit</span>
+              <h2 class="scroll-story__title">Containers Dispatched to Indian Seaports.</h2>
+              <p class="scroll-story__desc">
+                Sealed commercial containers travel along dedicated road freight corridors toward India&rsquo;s maritime export gateways.
+              </p>
+            </article>
+
+            <article class="scroll-story__stage" data-stage="2">
+              <span class="scroll-story__tag">Scene 03 &bull; Port Loading</span>
+              <h2 class="scroll-story__title">Containers Loaded Aboard Ocean Vessels.</h2>
+              <p class="scroll-story__desc">
+                Terminal gantry cranes lift and stow Magil export cargo systematically onto scheduled international container ships.
+              </p>
+            </article>
+
+            <article class="scroll-story__stage" data-stage="3">
+              <span class="scroll-story__tag">Scene 04 &bull; Ocean Crossing</span>
+              <h2 class="scroll-story__title">Voyaging Across International Waters.</h2>
+              <p class="scroll-story__desc">
+                Deep-sea cargo vessels carry Indian food commodities steadily across primary global ocean shipping lanes.
+              </p>
+            </article>
+
+            <article class="scroll-story__stage" data-stage="4">
+              <span class="scroll-story__tag">Scene 05 &bull; Global Corridors</span>
+              <h2 class="scroll-story__title">Connecting India to Global Trade Hubs.</h2>
+              <p class="scroll-story__desc">
+                Direct maritime corridors serving buyers across the USA, UK, UAE, Europe, and Australia with export documentation.
+              </p>
+            </article>
+
+            <article class="scroll-story__stage" data-stage="5">
+              <span class="scroll-story__tag">Scene 06 &bull; International Arrival</span>
+              <h2 class="scroll-story__title">Cargo Delivered to Destination Ports.</h2>
+              <p class="scroll-story__desc">
+                Ready for customs clearance and distribution to wholesale importers, retailers, and food brands worldwide.
+              </p>
+              <a href="#global-markets" class="btn hero__btn-primary scroll-story__cta">
+                <span>Explore Global Markets</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </article>
+          </div>
+
+          <div class="scroll-story__footer">
+            <div class="scroll-story__track" aria-hidden="true">
+              <span class="scroll-story__progress" id="scroll-story-progress"></span>
+            </div>
+            <div class="scroll-story__steps" role="group" aria-label="Shipping journey stages">
+              <button type="button" class="scroll-story__step is-active" data-scene="0" aria-current="step">01 Pack</button>
+              <button type="button" class="scroll-story__step" data-scene="1" aria-current="false">02 Transit</button>
+              <button type="button" class="scroll-story__step" data-scene="2" aria-current="false">03 Load</button>
+              <button type="button" class="scroll-story__step" data-scene="3" aria-current="false">04 Ocean</button>
+              <button type="button" class="scroll-story__step" data-scene="4" aria-current="false">05 Map</button>
+              <button type="button" class="scroll-story__step" data-scene="5" aria-current="false">06 Arrive</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 7. India to Worldwide Export (Interactive World Map) -->
     <section class="markets-section" id="global-markets">
       <div class="section-bg section-bg--markets" aria-hidden="true">
@@ -605,13 +731,29 @@
             </p>
 
             <div class="markets-regions" role="group" aria-label="Target International Regions">
-              <button type="button" class="region-btn is-active" data-region="europe">Europe</button>
-              <button type="button" class="region-btn" data-region="middle-east">Middle East</button>
-              <button type="button" class="region-btn" data-region="north-america">North America</button>
-              <button type="button" class="region-btn" data-region="africa">Africa</button>
-              <button type="button" class="region-btn" data-region="asia-pacific">Asia-Pacific</button>
-              <button type="button" class="region-btn" data-region="australia">Australia</button>
-              <button type="button" class="region-btn" data-region="south-america">South America</button>
+              <button type="button" class="region-btn is-active" data-region="all" aria-pressed="true">All Corridors</button>
+              <button type="button" class="region-btn" data-region="europe" aria-pressed="false">Europe</button>
+              <button type="button" class="region-btn" data-region="middle-east" aria-pressed="false">Middle East (UAE)</button>
+              <button type="button" class="region-btn" data-region="north-america" aria-pressed="false">North America (USA)</button>
+              <button type="button" class="region-btn" data-region="africa" aria-pressed="false">Africa</button>
+              <button type="button" class="region-btn" data-region="asia-pacific" aria-pressed="false">Asia-Pacific</button>
+              <button type="button" class="region-btn" data-region="australia" aria-pressed="false">Australia</button>
+              <button type="button" class="region-btn" data-region="south-america" aria-pressed="false">South America</button>
+            </div>
+
+            <div class="markets-telemetry">
+              <div class="markets-telemetry__item">
+                <span>Origin Dispatch</span>
+                <strong>India &bull; Maritime &amp; Air Export</strong>
+              </div>
+              <div class="markets-telemetry__item">
+                <span>Active Corridor</span>
+                <strong id="markets-active-route">India &rarr; Seven Global Trade Regions</strong>
+              </div>
+              <div class="markets-telemetry__item markets-telemetry__item--full">
+                <span>Port Gateways</span>
+                <strong id="markets-active-port">Europe &bull; Middle East &bull; North America &bull; Africa &bull; Asia-Pacific &bull; Australia &bull; South America</strong>
+              </div>
             </div>
 
             <p class="markets-disclaimer">
@@ -619,95 +761,28 @@
             </p>
           </div>
 
-          <div class="map-frame reveal">
-            <svg
-              class="map-svg"
-              viewBox="0 0 920 460"
-              role="img"
-              aria-label="World map highlighting India as origin with export routes to seven global regions"
-            >
-              <!-- Subtle Latitude / Longitude Grid -->
-              <g stroke="rgba(250,245,235,0.06)" stroke-width="1">
-                <line x1="0" y1="115" x2="920" y2="115" />
-                <line x1="0" y1="230" x2="920" y2="230" />
-                <line x1="0" y1="345" x2="920" y2="345" />
-                <line x1="230" y1="0" x2="230" y2="460" />
-                <line x1="460" y1="0" x2="460" y2="460" />
-                <line x1="690" y1="0" x2="690" y2="460" />
-              </g>
+          <div class="markets-stage reveal">
+            <div class="markets-stage__halo" aria-hidden="true"></div>
+            <div class="markets-stage__orbit markets-stage__orbit--outer" aria-hidden="true"></div>
+            <div class="markets-stage__orbit markets-stage__orbit--inner" aria-hidden="true"></div>
 
-              <!-- Stylized Continental Landmasses -->
-              <!-- North America -->
-              <path class="map-land" d="M68,78 L145,56 L248,62 L292,102 L262,146 L232,162 L212,196 L186,204 L164,182 L138,176 L112,138 L78,118 Z" />
-              <!-- Greenland -->
-              <path class="map-land" d="M308,30 L358,24 L378,50 L345,74 L315,64 Z" />
-              <!-- South America -->
-              <path class="map-land" d="M222,232 L266,232 L308,266 L296,326 L264,376 L242,414 L224,386 L220,322 L208,274 Z" />
-              <!-- Europe -->
-              <path class="map-land" d="M412,76 L458,56 L516,60 L542,92 L528,128 L496,138 L452,144 L424,132 L408,108 Z" />
-              <!-- Africa -->
-              <path class="map-land" d="M414,158 L478,154 L528,178 L544,226 L530,276 L504,344 L474,368 L450,334 L442,276 L402,236 L396,192 Z" />
-              <!-- Middle East & Asia -->
-              <path class="map-land" d="M526,142 L584,142 L614,172 L578,204 L542,194 Z" />
-              <path class="map-land" d="M542,64 L668,48 L792,68 L832,108 L796,158 L758,192 L724,224 L690,214 L662,198 L628,180 L578,152 L540,126 Z" />
-              <!-- Japan & Maritime SE Asia -->
-              <path class="map-land" d="M808,126 L824,114 L832,140 L814,154 Z" />
-              <path class="map-land" d="M712,244 L754,242 L772,262 L732,268 Z" />
-              <!-- Australia & NZ -->
-              <path class="map-land" d="M726,304 L794,296 L826,332 L814,374 L762,380 L724,354 Z" />
-              <path class="map-land" d="M846,368 L864,358 L868,386 L848,392 Z" />
+            <img
+              src="assets/images/markets-bg.jpg"
+              alt="International container ship docked at cargo export port"
+              class="markets-stage__fallback"
+              loading="lazy"
+              decoding="async"
+              width="1344"
+              height="756"
+            />
 
-              <!-- India Origin Highlight (centered approx 646, 198) -->
-              <path class="map-india" d="M622,168 L652,166 L668,190 L650,234 L636,232 L620,196 Z" />
+            <canvas
+              id="markets-globe-canvas"
+              class="markets-stage__canvas"
+              aria-label="Interactive 3D globe displaying animated shipping vessel and copper export routes from India to global destinations"
+            ></canvas>
 
-              <!-- Export Arcs from India (646, 198) -->
-              <path class="map-arc is-active" data-arc="europe" d="M646,198 Q560,115 470,112" />
-              <path class="map-arc" data-arc="middle-east" d="M646,198 Q606,162 566,174" />
-              <path class="map-arc" data-arc="north-america" d="M646,198 Q420,45 190,132" />
-              <path class="map-arc" data-arc="africa" d="M646,198 Q560,215 476,256" />
-              <path class="map-arc" data-arc="asia-pacific" d="M646,198 Q715,152 778,176" />
-              <path class="map-arc" data-arc="australia" d="M646,198 Q730,248 776,336" />
-              <path class="map-arc" data-arc="south-america" d="M646,198 Q455,305 262,298" />
-
-              <!-- Region Destination Glow Rings & Nodes -->
-              <g class="map-markers">
-                <circle class="map-node-ring is-active" data-ring="europe" cx="470" cy="112" r="10" />
-                <circle class="map-node-ring" data-ring="middle-east" cx="566" cy="174" r="10" />
-                <circle class="map-node-ring" data-ring="north-america" cx="190" cy="132" r="10" />
-                <circle class="map-node-ring" data-ring="africa" cx="476" cy="256" r="10" />
-                <circle class="map-node-ring" data-ring="asia-pacific" cx="778" cy="176" r="10" />
-                <circle class="map-node-ring" data-ring="australia" cx="776" cy="336" r="10" />
-                <circle class="map-node-ring" data-ring="south-america" cx="262" cy="298" r="10" />
-
-                <circle class="map-node is-active" data-node="europe" cx="470" cy="112" r="5.5" />
-                <circle class="map-node" data-node="middle-east" cx="566" cy="174" r="5.5" />
-                <circle class="map-node" data-node="north-america" cx="190" cy="132" r="5.5" />
-                <circle class="map-node" data-node="africa" cx="476" cy="256" r="5.5" />
-                <circle class="map-node" data-node="asia-pacific" cx="778" cy="176" r="5.5" />
-                <circle class="map-node" data-node="australia" cx="776" cy="336" r="5.5" />
-                <circle class="map-node" data-node="south-america" cx="262" cy="298" r="5.5" />
-              </g>
-
-              <!-- Origin Pulse Marker on India -->
-              <circle class="map-origin-pulse" cx="646" cy="198" r="14" />
-              <circle cx="646" cy="198" r="10" fill="rgba(194,89,63,0.32)" />
-              <circle cx="646" cy="198" r="5.5" fill="#FAF5EB" stroke="#1E1410" stroke-width="2" />
-
-              <!-- Region Labels -->
-              <text class="map-label map-label--india" x="656" y="216">INDIA (ORIGIN)</text>
-              <text class="map-label" x="448" y="99">Europe</text>
-              <text class="map-label" x="526" y="164">Middle East</text>
-              <text class="map-label" x="140" y="120">North America</text>
-              <text class="map-label" x="458" y="274">Africa</text>
-              <text class="map-label" x="748" y="164">Asia-Pacific</text>
-              <text class="map-label" x="748" y="356">Australia</text>
-              <text class="map-label" x="218" y="316">South America</text>
-            </svg>
-
-            <div class="map-caption">
-              <span class="map-caption__origin">Origin: India</span>
-              <span class="map-caption__active" id="map-active-label">Highlighted Corridor: India &rarr; Europe</span>
-            </div>
+            <p class="markets-stage__hint">Drag globe or select a region to trace voyage</p>
           </div>
         </div>
       </div>
@@ -914,7 +989,7 @@
       <div class="footer-grid reveal">
         <div>
           <a href="#home" class="brand-mark" aria-label="Magil Home">
-            <img src="assets/icons/logo.svg" alt="Magil emblem" class="brand-mark__img" width="44" height="44" />
+            <img src="assets/icons/logo.png" alt="Magil emblem" class="brand-mark__img" width="46" height="46" />
             <span class="brand-mark__text">
               <span class="brand-mark__name">Magil</span>
               <span class="brand-mark__sub">Global Food Exports</span>
@@ -993,5 +1068,7 @@
   </button>
 
   <script src="js/script.js"></script>
+  <script src="js/scroll-video.js" defer></script>
+  <script src="js/globe-journey.js" defer></script>
 </body>
 </html>
