@@ -8,7 +8,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   initPageLoader();
   initNavbarScroll();
-  initHeroVideoTransition();
   initMobileNav();
   initScrollSpy();
   initRevealObserver();
@@ -557,42 +556,4 @@ function initSectionParallax() {
   window.addEventListener("scroll", requestUpdate, { passive: true });
   window.addEventListener("resize", requestUpdate, { passive: true });
   updateParallax();
-}
-
-function initHeroVideoTransition() {
-  const hero = document.getElementById("home");
-  const video = document.getElementById("hero-video");
-  const nextSection = document.getElementById("about");
-  if (!hero || !video || !nextSection) return;
-
-  if (prefersReducedMotion()) {
-    video.pause();
-    return;
-  }
-
-  let hasAdvanced = false;
-  let userScrolledEarly = Boolean(window.location.hash && window.location.hash !== "#home");
-
-  const onEarlyScroll = () => {
-    const y = window.scrollY || window.pageYOffset;
-    if (!hasAdvanced && y > hero.offsetHeight * 0.25) {
-      userScrolledEarly = true;
-      window.removeEventListener("scroll", onEarlyScroll);
-    }
-  };
-  window.addEventListener("scroll", onEarlyScroll, { passive: true });
-
-  video.addEventListener("ended", () => {
-    if (!hasAdvanced && !userScrolledEarly) {
-      const y = window.scrollY || window.pageYOffset;
-      if (y < hero.offsetHeight * 0.45) {
-        hasAdvanced = true;
-        nextSection.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-
-    // Keep hero visually alive with muted looping if the visitor scrolls back up later
-    video.loop = true;
-    video.play().catch(() => {});
-  });
 }

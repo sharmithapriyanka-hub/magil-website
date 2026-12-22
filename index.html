@@ -79,37 +79,26 @@
   </header>
 
   <main>
-    <!-- Full-Width Cinematic Video Hero -->
+    <!-- Full-Width 3D Interactive Hero -->
     <section class="hero" id="home" aria-label="Introduction">
       <div class="hero__media">
         <img
-          src="assets/images/markets-bg.jpg"
-          alt="International container cargo ship and maritime port logistics"
+          src="assets/images/hero-export.jpg"
+          alt="Indian spices, aged rice grains, and international agricultural exports"
           class="hero__fallback"
           loading="eager"
           decoding="async"
         />
-        <video
-          id="hero-video"
-          class="hero__video"
-          autoplay
-          muted
-          playsinline
-          preload="metadata"
-          poster="assets/images/markets-bg.jpg"
-          aria-hidden="true"
-        >
-          <source src="assets/video/hero-shipping.mp4" type="video/mp4" />
-        </video>
+        <canvas id="hero-3d-canvas" class="hero__canvas" aria-hidden="true"></canvas>
         <div class="hero__scrim"></div>
       </div>
 
       <div class="container hero__content">
         <div class="hero__grid">
           <div class="hero__copy">
-            <p class="hero__subtitle-tag hero-enter" style="--enter-delay: 0.08s">Delivering Nature&rsquo;s Finest.</p>
+            <p class="hero__subtitle-tag hero-enter" style="--enter-delay: 0.08s">Delivering Nature&rsquo;s Finest</p>
             <h1 class="hero__title hero-enter" style="--enter-delay: 0.2s">
-              FROM INDIA <em>TO THE WORLD.</em>
+              FROM INDIA <em>TO THE WORLD</em>
             </h1>
             <p class="hero__subtitle hero-enter" style="--enter-delay: 0.34s">
               Connecting India&rsquo;s finest agricultural products with international markets through trusted global shipping.
@@ -589,7 +578,7 @@
       </div>
     </section>
 
-    <!-- 6B. India to the World — Scroll-Controlled Shipping Video Journey -->
+    <!-- 6B. India to the World — GSAP ScrollTrigger Pinned 3D Shipping Journey -->
     <section class="scroll-story" id="shipping-journey" aria-labelledby="scroll-story-heading">
       <div class="scroll-story__pin">
         <img
@@ -601,86 +590,100 @@
           decoding="async"
         />
 
-        <video
-          id="scroll-story-video"
-          class="scroll-story__video"
-          muted
-          playsinline
-          preload="auto"
-          poster="assets/images/about-facility.jpg"
+        <canvas
+          id="journey-3d-canvas"
+          class="scroll-story__canvas"
           aria-hidden="true"
-        >
-          <source src="assets/video/shipping-journey-scroll.mp4" type="video/mp4" />
-        </video>
+        ></canvas>
+
+        <div class="scroll-story__globe-labels" id="journey-globe-labels" aria-hidden="true"></div>
 
         <div class="scroll-story__scrim" aria-hidden="true"></div>
 
         <div class="container scroll-story__ui">
           <div class="scroll-story__top">
             <div>
-              <p class="scroll-story__eyebrow" id="scroll-story-heading">India to the World &bull; Interactive Voyage</p>
-              <p class="scroll-story__hint">Scroll to control journey frame by frame</p>
+              <p class="scroll-story__eyebrow" id="scroll-story-heading">India to the World &bull; 3D Brand Journey</p>
+              <p class="scroll-story__hint">Scroll down to advance &bull; Scroll up to reverse</p>
             </div>
             <div class="scroll-story__counter" aria-live="polite">
-              <span>Stage</span>
-              <strong><span id="scroll-story-count">01</span> / 06</strong>
+              <span>Scene</span>
+              <strong><span id="scroll-story-count">01</span> / 07</strong>
             </div>
           </div>
 
           <div class="scroll-story__stages">
             <article class="scroll-story__stage is-active" data-stage="0">
-              <span class="scroll-story__tag">Scene 01 &bull; Sourcing &amp; Packing</span>
-              <h2 class="scroll-story__title">Indian Agricultural Products, Packed for Export.</h2>
+              <span class="scroll-story__tag">Scene 01 &bull; From Indian Farms</span>
+              <h2 class="scroll-story__title">ROOTED IN INDIA</h2>
+              <p class="scroll-story__lead-sub">Where Quality Begins.</p>
               <p class="scroll-story__desc">
-                Machine-cleaned grains, pulses, rice, and spices inspected and sealed into moisture-safe retail packs and bulk export sacks.
+                Lush rice fields, pulses, lentils, and aromatic spice crops harvested directly from India&rsquo;s fertile growing belts.
               </p>
             </article>
 
             <article class="scroll-story__stage" data-stage="1">
-              <span class="scroll-story__tag">Scene 02 &bull; Inland Transit</span>
-              <h2 class="scroll-story__title">Containers Dispatched to Indian Seaports.</h2>
+              <span class="scroll-story__tag">Scene 02 &bull; Product Processing</span>
+              <h2 class="scroll-story__title">QUALITY IN EVERY GRAIN</h2>
+              <p class="scroll-story__lead-sub">Carefully Selected. Expertly Processed.</p>
               <p class="scroll-story__desc">
-                Sealed commercial containers travel along dedicated road freight corridors toward India&rsquo;s maritime export gateways.
+                Precision grain cleaning, multi-tier grading sieves, optical sorting, and strict quality inspection for consistent purity.
               </p>
             </article>
 
             <article class="scroll-story__stage" data-stage="2">
-              <span class="scroll-story__tag">Scene 03 &bull; Port Loading</span>
-              <h2 class="scroll-story__title">Containers Loaded Aboard Ocean Vessels.</h2>
+              <span class="scroll-story__tag">Scene 03 &bull; Premium Packaging</span>
+              <h2 class="scroll-story__title">PREPARED FOR THE WORLD</h2>
+              <p class="scroll-story__lead-sub">Premium Packaging. Trusted Quality.</p>
               <p class="scroll-story__desc">
-                Terminal gantry cranes lift and stow Magil export cargo systematically onto scheduled international container ships.
+                Rice bags, pulse sacks, and spice packs filled along automated conveyor lines and stacked cleanly inside export warehouses.
               </p>
             </article>
 
             <article class="scroll-story__stage" data-stage="3">
-              <span class="scroll-story__tag">Scene 04 &bull; Ocean Crossing</span>
-              <h2 class="scroll-story__title">Voyaging Across International Waters.</h2>
+              <span class="scroll-story__tag">Scene 04 &bull; Transportation</span>
+              <h2 class="scroll-story__title">READY FOR THE JOURNEY</h2>
+              <p class="scroll-story__lead-sub">From Our Warehouse to Global Markets.</p>
               <p class="scroll-story__desc">
-                Deep-sea cargo vessels carry Indian food commodities steadily across primary global ocean shipping lanes.
+                Heavy Magil freight trucks enter service carrying sealed international containers smoothly toward coastal shipping ports.
               </p>
             </article>
 
             <article class="scroll-story__stage" data-stage="4">
-              <span class="scroll-story__tag">Scene 05 &bull; Global Corridors</span>
-              <h2 class="scroll-story__title">Connecting India to Global Trade Hubs.</h2>
+              <span class="scroll-story__tag">Scene 05 &bull; International Shipping</span>
+              <h2 class="scroll-story__title">ACROSS THE OCEANS</h2>
+              <p class="scroll-story__lead-sub">Connecting India to the World.</p>
               <p class="scroll-story__desc">
-                Direct maritime corridors serving buyers across the USA, UK, UAE, Europe, and Australia with export documentation.
+                Port gantry cranes load sealed containers onto ocean cargo vessels navigating rolling global waters toward international hubs.
               </p>
             </article>
 
             <article class="scroll-story__stage" data-stage="5">
-              <span class="scroll-story__tag">Scene 06 &bull; International Arrival</span>
-              <h2 class="scroll-story__title">Cargo Delivered to Destination Ports.</h2>
+              <span class="scroll-story__tag">Scene 06 &bull; Global Markets</span>
+              <h2 class="scroll-story__title">ONE WORLD. MANY DESTINATIONS.</h2>
+              <p class="scroll-story__lead-sub">Delivering Indian Excellence Worldwide.</p>
               <p class="scroll-story__desc">
-                Ready for customs clearance and distribution to wholesale importers, retailers, and food brands worldwide.
+                Copper shipping corridors connecting India directly with USA, UK, UAE, Europe, and Australia.
               </p>
-              <a href="#global-markets" class="btn hero__btn-primary scroll-story__cta">
-                <span>Explore Global Markets</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
+            </article>
+
+            <article class="scroll-story__stage" data-stage="6">
+              <span class="scroll-story__tag">Scene 07 &bull; Global Delivery</span>
+              <h2 class="scroll-story__title">OUR PRODUCTS. YOUR WORLD.</h2>
+              <p class="scroll-story__lead-sub">Delivered Ready for Global Trade.</p>
+              <p class="scroll-story__desc">
+                Export containers arrive cleanly at destination international ports as Indian harvests reach wholesale and retail buyers worldwide.
+              </p>
+              <div class="scroll-story__actions">
+                <a href="#products" class="btn hero__btn-primary">
+                  <span>EXPLORE OUR PRODUCTS</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+                <a href="#contact" class="btn hero__btn-secondary">CONTACT OUR TEAM</a>
+              </div>
             </article>
           </div>
 
@@ -689,12 +692,13 @@
               <span class="scroll-story__progress" id="scroll-story-progress"></span>
             </div>
             <div class="scroll-story__steps" role="group" aria-label="Shipping journey stages">
-              <button type="button" class="scroll-story__step is-active" data-scene="0" aria-current="step">01 Pack</button>
-              <button type="button" class="scroll-story__step" data-scene="1" aria-current="false">02 Transit</button>
-              <button type="button" class="scroll-story__step" data-scene="2" aria-current="false">03 Load</button>
-              <button type="button" class="scroll-story__step" data-scene="3" aria-current="false">04 Ocean</button>
-              <button type="button" class="scroll-story__step" data-scene="4" aria-current="false">05 Map</button>
-              <button type="button" class="scroll-story__step" data-scene="5" aria-current="false">06 Arrive</button>
+              <button type="button" class="scroll-story__step is-active" data-scene="0" aria-current="step">01 Farms</button>
+              <button type="button" class="scroll-story__step" data-scene="1" aria-current="false">02 Processing</button>
+              <button type="button" class="scroll-story__step" data-scene="2" aria-current="false">03 Packaging</button>
+              <button type="button" class="scroll-story__step" data-scene="3" aria-current="false">04 Transport</button>
+              <button type="button" class="scroll-story__step" data-scene="4" aria-current="false">05 Shipping</button>
+              <button type="button" class="scroll-story__step" data-scene="5" aria-current="false">06 Markets</button>
+              <button type="button" class="scroll-story__step" data-scene="6" aria-current="false">07 Delivery</button>
             </div>
           </div>
         </div>
@@ -766,21 +770,25 @@
             <div class="markets-stage__orbit markets-stage__orbit--outer" aria-hidden="true"></div>
             <div class="markets-stage__orbit markets-stage__orbit--inner" aria-hidden="true"></div>
 
-            <img
-              src="assets/images/markets-bg.jpg"
-              alt="International container ship docked at cargo export port"
-              class="markets-stage__fallback"
-              loading="lazy"
-              decoding="async"
-              width="1344"
-              height="756"
-            />
+            <div class="markets-stage__globe-wrap">
+              <img
+                src="assets/images/markets-bg.jpg"
+                alt="International container ship docked at cargo export port"
+                class="markets-stage__fallback"
+                loading="lazy"
+                decoding="async"
+                width="1344"
+                height="756"
+              />
 
-            <canvas
-              id="markets-globe-canvas"
-              class="markets-stage__canvas"
-              aria-label="Interactive 3D globe displaying animated shipping vessel and copper export routes from India to global destinations"
-            ></canvas>
+              <canvas
+                id="markets-globe-canvas"
+                class="markets-stage__canvas"
+                aria-label="Interactive 3D globe displaying animated shipping vessel and copper export routes from India to global destinations"
+              ></canvas>
+
+              <div id="markets-globe-labels" class="markets-stage__labels" aria-hidden="true"></div>
+            </div>
 
             <p class="markets-stage__hint">Drag globe or select a region to trace voyage</p>
           </div>
@@ -1067,8 +1075,13 @@
     </svg>
   </button>
 
-  <script src="js/script.js"></script>
-  <script src="js/scroll-video.js" defer></script>
-  <script src="js/globe-journey.js" defer></script>
+  <script src="js/vendor/three.min.js" defer></script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/three-models.js" defer></script>
+  <script src="js/hero-3d.js" defer></script>
+  <script src="js/journey-scroll-3d.js" defer></script>
+  <script src="js/markets-3d.js" defer></script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>
