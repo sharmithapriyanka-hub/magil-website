@@ -35,7 +35,7 @@
       <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
         <a href="index.html#home" class="nav-link">Home</a>
         <a href="index.html#about" class="nav-link">About</a>
-        <a href="index.html#products" class="nav-link is-active">Products</a>
+        <a href="products.html" class="nav-link is-active">Products</a>
         <a href="index.html#process" class="nav-link">Our Process</a>
         <a href="index.html#global-markets" class="nav-link">Global Markets</a>
         <a href="index.html#contact" class="nav-link">Contact</a>
@@ -66,27 +66,52 @@
   </header>
 
   <main class="pd-main">
-    <!-- Top Breadcrumb Bar -->
-    <div class="pd-topbar">
-      <div class="container pd-topbar__inner">
-        <a href="index.html#products" class="pd-back-link">
+    <!-- Transparent-Shadow Top Banner with Breadcrumb -->
+    <section class="page-banner page-banner--compact" aria-label="Product breadcrumb">
+      <div class="page-banner-bg" aria-hidden="true">
+        <img
+          src="assets/images/products-bg.jpg"
+          alt=""
+          loading="eager"
+          decoding="async"
+          width="1344"
+          height="756"
+        />
+        <div class="page-banner-overlay"></div>
+      </div>
+
+      <div class="page-banner-inner pd-banner-top">
+        <nav class="page-banner-crumb" aria-label="Breadcrumb">
+          <a href="index.html#home" class="page-banner-crumb-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+              <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            </svg>
+            <span>Home</span>
+          </a>
+          <span class="page-banner-crumb-sep" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </span>
+          <a href="products.html" class="page-banner-crumb-link">Products</a>
+          <span class="page-banner-crumb-sep" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </span>
+          <a href="products.html" class="page-banner-crumb-link" id="pd-crumb-cat">Category</a>
+          <span class="page-banner-crumb-sep" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </span>
+          <span class="page-banner-crumb-current" id="pd-crumb-name" aria-current="page">Product</span>
+        </nav>
+
+        <a href="products.html" class="pd-back-link">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="19" y1="12" x2="5" y2="12"></line>
             <polyline points="12 19 5 12 12 5"></polyline>
           </svg>
           <span>Back to Product Catalogue</span>
         </a>
-        <nav class="pd-breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html#home">Home</a>
-          <span aria-hidden="true">/</span>
-          <a href="index.html#products">Products</a>
-          <span aria-hidden="true">/</span>
-          <span id="pd-crumb-cat">Category</span>
-          <span aria-hidden="true">/</span>
-          <strong id="pd-crumb-name">Product</strong>
-        </nav>
       </div>
-    </div>
+    </section>
 
     <!-- Main Product Detail Showcase -->
     <section class="pd-hero" aria-labelledby="pd-title">
@@ -110,20 +135,34 @@
         <div class="pd-grid">
           <div class="pd-media-col reveal is-visible">
             <div class="pd-media">
+              <span class="pd-media__badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+                <span>Export Grade &bull; Product of India</span>
+              </span>
               <img id="pd-image" src="assets/images/prod-pulses.jpg" alt="Product image" />
-            </div>
-
-            <div class="pd-about-card" aria-label="Product description">
-              <span class="pd-about-card__cat" id="pd-media-category">Pulses &amp; Lentils</span>
-              <h2 class="pd-about-card__title" id="pd-media-title">Product Name</h2>
-              <p class="pd-about-card__desc" id="pd-media-desc"></p>
             </div>
           </div>
 
           <div class="pd-info reveal is-visible">
-            <p class="eyebrow eyebrow--dark" id="pd-category">Pulses &amp; Lentils</p>
+            <div class="pd-category-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+              </svg>
+              <span id="pd-category">Pulses &amp; Lentils</span>
+            </div>
             <h1 class="pd-title" id="pd-title">Product Name</h1>
             <p class="pd-summary" id="pd-long-desc"></p>
+            <p class="pd-long-story" id="pd-media-desc"></p>
+            <p class="pd-export-status">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <span>Available for wholesale export</span>
+            </p>
 
             <div class="pd-specs-card">
               <h2>Export Specifications</h2>
@@ -164,7 +203,7 @@
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
               </a>
-              <a href="index.html#products" class="btn btn--forest">View All Products</a>
+              <a href="products.html" class="btn btn--forest">View All Products</a>
             </div>
           </div>
         </div>
@@ -179,9 +218,9 @@
             <p class="eyebrow eyebrow--dark">More From This Category</p>
             <h2 class="section-title" id="pd-related-heading">Related Export Products</h2>
           </div>
-          <a href="index.html#products" class="pd-all-link">Browse Full Catalogue &rarr;</a>
+          <a href="products.html" class="pd-all-link">Browse Full Catalogue &rarr;</a>
         </div>
-        <div class="catalogue-grid" id="pd-related-grid"></div>
+        <div class="pd-related-list" id="pd-related-grid"></div>
       </div>
     </section>
   </main>
@@ -209,7 +248,7 @@
           <ul>
             <li><a href="index.html#home">Home</a></li>
             <li><a href="index.html#about">About</a></li>
-            <li><a href="index.html#products">Products</a></li>
+            <li><a href="products.html">Products</a></li>
             <li><a href="index.html#process">Our Process</a></li>
             <li><a href="index.html#global-markets">Global Markets</a></li>
             <li><a href="index.html#contact">Contact</a></li>
@@ -219,9 +258,9 @@
         <div class="footer-col">
           <h4>Product Categories</h4>
           <ul>
-            <li><a href="index.html?category=pulses-lentils#products">Pulses &amp; Lentils</a></li>
-            <li><a href="index.html?category=rice-cereals#products">Rice &amp; Cereals</a></li>
-            <li><a href="index.html?category=spices-seasonings#products">Spices &amp; Seasonings</a></li>
+            <li><a href="products.html?category=pulses-lentils">Pulses &amp; Lentils</a></li>
+            <li><a href="products.html?category=rice-cereals">Rice &amp; Cereals</a></li>
+            <li><a href="products.html?category=spices-seasonings">Spices &amp; Seasonings</a></li>
           </ul>
         </div>
 

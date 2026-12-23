@@ -7,6 +7,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   initPageLoader();
+  initHeroScrollVideo();
   initNavbarScroll();
   initMobileNav();
   initScrollSpy();
@@ -14,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCatalogueFilter();
   initSectionParallax();
   initEnquiryForm();
+  initProductsHubPage();
   initProductDetailPage();
   handleUrlQueryParams();
   setCopyrightYear();
@@ -49,6 +51,149 @@ function setCopyrightYear() {
   }
 }
 
+function initHeroScrollVideo() {
+  const hero = document.getElementById("home");
+  const video = document.getElementById("hero-video");
+  const progressFill = document.getElementById("hero-video-progress");
+  const labelEl = document.getElementById("hero-scroll-label");
+  const statusEl = document.getElementById("hero-scroll-status");
+
+  if (!hero || !video) return;
+
+  // Strictly silent background video controlled purely by scroll
+  video.autoplay = false;
+  video.loop = false;
+  video.muted = true;
+  video.volume = 0;
+  video.pause();
+  video.addEventListener("play", () => {
+    video.pause();
+  });
+
+  if (prefersReducedMotion()) {
+    hero.classList.add("has-hero-video");
+    return;
+  }
+
+  let videoReady = false;
+  let targetProgress = 0;
+  let currentProgress = 0;
+  let rafId = 0;
+  let nearViewport = true;
+
+  const updateStatusUI = (p) => {
+    const pct = Math.round(p * 100);
+    if (progressFill) {
+      progressFill.style.transform = `scaleX(${Math.max(0.02, p).toFixed(4)})`;
+    }
+    if (labelEl && statusEl) {
+      if (pct >= 96) {
+        labelEl.textContent = "Voyage Complete";
+        statusEl.textContent = "Continuing to About Magil ↓";
+      } else {
+        labelEl.textContent = "Scroll to Advance Voyage";
+        statusEl.textContent = `${pct}% • Global Export Transit`;
+      }
+    }
+  };
+
+  const syncFrame = (p) => {
+    if (!videoReady || !Number.isFinite(video.duration) || video.duration <= 0) return;
+    const clamped = Math.max(0.001, Math.min(0.996, p));
+    const targetTime = clamped * video.duration;
+    if (!video.seeking && Math.abs(video.currentTime - targetTime) > 0.025) {
+      try {
+        video.currentTime = targetTime;
+      } catch (e) {
+        // Ignore transient decode errors
+      }
+    }
+  };
+
+  const markReady = () => {
+    if (Number.isFinite(video.duration) && video.duration > 0) {
+      videoReady = true;
+      hero.classList.add("has-hero-video");
+      video.pause();
+      syncFrame(currentProgress);
+    }
+  };
+
+  video.addEventListener("loadedmetadata", markReady);
+  video.addEventListener("loadeddata", markReady);
+  if (video.readyState >= 1) markReady();
+
+  const computeProgress = () => {
+    const rect = hero.getBoundingClientRect();
+    const viewH = window.innerHeight || document.documentElement.clientHeight;
+    const scrollable = rect.height - viewH;
+    if (scrollable <= 0) return 0;
+    return Math.max(0, Math.min(1, -rect.top / scrollable));
+  };
+
+  const tick = () => {
+    rafId = 0;
+    const diff = targetProgress - currentProgress;
+    if (Math.abs(diff) > 0.0006) {
+      currentProgress += diff * 0.18;
+    } else {
+      currentProgress = targetProgress;
+    }
+
+    syncFrame(currentProgress);
+    updateStatusUI(currentProgress);
+
+    if (nearViewport && (Math.abs(targetProgress - currentProgress) > 0.0006 || video.seeking)) {
+      rafId = window.requestAnimationFrame(tick);
+    }
+  };
+
+  const requestTick = () => {
+    targetProgress = computeProgress();
+    if (!rafId) {
+      rafId = window.requestAnimationFrame(tick);
+    }
+  };
+
+  if ("IntersectionObserver" in window) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          nearViewport = entry.isIntersecting;
+          if (nearViewport) {
+            requestTick();
+          } else if (rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        });
+      },
+      { rootMargin: "200px 0px", threshold: 0 }
+    );
+    obs.observe(hero);
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (nearViewport) requestTick();
+    },
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "resize",
+    () => {
+      if (nearViewport) requestTick();
+    },
+    { passive: true }
+  );
+
+  targetProgress = computeProgress();
+  currentProgress = targetProgress;
+  updateStatusUI(currentProgress);
+}
+
 function initNavbarScroll() {
   const navbar = document.getElementById("navbar");
   const backToTop = document.getElementById("back-to-top");
@@ -56,7 +201,9 @@ function initNavbarScroll() {
   const updateScrollState = () => {
     const scrollY = window.scrollY || window.pageYOffset;
     if (navbar) {
-      const keepSolid = document.body.classList.contains("product-detail-page");
+      const keepSolid =
+        document.body.classList.contains("product-detail-page") ||
+        document.body.classList.contains("products-hub-page");
       navbar.classList.toggle("is-scrolled", keepSolid || scrollY > 40);
     }
     if (backToTop) {
@@ -142,6 +289,7 @@ function initScrollSpy() {
 function initRevealObserver() {
   const staggerGroups = [
     ".catalogue-grid .item-card",
+    ".products-grid .product-card",
     ".pillars-grid .pillar-card",
     ".timeline .timeline-step",
   ];
@@ -177,13 +325,15 @@ function initRevealObserver() {
 }
 
 function initCatalogueFilter() {
-  const tabs = Array.from(document.querySelectorAll(".filter-tab[data-category]"));
-  const cards = Array.from(document.querySelectorAll(".item-card[data-category]"));
+  const tabs = Array.from(document.querySelectorAll(".filter-pill[data-category], .filter-tab[data-category]"));
+  const cards = Array.from(document.querySelectorAll(".product-card[data-category], .item-card[data-category]"));
   const statusEl = document.getElementById("catalogue-status");
   const footerLinks = Array.from(document.querySelectorAll("[data-footer-filter]"));
   const quoteBtns = Array.from(document.querySelectorAll("[data-quote-product]"));
 
   if (!tabs.length || !cards.length) return;
+
+  const hasFeaturedSubset = cards.some((card) => card.dataset.featured === "true");
 
   const labels = {
     all: "3 categories",
@@ -192,7 +342,7 @@ function initCatalogueFilter() {
     "spices-seasonings": "Spices & Seasonings",
   };
 
-  const applyCategory = (category) => {
+  const applyCategory = (category, { animate = true } = {}) => {
     let count = 0;
 
     tabs.forEach((tab) => {
@@ -202,11 +352,14 @@ function initCatalogueFilter() {
     });
 
     cards.forEach((card) => {
-      const match = category === "all" || card.dataset.category === category;
+      const match =
+        category === "all"
+          ? !hasFeaturedSubset || card.dataset.featured === "true"
+          : card.dataset.category === category;
       card.classList.toggle("is-hidden", !match);
       card.classList.remove("is-filtering");
       if (match) {
-        if (!prefersReducedMotion()) {
+        if (animate && !prefersReducedMotion()) {
           card.style.animationDelay = `${count * 45}ms`;
           void card.offsetWidth;
           card.classList.add("is-filtering");
@@ -220,7 +373,7 @@ function initCatalogueFilter() {
       const label = labels[category] || "selected category";
       statusEl.textContent =
         category === "all"
-          ? `Showing ${count} Indian export products across ${label}`
+          ? `Showing ${count} featured Indian export products across ${label} (${cards.length} total in full catalogue)`
           : `Showing ${count} ${count === 1 ? "product" : "products"} in ${label}`;
     }
   };
@@ -239,11 +392,13 @@ function initCatalogueFilter() {
   quoteBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const productName = btn.getAttribute("data-quote-product");
-      const card = btn.closest(".item-card[data-category]");
+      const card = btn.closest(".product-card[data-category], .item-card[data-category]");
       const categorySlug = card ? card.dataset.category : "";
       prefillEnquiry(productName, categorySlug);
     });
   });
+
+  applyCategory("all", { animate: false });
 }
 
 function prefillEnquiry(productName, categorySlug) {
@@ -335,20 +490,433 @@ function initEnquiryForm() {
 }
 
 function handleUrlQueryParams() {
-  if (document.body.classList.contains("product-detail-page")) return;
+  if (
+    document.body.classList.contains("product-detail-page") ||
+    document.body.classList.contains("products-hub-page")
+  ) {
+    return;
+  }
 
   const params = new URLSearchParams(window.location.search);
   const categoryParam = params.get("category");
   const quoteParam = params.get("quote");
 
   if (categoryParam && !quoteParam) {
-    const tab = document.querySelector(`.filter-tab[data-category="${categoryParam}"]`);
+    const tab = document.querySelector(`.filter-pill[data-category="${categoryParam}"], .filter-tab[data-category="${categoryParam}"]`);
     if (tab) tab.click();
   }
 
   if (quoteParam) {
     prefillEnquiry(quoteParam, categoryParam || "");
   }
+}
+
+function createCategoryIconSvg(categorySlug) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("width", "24");
+  svg.setAttribute("height", "24");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.65");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+
+  if (categorySlug === "rice-cereals") {
+    const p1 = document.createElementNS(ns, "path");
+    p1.setAttribute("d", "M2 22 16 8");
+    const p2 = document.createElementNS(ns, "path");
+    p2.setAttribute("d", "M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z");
+    const p3 = document.createElementNS(ns, "path");
+    p3.setAttribute("d", "M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z");
+    const p4 = document.createElementNS(ns, "path");
+    p4.setAttribute("d", "M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z");
+    svg.append(p1, p2, p3, p4);
+  } else if (categorySlug === "spices-seasonings") {
+    const p1 = document.createElementNS(ns, "path");
+    p1.setAttribute("d", "M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z");
+    const p2 = document.createElementNS(ns, "path");
+    p2.setAttribute("d", "M19 3v4");
+    const p3 = document.createElementNS(ns, "path");
+    p3.setAttribute("d", "M21 5h-4");
+    svg.append(p1, p2, p3);
+  } else {
+    const p1 = document.createElementNS(ns, "path");
+    p1.setAttribute("d", "M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z");
+    const p2 = document.createElementNS(ns, "path");
+    p2.setAttribute("d", "M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12");
+    svg.append(p1, p2);
+  }
+  return svg;
+}
+
+function createArrowRightSvg() {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("width", "14");
+  svg.setAttribute("height", "14");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2.2");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+  const l1 = document.createElementNS(ns, "line");
+  l1.setAttribute("x1", "5");
+  l1.setAttribute("y1", "12");
+  l1.setAttribute("x2", "19");
+  l1.setAttribute("y2", "12");
+  const p1 = document.createElementNS(ns, "polyline");
+  p1.setAttribute("points", "12 5 19 12 12 19");
+  svg.append(l1, p1);
+  return svg;
+}
+
+function buildSplitRangeCard({
+  image,
+  alt,
+  badgeText,
+  metaText,
+  title,
+  description,
+  categorySlug,
+  isReverse,
+  primaryLabel,
+  primaryHref,
+  onPrimaryClick,
+  quoteHref,
+  isActiveItem,
+}) {
+  const article = document.createElement("article");
+  article.className = `product-item${isReverse ? " reverse" : ""}${isActiveItem ? " product-item--active" : ""}`;
+
+  const imgWrap = document.createElement("div");
+  imgWrap.className = "product-item-image";
+  const img = document.createElement("img");
+  img.src = image;
+  img.alt = alt || title;
+  img.loading = "lazy";
+  imgWrap.appendChild(img);
+
+  if (badgeText) {
+    const badge = document.createElement("span");
+    badge.className = "product-item-badge";
+    badge.textContent = badgeText;
+    imgWrap.appendChild(badge);
+  }
+
+  const content = document.createElement("div");
+  content.className = "product-item-content";
+
+  const icon = document.createElement("span");
+  icon.className = "product-item-icon";
+  icon.appendChild(createCategoryIconSvg(categorySlug));
+
+  const meta = document.createElement("p");
+  meta.className = "product-item-meta";
+  meta.textContent = metaText;
+
+  const h3 = document.createElement("h3");
+  h3.textContent = title;
+
+  const desc = document.createElement("p");
+  desc.className = "product-item-desc";
+  desc.textContent = description;
+
+  const actions = document.createElement("div");
+  actions.className = "product-item-actions";
+
+  if (typeof onPrimaryClick === "function") {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "product-item-link";
+    btn.append(document.createTextNode(primaryLabel), createArrowRightSvg());
+    btn.addEventListener("click", onPrimaryClick);
+    actions.appendChild(btn);
+  } else if (primaryHref) {
+    const link = document.createElement("a");
+    link.href = primaryHref;
+    link.className = "product-item-link";
+    link.append(document.createTextNode(primaryLabel), createArrowRightSvg());
+    actions.appendChild(link);
+  } else if (isActiveItem) {
+    const staticLabel = document.createElement("span");
+    staticLabel.className = "product-item-link--static";
+    staticLabel.textContent = primaryLabel || "Viewing this product";
+    actions.appendChild(staticLabel);
+  }
+
+  if (quoteHref) {
+    const qLink = document.createElement("a");
+    qLink.href = quoteHref;
+    qLink.className = "product-item-quote-link";
+    qLink.textContent = "Request Quote";
+    actions.appendChild(qLink);
+  }
+
+  content.append(icon, meta, h3, desc, actions);
+  article.append(imgWrap, content);
+  return article;
+}
+
+function createDiagArrowSvg() {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("width", "18");
+  svg.setAttribute("height", "18");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2.2");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+  const l1 = document.createElementNS(ns, "line");
+  l1.setAttribute("x1", "7");
+  l1.setAttribute("y1", "17");
+  l1.setAttribute("x2", "17");
+  l1.setAttribute("y2", "7");
+  const p1 = document.createElementNS(ns, "polyline");
+  p1.setAttribute("points", "7 7 17 7 17 17");
+  svg.append(l1, p1);
+  return svg;
+}
+
+function buildPortraitProductCard(item, accentColor) {
+  const article = document.createElement("article");
+  article.className = "product-card reveal is-visible";
+  article.dataset.category = item.categorySlug;
+  article.style.setProperty("--p-accent", accentColor || "#c2593f");
+
+  const link = document.createElement("a");
+  link.href = `product.html?item=${encodeURIComponent(item.id)}`;
+  link.className = "product-card-link";
+
+  const media = document.createElement("div");
+  media.className = "product-img";
+
+  const img = document.createElement("img");
+  img.src = item.image;
+  img.alt = item.alt || item.name;
+  img.loading = "lazy";
+
+  const overlay = document.createElement("div");
+  overlay.className = "product-img-overlay";
+  overlay.setAttribute("aria-hidden", "true");
+
+  const catBadge = document.createElement("div");
+  catBadge.className = "product-cat-badge";
+  const iconSvg = createCategoryIconSvg(item.categorySlug);
+  iconSvg.setAttribute("width", "12");
+  iconSvg.setAttribute("height", "12");
+  const catText = document.createElement("span");
+  catText.textContent = item.category;
+  catBadge.append(iconSvg, catText);
+
+  const arrow = document.createElement("div");
+  arrow.className = "product-arrow";
+  arrow.setAttribute("aria-hidden", "true");
+  arrow.appendChild(createDiagArrowSvg());
+
+  const caption = document.createElement("div");
+  caption.className = "product-img-caption";
+  const originLine = document.createElement("p");
+  originLine.textContent = `${item.origin} • ${item.packaging}`;
+  const titleEl = document.createElement("h3");
+  titleEl.textContent = item.name;
+  caption.append(originLine, titleEl);
+
+  media.append(img, overlay, catBadge, arrow, caption);
+
+  const body = document.createElement("div");
+  body.className = "product-body";
+
+  const tagline = document.createElement("p");
+  tagline.className = "product-tagline";
+  tagline.textContent = `“${item.shortDesc}”`;
+
+  const metaLine = document.createElement("p");
+  metaLine.className = "product-tasting";
+  const hsnLabel = document.createElement("strong");
+  hsnLabel.textContent = "HSN Code:";
+  const packLabel = document.createElement("strong");
+  packLabel.textContent = "Pack:";
+  metaLine.append(
+    hsnLabel,
+    document.createTextNode(` ${item.hsCode} · `),
+    packLabel,
+    document.createTextNode(` ${item.packaging}`)
+  );
+
+  body.append(tagline, metaLine);
+
+  const accentBar = document.createElement("div");
+  accentBar.className = "product-accent-bar";
+  accentBar.setAttribute("aria-hidden", "true");
+
+  link.append(media, body, accentBar);
+  article.appendChild(link);
+  return article;
+}
+
+function initProductsHubPage() {
+  if (!document.body.classList.contains("products-hub-page")) return;
+
+  const products = Array.isArray(window.MAGIL_PRODUCTS) ? window.MAGIL_PRODUCTS : [];
+  const listEl = document.getElementById("hub-product-list");
+  const countNote = document.getElementById("hub-count-note");
+  const loadWrap = document.getElementById("hub-load-wrap");
+  const loadMoreBtn = document.getElementById("hub-load-more");
+  const loadCountEl = document.getElementById("hub-load-count");
+  const crumbCurrent = document.getElementById("hub-crumb-current");
+  const filterPills = Array.from(document.querySelectorAll(".range-filter-pill[data-hub-filter]"));
+
+  if (!listEl || !products.length) return;
+
+  const CATEGORY_SUMMARIES = [
+    {
+      slug: "pulses-lentils",
+      name: "Pulses & Lentils",
+      image: "assets/images/prod-pulses.jpg",
+      alt: "Assorted Indian split lentils and pulses",
+      packaging: "1 kg & 5 kg Packs",
+      description:
+        "Machine-cleaned Toor Dal, Whole Black Gram (Urad), and Whole Green Moong Beans sorted for uniform size and international retail shelves."
+    },
+    {
+      slug: "rice-cereals",
+      name: "Rice & Cereals",
+      image: "assets/images/prod-ponni-rice.jpg",
+      alt: "Aged Ponni boiled rice and Indian grains",
+      packaging: "5 kg, 10 kg & 20 kg Sacks",
+      description:
+        "Aged Ponni Boiled Rice, fragrant Seeraga Samba, Idli Parboiled Rice, and Indian Finger Millet (Ragi) graded for wholesale and foodservice."
+    },
+    {
+      slug: "spices-seasonings",
+      name: "Spices & Seasonings",
+      image: "assets/images/prod-turmeric.jpg",
+      alt: "Indian whole turmeric, pepper, chillies, and cardamom",
+      packaging: "Up to 1 kg Barrier Packs",
+      description:
+        "Sun-cured Turmeric fingers & powder, bold Black Pepper, Whole Red Chillies, and aromatic Green Cardamom pods in aroma-lock pouches."
+    }
+  ];
+
+  const categoryLabels = {
+    all: "All Products",
+    categories: "Product Categories",
+    "pulses-lentils": "Pulses & Lentils",
+    "rice-cereals": "Rice & Cereals",
+    "spices-seasonings": "Spices & Seasonings"
+  };
+
+  const accentPalette = ["#c2593f", "#8d4b32", "#4a7c59", "#c88a2b", "#241610", "#b83227"];
+
+  let activeFilter = "all";
+  let visibleCount = 6;
+
+  const render = () => {
+    listEl.textContent = "";
+
+    filterPills.forEach((pill) => {
+      const isActive = pill.dataset.hubFilter === activeFilter;
+      pill.classList.toggle("is-active", isActive);
+      pill.setAttribute("aria-selected", String(isActive));
+    });
+
+    if (crumbCurrent) {
+      crumbCurrent.textContent =
+        activeFilter === "all" ? "Products" : categoryLabels[activeFilter] || "Products";
+    }
+
+    if (activeFilter === "categories") {
+      listEl.className = "hub-split-list";
+      CATEGORY_SUMMARIES.forEach((cat, idx) => {
+        const itemsInCat = products.filter((p) => p.categorySlug === cat.slug).length;
+        const card = buildSplitRangeCard({
+          image: cat.image,
+          alt: cat.alt,
+          badgeText: cat.packaging,
+          metaText: `${itemsInCat} Export Varieties · Origin India`,
+          title: cat.name,
+          description: cat.description,
+          categorySlug: cat.slug,
+          isReverse: idx % 2 === 1,
+          primaryLabel: "Explore Products",
+          onPrimaryClick: () => {
+            activeFilter = cat.slug;
+            visibleCount = 12;
+            render();
+            listEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          },
+          quoteHref: `index.html?category=${encodeURIComponent(cat.slug)}#contact`
+        });
+        listEl.appendChild(card);
+      });
+
+      if (countNote) {
+        countNote.textContent = `Showing ${CATEGORY_SUMMARIES.length} core export categories (${products.length} total varieties)`;
+      }
+      if (loadWrap) loadWrap.hidden = true;
+      return;
+    }
+
+    listEl.className = "products-grid";
+    const filtered =
+      activeFilter === "all"
+        ? products
+        : products.filter((p) => p.categorySlug === activeFilter);
+
+    const limit = activeFilter === "all" ? visibleCount : filtered.length;
+    const shown = filtered.slice(0, limit);
+
+    shown.forEach((item, idx) => {
+      const card = buildPortraitProductCard(item, accentPalette[idx % accentPalette.length]);
+      listEl.appendChild(card);
+    });
+
+    if (countNote) {
+      countNote.textContent =
+        activeFilter === "all"
+          ? `Showing ${shown.length} of ${filtered.length} export products across 3 categories`
+          : `Showing ${shown.length} export-grade ${categoryLabels[activeFilter]} products — click any card for full specs`;
+    }
+
+    const remaining = filtered.length - shown.length;
+    if (loadWrap && loadCountEl) {
+      loadWrap.hidden = remaining <= 0;
+      if (remaining > 0) {
+        loadCountEl.textContent = `(${remaining} more)`;
+      }
+    }
+  };
+
+  filterPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      activeFilter = pill.dataset.hubFilter || "all";
+      visibleCount = 6;
+      render();
+    });
+  });
+
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener("click", () => {
+      visibleCount = Math.min(visibleCount + 6, products.length);
+      render();
+    });
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const initialCategory = params.get("category");
+  if (initialCategory && categoryLabels[initialCategory]) {
+    activeFilter = initialCategory;
+  }
+
+  render();
 }
 
 function initProductDetailPage() {
@@ -404,75 +972,32 @@ function initProductDetailPage() {
   if (quoteBtn) quoteBtn.setAttribute("href", quoteHref);
   if (navQuoteBtn) navQuoteBtn.setAttribute("href", quoteHref);
 
+  const crumbCatEl = document.getElementById("pd-crumb-cat");
+  if (crumbCatEl && crumbCatEl.tagName === "A") {
+    crumbCatEl.setAttribute("href", `products.html?category=${encodeURIComponent(product.categorySlug)}`);
+  }
+
   const relatedGrid = document.getElementById("pd-related-grid");
   if (relatedGrid) {
     relatedGrid.textContent = "";
-    const related = products
-      .filter((p) => p.categorySlug === product.categorySlug && p.id !== product.id)
-      .slice(0, 3);
+    const related = products.filter((p) => p.categorySlug === product.categorySlug);
 
-    related.forEach((rel) => {
-      const card = document.createElement("article");
-      card.className = "item-card reveal is-visible";
-
-      const mediaLink = document.createElement("a");
-      mediaLink.href = `product.html?item=${encodeURIComponent(rel.id)}`;
-      mediaLink.className = "item-card__media item-card__link";
-      mediaLink.setAttribute("aria-label", `View details for ${rel.name}`);
-
-      const img = document.createElement("img");
-      img.src = rel.image;
-      img.alt = rel.alt;
-      img.loading = "lazy";
-      mediaLink.appendChild(img);
-
-      const body = document.createElement("div");
-      body.className = "item-card__body";
-
-      const cat = document.createElement("span");
-      cat.className = "item-card__cat";
-      cat.textContent = rel.category;
-
-      const title = document.createElement("h3");
-      title.className = "item-card__title";
-      const titleLink = document.createElement("a");
-      titleLink.href = `product.html?item=${encodeURIComponent(rel.id)}`;
-      titleLink.className = "item-card__title-link";
-      titleLink.textContent = rel.name;
-      title.appendChild(titleLink);
-
-      const desc = document.createElement("p");
-      desc.className = "item-card__desc";
-      desc.textContent = rel.shortDesc;
-
-      const meta = document.createElement("div");
-      meta.className = "item-card__meta";
-
-      const row1 = document.createElement("div");
-      row1.className = "item-card__meta-row";
-      const r1Label = document.createElement("span");
-      r1Label.textContent = "Origin";
-      const r1Val = document.createElement("strong");
-      r1Val.textContent = rel.origin;
-      row1.append(r1Label, r1Val);
-
-      const row2 = document.createElement("div");
-      row2.className = "item-card__meta-row";
-      const r2Label = document.createElement("span");
-      r2Label.textContent = "Packaging";
-      const r2Val = document.createElement("strong");
-      r2Val.textContent = rel.packaging;
-      row2.append(r2Label, r2Val);
-
-      meta.append(row1, row2);
-
-      const detailBtn = document.createElement("a");
-      detailBtn.href = `product.html?item=${encodeURIComponent(rel.id)}`;
-      detailBtn.className = "btn btn--forest item-card__btn";
-      detailBtn.textContent = "View Product Details";
-
-      body.append(cat, title, desc, meta, detailBtn);
-      card.append(mediaLink, body);
+    related.forEach((rel, idx) => {
+      const isCurrent = rel.id === product.id;
+      const card = buildSplitRangeCard({
+        image: rel.image,
+        alt: rel.alt,
+        badgeText: isCurrent ? "Current product" : rel.packaging,
+        metaText: `${rel.category} · HSN ${rel.hsCode}`,
+        title: rel.name,
+        description: rel.shortDesc,
+        categorySlug: rel.categorySlug,
+        isReverse: idx % 2 === 1,
+        isActiveItem: isCurrent,
+        primaryLabel: isCurrent ? "Viewing this product" : "View product details",
+        primaryHref: isCurrent ? null : `product.html?item=${encodeURIComponent(rel.id)}`,
+        quoteHref: `index.html?quote=${encodeURIComponent(rel.name)}&category=${encodeURIComponent(rel.categorySlug)}#contact`
+      });
       relatedGrid.appendChild(card);
     });
   }
