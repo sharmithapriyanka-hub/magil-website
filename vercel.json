@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "rm -rf dist && mkdir -p dist && cp -r wwwroot/. dist/ && cp -r static/. dist/",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/Products", "destination": "/products.html" },
+    { "source": "/Product", "destination": "/product.html" },
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/about-us", "destination": "/index.html" },
+    { "source": "/contact", "destination": "/index.html" },
+    { "source": "/process", "destination": "/index.html" },
+    { "source": "/global-markets", "destination": "/index.html" }
+  ]
+}
