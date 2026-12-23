@@ -1,82 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#FFFFFF" />
-  <title>Magil — Indian Agricultural Exports | From the Heart of India to the World</title>
-  <meta
-    name="description"
-    content="Magil is an India-based agricultural sourcing, processing, and global food export company supplying Indian pulses, lentils, rice, cereals, and spices to international markets."
-  />
-
-  <link rel="icon" type="image/png" href="assets/icons/favicon.png" />
-  <link rel="apple-touch-icon" href="assets/icons/logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="css/style.css" />
-</head>
-<body>
-  <!-- Minimal Page Loader -->
-  <div class="page-loader" id="page-loader" role="status" aria-label="Loading Magil">
-    <div class="page-loader__inner">
-      <div class="page-loader__brand">
-        <img src="assets/icons/logo.png" alt="" width="44" height="44" class="page-loader__logo" />
-        <span class="page-loader__name">Magil</span>
-      </div>
-      <div class="page-loader__track" aria-hidden="true">
-        <span class="page-loader__bar"></span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Transparent-to-Solid Corporate Navigation Bar -->
-  <header class="navbar" id="navbar">
-    <div class="navbar__inner">
-      <a href="#home" class="brand-mark" aria-label="Magil Home">
-        <img src="assets/icons/logo.png" alt="Magil emblem" class="brand-mark__img" width="46" height="46" />
-        <span class="brand-mark__text">
-          <span class="brand-mark__name">Magil</span>
-          <span class="brand-mark__sub">Global Food Exports</span>
-        </span>
-      </a>
-
-      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
-        <a href="#home" class="nav-link is-active" data-section="home">Home</a>
-        <a href="#about" class="nav-link" data-section="about">About</a>
-        <a href="products.html" class="nav-link">Products</a>
-        <a href="#process" class="nav-link" data-section="process">Our Process</a>
-        <a href="#global-markets" class="nav-link" data-section="global-markets">Global Markets</a>
-        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
-      </nav>
-
-      <div class="navbar__actions">
-        <a href="#contact" class="nav-cta">Request a Quote</a>
-        <button
-          type="button"
-          class="nav-toggle"
-          id="nav-toggle"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-          aria-controls="nav-links"
-        >
-          <svg class="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Magil — Indian Agricultural Exports | From the Heart of India to the World";
+    ViewData["Description"] = "Magil is an India-based agricultural sourcing, processing, and global food export company supplying Indian pulses, lentils, rice, cereals, and spices to international markets.";
+    ViewData["ActiveNav"] = "home";
+    ViewData["SolidNavbar"] = false;
+    ViewData["ShowLoader"] = true;
+}
 
   <main>
     <!-- Full-Width Scroll-Controlled Muted Background Video Hero -->
@@ -84,7 +14,7 @@
       <div class="hero__pin">
         <div class="hero__media">
           <img
-            src="assets/images/markets-bg.jpg"
+            src="~/assets/images/markets-bg.jpg"
             alt="International container cargo ship and maritime port logistics"
             class="hero__fallback"
             loading="eager"
@@ -96,10 +26,10 @@
             muted
             playsinline
             preload="auto"
-            poster="assets/images/markets-bg.jpg"
+            poster="/assets/images/markets-bg.jpg"
             aria-hidden="true"
           >
-            <source src="assets/video/hero-shipping.mp4" type="video/mp4" />
+            <source src="/assets/video/hero-shipping.mp4" type="video/mp4" />
           </video>
           <div class="hero__scrim"></div>
         </div>
@@ -156,7 +86,7 @@
         <div class="section-bg__sticky">
           <div class="section-bg__frame">
             <img
-              src="assets/images/about-bg.jpg"
+              src="~/assets/images/about-bg.jpg"
               alt=""
               class="section-bg__img"
               loading="lazy"
@@ -208,7 +138,7 @@
           <div class="intro-gallery reveal">
             <div class="intro-photo intro-photo--tall">
               <img
-                src="assets/images/about-farms.jpg"
+                src="~/assets/images/about-farms.jpg"
                 alt="Farmers inspecting sunlit Indian agricultural rice fields"
                 loading="lazy"
               />
@@ -216,16 +146,15 @@
             <div class="intro-photo--stack">
               <div class="intro-photo--inset">
                 <img
-                  src="assets/images/about-facility.jpg"
+                  src="~/assets/images/about-facility.jpg"
                   alt="Export-grade kraft bags and stainless steel agricultural inspection trays"
                   loading="lazy"
                 />
               </div>
               <div class="intro-note">
-                <span>Our Mandate</span>
+                <strong>Origin Accountability</strong>
                 <p>
-                  Delivering consistent Indian pulses, rice, cereals, and spices through transparent sourcing and
-                  flexible export packaging.
+                  Dedicated procurement, clean sortex grading, and tailored retail or bulk export packaging prepared directly at source.
                 </p>
               </div>
             </div>
@@ -234,13 +163,13 @@
       </div>
     </section>
 
-    <!-- 5. Product Catalogue -->
+    <!-- 5. Product Catalogue (Rendered in C# from ProductCatalogService) -->
     <section class="catalogue-section" id="products">
       <div class="section-bg section-bg--products" aria-hidden="true">
         <div class="section-bg__sticky">
           <div class="section-bg__frame">
             <img
-              src="assets/images/products-bg.jpg"
+              src="~/assets/images/products-bg.jpg"
               alt=""
               class="section-bg__img"
               loading="lazy"
@@ -285,284 +214,40 @@
         </p>
 
         <div class="products-grid" id="catalogue-grid">
-          <article class="product-card reveal" data-category="pulses-lentils" data-featured="true" style="--p-accent: #c2593f">
-            <a href="product.html?item=indian-split-lentils-toor-dal" class="product-card-link">
-              <div class="product-img">
-                <img src="assets/images/prod-pulses.jpg" alt="Assorted Indian split lentils and pulses" loading="lazy" />
-                <div class="product-img-overlay" aria-hidden="true"></div>
-                <div class="product-cat-badge">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path></svg>
-                  <span>Pulses &amp; Lentils</span>
+          @foreach (var item in Model.Products)
+          {
+            <article class="product-card reveal"
+                     data-category="@item.CategorySlug"
+                     data-featured="@(item.IsFeaturedOnHome ? "true" : "false")"
+                     style="--p-accent: @item.AccentColor">
+              <a asp-page="/Product" asp-route-item="@item.Id" class="product-card-link">
+                <div class="product-img">
+                  <img src="/@item.Image" alt="@item.Alt" loading="lazy" />
+                  <div class="product-img-overlay" aria-hidden="true"></div>
+                  <div class="product-cat-badge">
+                    <partial name="_CategoryIconSvg" model="(item.CategorySlug, 12)" />
+                    <span>@item.Category</span>
+                  </div>
+                  <div class="product-arrow" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                  </div>
+                  <div class="product-img-caption">
+                    <p>@item.Origin &bull; @item.Packaging</p>
+                    <h3>@item.Name</h3>
+                  </div>
                 </div>
-                <div class="product-arrow" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                <div class="product-body">
+                  <p class="product-tagline">&ldquo;@item.ShortDesc&rdquo;</p>
+                  <p class="product-tasting"><strong>HSN Code:</strong> @item.HsCode &middot; <strong>Grade:</strong> @item.GradeTag</p>
                 </div>
-                <div class="product-img-caption">
-                  <p>India &bull; 1 kg &amp; 5 kg</p>
-                  <h3>Indian Split Lentils &amp; Toor Dal</h3>
-                </div>
-              </div>
-              <div class="product-body">
-                <p class="product-tagline">&ldquo;Machine-cleaned split pigeon peas sorted for uniform size and clean cooking performance.&rdquo;</p>
-                <p class="product-tasting"><strong>HSN Code:</strong> 0713 60 00 &middot; <strong>Grade:</strong> Sortex Unpolished</p>
-              </div>
-              <div class="product-accent-bar" aria-hidden="true"></div>
-            </a>
-          </article>
-
-          <article class="product-card reveal" data-category="pulses-lentils" style="--p-accent: #8d4b32">
-            <a href="product.html?item=whole-black-gram-urad" class="product-card-link">
-              <div class="product-img">
-                <img src="assets/images/prod-urad-dal.jpg" alt="Whole Indian black gram urad beans" loading="lazy" />
-                <div class="product-img-overlay" aria-hidden="true"></div>
-                <div class="product-cat-badge">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path></svg>
-                  <span>Pulses &amp; Lentils</span>
-                </div>
-                <div class="product-arrow" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </div>
-                <div class="product-img-caption">
-                  <p>India &bull; 1 kg &amp; 5 kg</p>
-                  <h3>Whole Black Gram (Urad)</h3>
-                </div>
-              </div>
-              <div class="product-body">
-                <p class="product-tagline">&ldquo;Export-grade whole black urad pulses cleaned and graded for retail shelves and commercial milling.&rdquo;</p>
-                <p class="product-tasting"><strong>HSN Code:</strong> 0713 31 90 &middot; <strong>Grade:</strong> Gravity De-Stoned</p>
-              </div>
-              <div class="product-accent-bar" aria-hidden="true"></div>
-            </a>
-          </article>
-
-          <article class="product-card reveal" data-category="pulses-lentils" data-featured="true" style="--p-accent: #4a7c59">
-            <a href="product.html?item=whole-green-moong-beans" class="product-card-link">
-              <div class="product-img">
-                <img src="assets/images/prod-moong-dal.jpg" alt="Whole green moong mung beans" loading="lazy" />
-                <div class="product-img-overlay" aria-hidden="true"></div>
-                <div class="product-cat-badge">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path></svg>
-                  <span>Pulses &amp; Lentils</span>
-                </div>
-                <div class="product-arrow" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </div>
-                <div class="product-img-caption">
-                  <p>India &bull; 1 kg &amp; 5 kg</p>
-                  <h3>Whole Green Moong Beans</h3>
-                </div>
-              </div>
-              <div class="product-body">
-                <p class="product-tagline">&ldquo;Naturally glossy green mung beans screened for uniform kernel weight and sprouting vitality.&rdquo;</p>
-                <p class="product-tasting"><strong>HSN Code:</strong> 0713 31 10 &middot; <strong>Grade:</strong> Unpolished Sortex</p>
-              </div>
-              <div class="product-accent-bar" aria-hidden="true"></div>
-            </a>
-          </article>
-
-          <article class="product-card reveal" data-category="rice-cereals" data-featured="true" style="--p-accent: #c2593f">
-            <a href="product.html?item=aged-ponni-boiled-rice" class="product-card-link">
-              <div class="product-img">
-                <img src="assets/images/prod-ponni-rice.jpg" alt="Aged Ponni Boiled Rice grains in wooden scoop" loading="lazy" />
-                <div class="product-img-overlay" aria-hidden="true"></div>
-                <div class="product-cat-badge">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22 16 8"></path><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"></path></svg>
-                  <span>Rice &amp; Cereals</span>
-                </div>
-                <div class="product-arrow" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </div>
-                <div class="product-img-caption">
-                  <p>India &bull; 5 kg, 10 kg &amp; 20 kg</p>
-                  <h3>Aged Ponni Boiled Rice</h3>
-                </div>
-              </div>
-              <div class="product-body">
-                <p class="product-tagline">&ldquo;Sortex-cleaned, naturally aged South Indian parboiled rice delivering light, non-sticky grains.&rdquo;</p>
-                <p class="product-tasting"><strong>HSN Code:</strong> 1006 30 10 &middot; <strong>Grade:</strong> 100% Sortex Silky</p>
-              </div>
-              <div class="product-accent-bar" aria-hidden="true"></div>
-            </a>
-          </article>
-
-          <article class="product-card reveal" data-category="rice-cereals" data-featured="true" style="--p-accent: #8d4b32">
-            <a href="product.html?item=seeraga-samba-rice" class="product-card-link">
-              <div class="product-img">
-                <img src="assets/images/prod-seeraga-samba.jpg" alt="Aromatic Seeraga Samba short-grain rice" loading="lazy" />
-                <div class="product-img-overlay" aria-hidden="true"></div>
-                <div class="product-cat-badge">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22 16 8"></path><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"></path></svg>
-                  <span>Rice &amp; Cereals</span>
-                </div>
-                <div class="product-arrow" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </div>
-                <div class="product-img-caption">
-                  <p>India &bull; 5 kg, 10 kg &amp; 20 kg</p>
-                  <h3>Seeraga Samba Rice</h3>
-                </div>
-              </div>
-              <div class="product-body">
-                <p class="product-tagline">&ldquo;Fragrant fine-grain heritage rice prized by international hospitality and biryani chefs.&rdquo;</p>
-                <p class="product-tasting"><strong>HSN Code:</strong> 1006 30 90 &middot; <strong>Grade:</strong> Heritage Aromatic</p>
-              </div>
-              <div class="product-accent-bar" aria-hidden="true"></div>
-            </a>
-          </article>
-
-          <article class="product-card reveal" data-category="rice-cereals" style="--p-accent: #c2593f">
-            <a href="product.html?item=idli-parboiled-rice" class="product-card-link">
-              <div class="product-img">
-                <img src="assets/images/prod-idli-rice.jpg" alt="Parboiled white Idli rice in woven basket" loading="lazy" />
-                <div class="product-img-overlay" aria-hidden="true"></div>
-                <div class="product-cat-badge">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22 16 8"></path><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"></path></svg>
-                  <span>Rice &amp; Cereals</span>
-                </div>
-                <div class="product-arrow" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </div>
-                <div class="product-img-caption">
-                  <p>India &bull; 5 kg, 10 kg &amp; 20 kg</p>
-                  <h3>Idli Parboiled Rice</h3>
-                </div>
-              </div>
-              <div class="product-body">
-                <p class="product-tagline">&ldquo;Plump short-grain rice selected for smooth fermentation and foodservice batter yield.&rdquo;</p>
-                <p class="product-tasting"><strong>HSN Code:</strong> 1006 30 10 &middot; <strong>Grade:</strong> Controlled Parboiled</p>
-              </div>
-              <div class="product-accent-bar" aria-hidden="true"></div>
-            </a>
-          </article>
-
-          <article class="product-card reveal" data-category="rice-cereals" style="--p-accent: #8d4b32">
-            <a href="product.html?item=indian-finger-millet-ragi" class="product-card-link">
-              <div class="product-img">
-                <img src="assets/images/prod-millets.jpg" alt="Indian finger millet ragi grains" loading="lazy" />
-                <div class="product-img-overlay" aria-hidden="true"></div>
-                <div class="product-cat-badge">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22 16 8"></path><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"></path></svg>
-                  <span>Rice &amp; Cereals</span>
-                </div>
-                <div class="product-arrow" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </div>
-                <div class="product-img-caption">
-                  <p>India &bull; 5 kg, 10 kg &amp; 20 kg</p>
-                  <h3>Indian Finger Millet (Ragi)</h3>
-                </div>
-              </div>
-              <div class="product-body">
-                <p class="product-tagline">&ldquo;Cleaned ancient Indian dryland millet prepared for millers and health-food importers.&rdquo;</p>
-                <p class="product-tasting"><strong>HSN Code:</strong> 1008 29 90 &middot; <strong>Grade:</strong> Gravity Whole Grain</p>
-              </div>
-              <div class="product-accent-bar" aria-hidden="true"></div>
-            </a>
-          </article>
-
-          <article class="product-card reveal" data-category="spices-seasonings" data-featured="true" style="--p-accent: #c88a2b">
-            <a href="product.html?item=turmeric-fingers-powder" class="product-card-link">
-              <div class="product-img">
-                <img src="assets/images/prod-turmeric.jpg" alt="Indian dried turmeric fingers and ground turmeric" loading="lazy" />
-                <div class="product-img-overlay" aria-hidden="true"></div>
-                <div class="product-cat-badge">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
-                  <span>Spices &amp; Seasonings</span>
-                </div>
-                <div class="product-arrow" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </div>
-                <div class="product-img-caption">
-                  <p>India &bull; Up to 1 kg</p>
-                  <h3>Turmeric Fingers &amp; Powder</h3>
-                </div>
-              </div>
-              <div class="product-body">
-                <p class="product-tagline">&ldquo;Deep golden Indian turmeric fingers and finely milled powder screened for purity and colour.&rdquo;</p>
-                <p class="product-tasting"><strong>HSN Code:</strong> 0910 30 20 &middot; <strong>Grade:</strong> Double-Polished Whole</p>
-              </div>
-              <div class="product-accent-bar" aria-hidden="true"></div>
-            </a>
-          </article>
-
-          <article class="product-card reveal" data-category="spices-seasonings" style="--p-accent: #241610">
-            <a href="product.html?item=whole-black-pepper" class="product-card-link">
-              <div class="product-img">
-                <img src="assets/images/prod-black-pepper.jpg" alt="Whole Indian black peppercorns" loading="lazy" />
-                <div class="product-img-overlay" aria-hidden="true"></div>
-                <div class="product-cat-badge">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
-                  <span>Spices &amp; Seasonings</span>
-                </div>
-                <div class="product-arrow" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </div>
-                <div class="product-img-caption">
-                  <p>India &bull; Up to 1 kg</p>
-                  <h3>Whole Black Pepper</h3>
-                </div>
-              </div>
-              <div class="product-body">
-                <p class="product-tagline">&ldquo;Sun-dried bold Indian peppercorns graded for aroma, clean berry size, and moisture protection.&rdquo;</p>
-                <p class="product-tasting"><strong>HSN Code:</strong> 0904 11 40 &middot; <strong>Grade:</strong> Garbled Bold Berry</p>
-              </div>
-              <div class="product-accent-bar" aria-hidden="true"></div>
-            </a>
-          </article>
-
-          <article class="product-card reveal" data-category="spices-seasonings" style="--p-accent: #b83227">
-            <a href="product.html?item=dried-whole-red-chillies" class="product-card-link">
-              <div class="product-img">
-                <img src="assets/images/prod-red-chilli.jpg" alt="Sun-dried Indian whole red chillies" loading="lazy" />
-                <div class="product-img-overlay" aria-hidden="true"></div>
-                <div class="product-cat-badge">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
-                  <span>Spices &amp; Seasonings</span>
-                </div>
-                <div class="product-arrow" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </div>
-                <div class="product-img-caption">
-                  <p>India &bull; Up to 1 kg</p>
-                  <h3>Dried Whole Red Chillies</h3>
-                </div>
-              </div>
-              <div class="product-body">
-                <p class="product-tagline">&ldquo;Vibrant sun-cured Indian red chillies sorted for rich colour and balanced heat profile.&rdquo;</p>
-                <p class="product-tasting"><strong>HSN Code:</strong> 0904 21 10 &middot; <strong>Grade:</strong> Sun-Cured Whole</p>
-              </div>
-              <div class="product-accent-bar" aria-hidden="true"></div>
-            </a>
-          </article>
-
-          <article class="product-card reveal" data-category="spices-seasonings" data-featured="true" style="--p-accent: #4a7c59">
-            <a href="product.html?item=green-cardamom-pods" class="product-card-link">
-              <div class="product-img">
-                <img src="assets/images/prod-cardamom.jpg" alt="Whole Indian green cardamom pods" loading="lazy" />
-                <div class="product-img-overlay" aria-hidden="true"></div>
-                <div class="product-cat-badge">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
-                  <span>Spices &amp; Seasonings</span>
-                </div>
-                <div class="product-arrow" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                </div>
-                <div class="product-img-caption">
-                  <p>India &bull; Up to 1 kg</p>
-                  <h3>Green Cardamom Pods</h3>
-                </div>
-              </div>
-              <div class="product-body">
-                <p class="product-tagline">&ldquo;Aromatic emerald green cardamom pods sealed in aroma-lock barrier pouches for global trade.&rdquo;</p>
-                <p class="product-tasting"><strong>HSN Code:</strong> 0908 31 20 &middot; <strong>Grade:</strong> Sieved Emerald Pods</p>
-              </div>
-              <div class="product-accent-bar" aria-hidden="true"></div>
-            </a>
-          </article>
+                <div class="product-accent-bar" aria-hidden="true"></div>
+              </a>
+            </article>
+          }
         </div>
 
         <div class="products-footer reveal">
-          <a href="products.html" class="catalog-link">
+          <a asp-page="/Products" class="catalog-link">
             <span>View Full Wholesale Product Catalogue</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -656,7 +341,7 @@
     <section class="scroll-story" id="shipping-journey" aria-labelledby="scroll-story-heading">
       <div class="scroll-story__pin">
         <img
-          src="assets/images/about-facility.jpg"
+          src="~/assets/images/about-facility.jpg"
           alt="Indian agricultural grains and export logistics journey"
           class="scroll-story__fallback"
           id="scroll-story-fallback"
@@ -670,10 +355,10 @@
           muted
           playsinline
           preload="auto"
-          poster="assets/images/about-facility.jpg"
+          poster="/assets/images/about-facility.jpg"
           aria-hidden="true"
         >
-          <source src="assets/video/shipping-journey-scroll.mp4" type="video/mp4" />
+          <source src="/assets/video/shipping-journey-scroll.mp4" type="video/mp4" />
         </video>
 
         <div class="scroll-story__scrim" aria-hidden="true"></div>
@@ -774,13 +459,13 @@
       </div>
     </section>
 
-    <!-- 7. India to Worldwide Export (Interactive World Map) -->
+    <!-- 7. India to Worldwide Export (Interactive 3D Globe) -->
     <section class="markets-section" id="global-markets">
       <div class="section-bg section-bg--markets" aria-hidden="true">
         <div class="section-bg__sticky">
           <div class="section-bg__frame">
             <img
-              src="assets/images/markets-bg.jpg"
+              src="~/assets/images/markets-bg.jpg"
               alt=""
               class="section-bg__img"
               loading="lazy"
@@ -850,7 +535,7 @@
             <div class="markets-stage__orbit markets-stage__orbit--inner" aria-hidden="true"></div>
 
             <img
-              src="assets/images/markets-bg.jpg"
+              src="~/assets/images/markets-bg.jpg"
               alt="International container ship docked at cargo export port"
               class="markets-stage__fallback"
               loading="lazy"
@@ -877,7 +562,7 @@
         <div class="section-bg__sticky">
           <div class="section-bg__frame">
             <img
-              src="assets/images/process-bg.jpg"
+              src="~/assets/images/process-bg.jpg"
               alt=""
               class="section-bg__img"
               loading="lazy"
@@ -930,7 +615,7 @@
           <article class="timeline-step reveal">
             <div class="timeline-step__node">04</div>
             <h3>Package</h3>
-            <p>Pack into 1 kg–5 kg pulse packs, 5 kg–20 kg rice sacks, or up to 1 kg spice packs.</p>
+            <p>Pack into 1 kg&ndash;5 kg pulse packs, 5 kg&ndash;20 kg rice sacks, or up to 1 kg spice packs.</p>
           </article>
 
           <article class="timeline-step reveal">
@@ -948,13 +633,13 @@
       </div>
     </section>
 
-    <!-- 9. Enquiry Section -->
+    <!-- 9. Enquiry Section (C# Server-Validated Form) -->
     <section class="enquiry-section" id="contact">
       <div class="section-bg section-bg--contact" aria-hidden="true">
         <div class="section-bg__sticky">
           <div class="section-bg__frame">
             <img
-              src="assets/images/contact-bg.jpg"
+              src="~/assets/images/contact-bg.jpg"
               alt=""
               class="section-bg__img"
               loading="lazy"
@@ -1003,56 +688,57 @@
           </div>
 
           <div class="enquiry-card reveal">
-            <form class="enquiry-form" id="enquiry-form" novalidate>
+            <form class="enquiry-form" id="enquiry-form" method="post" asp-page="/Index" asp-page-handler="SubmitQuote" novalidate>
+              @Html.AntiForgeryToken()
               <div class="form-row">
                 <div class="form-field">
-                  <label for="name">Name <span class="req">*</span></label>
-                  <input type="text" id="name" name="name" placeholder="Your full name" required />
+                  <label asp-for="Enquiry.Name">Name <span class="req">*</span></label>
+                  <input asp-for="Enquiry.Name" id="name" name="Enquiry.Name" placeholder="Your full name" required />
                 </div>
                 <div class="form-field">
-                  <label for="company">Company <span class="req">*</span></label>
-                  <input type="text" id="company" name="company" placeholder="Your company name" required />
+                  <label asp-for="Enquiry.Company">Company <span class="req">*</span></label>
+                  <input asp-for="Enquiry.Company" id="company" name="Enquiry.Company" placeholder="Your company name" required />
                 </div>
               </div>
 
               <div class="form-row">
                 <div class="form-field">
-                  <label for="email">Email <span class="req">*</span></label>
-                  <input type="email" id="email" name="email" placeholder="buyer@company.com" required />
+                  <label asp-for="Enquiry.Email">Email <span class="req">*</span></label>
+                  <input asp-for="Enquiry.Email" id="email" name="Enquiry.Email" type="email" placeholder="buyer@company.com" required />
                 </div>
                 <div class="form-field">
-                  <label for="phone">Phone / WhatsApp <span class="req">*</span></label>
-                  <input type="tel" id="phone" name="phone" placeholder="+1 / +44 / +971 / +65 ..." required />
+                  <label asp-for="Enquiry.Phone">Phone / WhatsApp <span class="req">*</span></label>
+                  <input asp-for="Enquiry.Phone" id="phone" name="Enquiry.Phone" type="tel" placeholder="+1 / +44 / +971 / +65 ..." required />
                 </div>
               </div>
 
               <div class="form-row">
                 <div class="form-field">
-                  <label for="destinationCountry">Destination Country <span class="req">*</span></label>
+                  <label asp-for="Enquiry.DestinationCountry">Destination Country <span class="req">*</span></label>
                   <input
-                    type="text"
+                    asp-for="Enquiry.DestinationCountry"
                     id="destinationCountry"
-                    name="destinationCountry"
+                    name="Enquiry.DestinationCountry"
                     placeholder="e.g. Germany, UAE, USA, Singapore"
                     required
                   />
                 </div>
                 <div class="form-field">
-                  <label for="productCategory">Product Category <span class="req">*</span></label>
-                  <select id="productCategory" name="productCategory" required>
-                    <option value="" disabled selected>Select category</option>
-                    <option value="Pulses & Lentils">Pulses &amp; Lentils (1 kg &amp; 5 kg)</option>
-                    <option value="Rice & Cereals">Rice &amp; Cereals (5 kg, 10 kg &amp; 20 kg)</option>
-                    <option value="Spices & Seasonings">Spices &amp; Seasonings (Up to 1 kg)</option>
+                  <label asp-for="Enquiry.ProductCategory">Product Category <span class="req">*</span></label>
+                  <select asp-for="Enquiry.ProductCategory" id="productCategory" name="Enquiry.ProductCategory" required>
+                    <option value="">Select category</option>
+                    <option value="Pulses &amp; Lentils">Pulses &amp; Lentils (1 kg &amp; 5 kg)</option>
+                    <option value="Rice &amp; Cereals">Rice &amp; Cereals (5 kg, 10 kg &amp; 20 kg)</option>
+                    <option value="Spices &amp; Seasonings">Spices &amp; Seasonings (Up to 1 kg)</option>
                     <option value="Multiple Categories">Multiple Categories</option>
                   </select>
                 </div>
               </div>
 
               <div class="form-field">
-                <label for="requiredQuantity">Required Quantity <span class="req">*</span></label>
-                <select id="requiredQuantity" name="requiredQuantity" required>
-                  <option value="" disabled selected>Select estimated order volume</option>
+                <label asp-for="Enquiry.RequiredQuantity">Required Quantity <span class="req">*</span></label>
+                <select asp-for="Enquiry.RequiredQuantity" id="requiredQuantity" name="Enquiry.RequiredQuantity" required>
+                  <option value="">Select estimated order volume</option>
                   <option value="Trial / Pallet Shipment">Trial / Pallet Shipment</option>
                   <option value="LCL Consolidated Cargo">LCL Consolidated Cargo</option>
                   <option value="20ft FCL Container">20ft FCL Container</option>
@@ -1062,10 +748,11 @@
               </div>
 
               <div class="form-field">
-                <label for="message">Message</label>
+                <label asp-for="Enquiry.Message">Message</label>
                 <textarea
+                  asp-for="Enquiry.Message"
                   id="message"
-                  name="message"
+                  name="Enquiry.Message"
                   placeholder="Specify products of interest, preferred packaging sizes, or destination port..."
                 ></textarea>
               </div>
@@ -1078,7 +765,14 @@
                 </svg>
               </button>
 
-              <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+              @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+              {
+                <p class="form-status @(Model.StatusIsError ? "form-status--error" : "form-status--success")" id="form-status" role="status" aria-live="polite">@Model.StatusMessage</p>
+              }
+              else
+              {
+                <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+              }
             </form>
           </div>
         </div>
@@ -1086,92 +780,7 @@
     </section>
   </main>
 
-  <!-- 10. Deep Green Corporate Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid reveal">
-        <div>
-          <a href="#home" class="brand-mark" aria-label="Magil Home">
-            <img src="assets/icons/logo.png" alt="Magil emblem" class="brand-mark__img" width="46" height="46" />
-            <span class="brand-mark__text">
-              <span class="brand-mark__name">Magil</span>
-              <span class="brand-mark__sub">Global Food Exports</span>
-            </span>
-          </a>
-          <p class="footer-desc">
-            India-based food sourcing, processing, and export partner supplying Indian pulses, rice, cereals, and spices
-            to international markets worldwide.
-          </p>
-          <div class="footer-social" aria-label="Social Media Links">
-            <a href="#contact" aria-label="LinkedIn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                <rect x="2" y="9" width="4" height="12"></rect>
-                <circle cx="4" cy="4" r="2"></circle>
-              </svg>
-            </a>
-            <a href="#contact" aria-label="Instagram">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
-            </a>
-            <a href="mailto:exports@magil.com" aria-label="Email">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-            </a>
-          </div>
-        </div>
-
-        <div class="footer-col">
-          <h4>Navigation</h4>
-          <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#products">Products</a></li>
-            <li><a href="#process">Our Process</a></li>
-            <li><a href="#global-markets">Global Markets</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Product Categories</h4>
-          <ul>
-            <li><a href="#products" data-footer-filter="pulses-lentils">Pulses &amp; Lentils</a></li>
-            <li><a href="#products" data-footer-filter="rice-cereals">Rice &amp; Cereals</a></li>
-            <li><a href="#products" data-footer-filter="spices-seasonings">Spices &amp; Seasonings</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Contact Details</h4>
-          <ul class="footer-contact">
-            <li>Tamil Nadu, India</li>
-            <li><a href="tel:+914312408420">+91 431 240 8420</a></li>
-            <li><a href="mailto:exports@magil.com">exports@magil.com</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>&copy; <span id="current-year">2026</span> Magil. All rights reserved.</p>
-        <p>Origin: India &bull; Global Agricultural Exports</p>
-      </div>
-    </div>
-  </footer>
-
-  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="18 15 12 9 6 15"></polyline>
-    </svg>
-  </button>
-
-  <script src="js/script.js"></script>
-  <script src="js/scroll-video.js" defer></script>
-  <script src="js/globe-journey.js" defer></script>
-</body>
-</html>
+@section Scripts {
+  <script src="~/js/scroll-video.js" asp-append-version="true" defer></script>
+  <script src="~/js/globe-journey.js" asp-append-version="true" defer></script>
+}

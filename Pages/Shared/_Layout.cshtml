@@ -1,0 +1,176 @@
+@{
+    var title = ViewData["Title"] as string ?? "Magil — Global Food Exports";
+    var description = ViewData["Description"] as string ?? "Magil supplies Indian pulses, lentils, rice, cereals, and whole spices to international markets worldwide.";
+    var bodyClass = ViewData["BodyClass"] as string ?? string.Empty;
+    var activeNav = ViewData["ActiveNav"] as string ?? "home";
+    var isSolidNavbar = (ViewData["SolidNavbar"] as bool?) ?? false;
+    var showLoader = (ViewData["ShowLoader"] as bool?) ?? false;
+    var isHome = string.Equals(activeNav, "home", StringComparison.OrdinalIgnoreCase);
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <title>@title</title>
+  <meta name="description" content="@description" />
+
+  <link rel="icon" type="image/png" href="~/assets/icons/favicon.png" />
+  <link rel="apple-touch-icon" href="~/assets/icons/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+</head>
+<body class="@bodyClass">
+  @if (showLoader)
+  {
+    <div class="page-loader" id="page-loader" role="status" aria-label="Loading Magil">
+      <div class="page-loader__inner">
+        <div class="page-loader__brand">
+          <img src="~/assets/icons/logo.png" alt="" width="44" height="44" class="page-loader__logo" />
+          <span class="page-loader__name">Magil</span>
+        </div>
+        <div class="page-loader__track" aria-hidden="true">
+          <span class="page-loader__bar"></span>
+        </div>
+      </div>
+    </div>
+  }
+
+  <header class="navbar @(isSolidNavbar ? "is-scrolled" : string.Empty)" id="navbar">
+    <div class="navbar__inner">
+      <a href="@(isHome ? "#home" : "/#home")" class="brand-mark" aria-label="Magil Home">
+        <img src="~/assets/icons/logo.png" alt="Magil emblem" class="brand-mark__img" width="46" height="46" />
+        <span class="brand-mark__text">
+          <span class="brand-mark__name">Magil</span>
+          <span class="brand-mark__sub">Global Food Exports</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="@(isHome ? "#home" : "/#home")" class="nav-link @(activeNav == "home" ? "is-active" : string.Empty)" @(isHome ? "data-section=home" : null)>Home</a>
+        <a href="@(isHome ? "#about" : "/#about")" class="nav-link @(activeNav == "about" ? "is-active" : string.Empty)" @(isHome ? "data-section=about" : null)>About</a>
+        <a asp-page="/Products" class="nav-link @(activeNav == "products" ? "is-active" : string.Empty)">Products</a>
+        <a href="@(isHome ? "#process" : "/#process")" class="nav-link @(activeNav == "process" ? "is-active" : string.Empty)" @(isHome ? "data-section=process" : null)>Our Process</a>
+        <a href="@(isHome ? "#global-markets" : "/#global-markets")" class="nav-link @(activeNav == "global-markets" ? "is-active" : string.Empty)" @(isHome ? "data-section=global-markets" : null)>Global Markets</a>
+        <a href="@(isHome ? "#contact" : "/#contact")" class="nav-link @(activeNav == "contact" ? "is-active" : string.Empty)" @(isHome ? "data-section=contact" : null)>Contact</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <a href="@(isHome ? "#contact" : "/#contact")" class="nav-cta" id="nav-quote-cta">Request a Quote</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          <svg class="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  @RenderBody()
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="@(isHome ? "#home" : "/#home")" class="brand-mark" aria-label="Magil Home">
+            <img src="~/assets/icons/logo.png" alt="Magil emblem" class="brand-mark__img" width="46" height="46" />
+            <span class="brand-mark__text">
+              <span class="brand-mark__name">Magil</span>
+              <span class="brand-mark__sub">Global Food Exports</span>
+            </span>
+          </a>
+          <p class="footer-desc">
+            India-based food sourcing, processing, and export partner supplying Indian pulses, rice, cereals, and spices
+            to international markets worldwide.
+          </p>
+          <div class="footer-social" aria-label="Social Media Links">
+            <a href="@(isHome ? "#contact" : "/#contact")" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+            <a href="@(isHome ? "#contact" : "/#contact")" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="mailto:exports@magil.com" aria-label="Email">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="@(isHome ? "#home" : "/#home")">Home</a></li>
+            <li><a href="@(isHome ? "#about" : "/#about")">About</a></li>
+            <li><a asp-page="/Products">Products</a></li>
+            <li><a href="@(isHome ? "#process" : "/#process")">Our Process</a></li>
+            <li><a href="@(isHome ? "#global-markets" : "/#global-markets")">Global Markets</a></li>
+            <li><a href="@(isHome ? "#contact" : "/#contact")">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product Categories</h4>
+          <ul>
+            <li><a asp-page="/Products" asp-route-category="pulses-lentils">Pulses &amp; Lentils</a></li>
+            <li><a asp-page="/Products" asp-route-category="rice-cereals">Rice &amp; Cereals</a></li>
+            <li><a asp-page="/Products" asp-route-category="spices-seasonings">Spices &amp; Seasonings</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact Details</h4>
+          <ul class="footer-contact">
+            <li>Tamil Nadu, India</li>
+            <li><a href="tel:+914312408420">+91 431 240 8420</a></li>
+            <li><a href="mailto:exports@magil.com">exports@magil.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">@DateTime.UtcNow.Year</span> Magil. All rights reserved.</p>
+        <p>Origin: India &bull; Global Agricultural Exports</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="~/js/script.js" asp-append-version="true"></script>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

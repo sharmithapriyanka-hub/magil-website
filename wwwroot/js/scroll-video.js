@@ -124,7 +124,7 @@
       if (!videoReady || videoFailed || !Number.isFinite(video.duration) || video.duration <= 0) {
         return;
       }
-      const clamped = Math.max(0, Math.min(0.996, progress));
+      const clamped = Math.max(0.002, Math.min(0.996, progress));
       const targetTime = clamped * video.duration;
       if (!video.seeking && Math.abs(video.currentTime - targetTime) > 0.025) {
         try {

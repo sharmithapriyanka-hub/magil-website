@@ -1753,7 +1753,13 @@ section.is-bg-active .section-bg__frame {
   z-index: 0;
 }
 
+.scroll-story.has-video-ready .scroll-story__fallback {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .scroll-story__video {
+  filter: brightness(1.06) contrast(1.04) saturate(1.06);
   opacity: 0;
   transition: opacity 0.45s ease;
   z-index: 1;
@@ -1768,21 +1774,14 @@ section.is-bg-active .section-bg__frame {
 }
 
 .scroll-story__scrim {
-  background:
-    linear-gradient(
-      to bottom,
-      rgba(18, 10, 6, 0.24) 0%,
-      rgba(18, 10, 6, 0) 26%,
-      rgba(18, 10, 6, 0) 64%,
-      rgba(18, 10, 6, 0.38) 100%
-    ),
-    linear-gradient(
-      95deg,
-      rgba(18, 10, 6, 0.42) 0%,
-      rgba(18, 10, 6, 0.16) 42%,
-      rgba(18, 10, 6, 0) 74%
-    );
+  background: linear-gradient(
+    96deg,
+    rgba(12, 8, 6, 0.24) 0%,
+    rgba(12, 8, 6, 0.06) 38%,
+    rgba(12, 8, 6, 0) 64%
+  );
   inset: 0;
+  pointer-events: none;
   position: absolute;
   z-index: 2;
 }

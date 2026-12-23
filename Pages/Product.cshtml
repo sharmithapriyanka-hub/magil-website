@@ -1,0 +1,208 @@
+@page
+@model ProductModel
+@{
+    var p = Model.Product;
+    ViewData["Title"] = $"{p.Name} — Magil Global Food Exports";
+    ViewData["Description"] = p.ShortDesc;
+    ViewData["BodyClass"] = "product-detail-page is-ready";
+    ViewData["ActiveNav"] = "products";
+    ViewData["SolidNavbar"] = true;
+}
+
+  <main class="pd-main">
+    <!-- Transparent-Shadow Top Banner with Breadcrumb -->
+    <section class="page-banner page-banner--compact" aria-label="Product breadcrumb">
+      <div class="page-banner-bg" aria-hidden="true">
+        <img
+          src="~/assets/images/products-bg.jpg"
+          alt=""
+          loading="eager"
+          decoding="async"
+          width="1344"
+          height="756"
+        />
+        <div class="page-banner-overlay"></div>
+      </div>
+
+      <div class="page-banner-inner pd-banner-top">
+        <nav class="page-banner-crumb" aria-label="Breadcrumb">
+          <a href="/#home" class="page-banner-crumb-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
+              <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            </svg>
+            <span>Home</span>
+          </a>
+          <span class="page-banner-crumb-sep" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </span>
+          <a asp-page="/Products" class="page-banner-crumb-link">Products</a>
+          <span class="page-banner-crumb-sep" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </span>
+          <a asp-page="/Products" asp-route-category="@p.CategorySlug" class="page-banner-crumb-link">@p.Category</a>
+          <span class="page-banner-crumb-sep" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </span>
+          <span class="page-banner-crumb-current" aria-current="page">@p.Name</span>
+        </nav>
+
+        <a asp-page="/Products" class="pd-back-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back to Product Catalogue</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Main Product Detail Showcase -->
+    <section class="pd-hero" aria-labelledby="pd-title">
+      <div class="section-bg section-bg--products" aria-hidden="true">
+        <div class="section-bg__sticky">
+          <div class="section-bg__frame">
+            <img
+              src="~/assets/images/products-bg.jpg"
+              alt=""
+              class="section-bg__img"
+              loading="lazy"
+              decoding="async"
+              width="1344"
+              height="756"
+            />
+          </div>
+          <div class="section-bg__overlay"></div>
+        </div>
+      </div>
+      <div class="container section-content">
+        <div class="pd-grid">
+          <div class="pd-media-col reveal is-visible">
+            <div class="pd-media">
+              <span class="pd-media__badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+                <span>Export Grade &bull; Product of India</span>
+              </span>
+              <img src="/@p.Image" alt="@p.Alt" />
+            </div>
+          </div>
+
+          <div class="pd-info reveal is-visible">
+            <div class="pd-category-pill">
+              <partial name="_CategoryIconSvg" model="(p.CategorySlug, 14)" />
+              <span>@p.Category</span>
+            </div>
+            <h1 class="pd-title" id="pd-title">@p.Name</h1>
+            <p class="pd-summary">@p.ShortDesc</p>
+            <p class="pd-long-story">@p.LongDesc</p>
+            <p class="pd-export-status">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <span>Available for wholesale export</span>
+            </p>
+
+            <div class="pd-specs-card">
+              <h2>Export Specifications</h2>
+              <dl class="pd-specs-list">
+                <div>
+                  <dt>Country of Origin</dt>
+                  <dd>@p.Origin</dd>
+                </div>
+                <div>
+                  <dt>Available Packaging</dt>
+                  <dd>@p.Packaging</dd>
+                </div>
+                <div>
+                  <dt>HS Classification</dt>
+                  <dd>@p.HsCode</dd>
+                </div>
+                <div>
+                  <dt>Processing &amp; Grade</dt>
+                  <dd>@p.Processing</dd>
+                </div>
+                <div>
+                  <dt>Storage &amp; Handling</dt>
+                  <dd>@p.Storage</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="pd-highlights">
+              <h3>Trade Highlights</h3>
+              <ul>
+                @foreach (var h in p.Highlights)
+                {
+                  <li>@h</li>
+                }
+              </ul>
+            </div>
+
+            <div class="pd-actions">
+              <a href="/?quote=@Uri.EscapeDataString(p.Name)&category=@Uri.EscapeDataString(p.CategorySlug)#contact" class="btn btn--gold">
+                <span>Request Export Quote</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a asp-page="/Products" class="btn btn--forest">View All Products</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Products in Same Category (Rendered in C# Razor) -->
+    <section class="pd-related" aria-labelledby="pd-related-heading">
+      <div class="container">
+        <div class="pd-related__head">
+          <div>
+            <p class="eyebrow eyebrow--dark">More From This Category</p>
+            <h2 class="section-title" id="pd-related-heading">Related Export Products</h2>
+          </div>
+          <a asp-page="/Products" asp-route-category="@p.CategorySlug" class="pd-all-link">Browse Full Catalogue &rarr;</a>
+        </div>
+        <div class="pd-related-list">
+          @for (var i = 0; i < Model.RelatedProducts.Count; i++)
+          {
+            var rel = Model.RelatedProducts[i];
+            var isCurrent = rel.Id == p.Id;
+            var isRev = i % 2 == 1;
+            <article class="product-item @(isRev ? "reverse" : string.Empty) @(isCurrent ? "product-item--active" : string.Empty)">
+              <div class="product-item-image">
+                <img src="/@rel.Image" alt="@rel.Alt" loading="lazy" />
+                <span class="product-item-badge">@(isCurrent ? "Current product" : rel.Packaging)</span>
+              </div>
+              <div class="product-item-content">
+                <span class="product-item-icon">
+                  <partial name="_CategoryIconSvg" model="(rel.CategorySlug, 24)" />
+                </span>
+                <p class="product-item-meta">@rel.Category &middot; HSN @rel.HsCode</p>
+                <h3>@rel.Name</h3>
+                <p class="product-item-desc">@rel.ShortDesc</p>
+                <div class="product-item-actions">
+                  @if (isCurrent)
+                  {
+                    <span class="product-item-link--static">Viewing this product</span>
+                  }
+                  else
+                  {
+                    <a asp-page="/Product" asp-route-item="@rel.Id" class="product-item-link">
+                      <span>View product details</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                  }
+                  <a href="/?quote=@Uri.EscapeDataString(rel.Name)&category=@Uri.EscapeDataString(rel.CategorySlug)#contact" class="product-item-quote-link">Request Quote</a>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+  </main>
